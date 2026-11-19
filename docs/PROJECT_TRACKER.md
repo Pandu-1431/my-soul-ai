@@ -41,7 +41,8 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 | M10 | Deploy, backups, monitoring (P10) | ⬜ |
 
 ## Open items
-- Phone database (`~/my-soul-ai/database/mysoul.db` in Termux) is not in git — by design. Needed for the M1 import; transfer method to be agreed then.
+- Phone data imported into local `mysoul_dev` only (copy kept at `~/Downloads/my-soul-ai-main/mysoul_transfer.db`, outside git). It reaches Neon only when we deploy (M10), by re-running `make import-legacy` against Neon.
+- The 3 imported notes are memories of type `general`; classify them in M5.
 - Tests show a harmless deprecation warning (Starlette prefers `httpx2` over `httpx`); swapping packages was blocked by the auto-mode safety check, so the owner decides later.
 - Web app has lint + type checks but no unit test runner yet; add Vitest in M4 when real UI arrives.
 - PostgreSQL 17 is keg-only in Homebrew: binaries at `/opt/homebrew/opt/postgresql@17/bin` (not on PATH by default).
@@ -50,10 +51,11 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 Node 26.13.1 · npm 11.20 · Python 3.12.16 (`python3.12`) · PostgreSQL 17.12 running as a Homebrew service on localhost:5432 · pgvector 0.8.7 · gh 2.105.0 (logged in as Pandu-1431; repo is private)
 
 ## Current step
-M1 step 1 — database schema design (awaiting approval). Branch `m1-database`.
+M1 parts 1–3 done on branch `m1-database`. Next: owner pushes branch → PR #2 → CI → merge.
 
 ## Session log
 - 2026-11-19: Studied prototype and blueprint. Agreed stack, hosting and working agreement. Created this tracker.
 - 2026-11-19: M0 step 1 done — installed Node, Python 3.12, PostgreSQL 17 + pgvector, GitHub CLI; Postgres service started and pgvector verified.
 - 2026-11-19: M0 step 2 done — prototype moved to `legacy/`, blueprint into `docs/blueprint/`, FastAPI skeleton (`/api/health` + test, Alembic, mypy strict, ruff), Next.js 16 skeleton, Makefile (`make dev`/`check`/`check-fast`), CLAUDE.md, `.claude/settings.json` (deny .env/database reads and git push; Stop hook runs `make check-fast`). Local DBs `mysoul_dev`/`mysoul_test` created. `make check` passes; live `/api/health` returns ok.
 - 2026-11-19: M0 step 3 done — GitHub login, CI workflow (`.github/workflows/check.yml`, ~1.5 min/run), PR #1 passed CI and was squash-merged to `main` (347eccd). Push policy: Claude cannot push; owner runs `! git push`.
+- 2026-11-19: M1 — schema (14 tables, CHECK rules, 14 departments seeded, append-only audit_log) as Alembic migration 0001; importer with verified counts; 21 tests pass. Phone data imported into `mysoul_dev`: 18 conversations (incl. 1 for 2 orphan messages), 110 messages, 3 memories; per-department counts match the phone.
