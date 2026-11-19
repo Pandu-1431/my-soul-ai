@@ -276,7 +276,7 @@ class UpscRevision(Base):
 
 
 class Approval(Base):
-    """One proposed external action (blueprint diagram 06). Logic arrives in M7."""
+    """One proposed action awaiting the owner (blueprint diagram 06); see app/approvals."""
 
     __tablename__ = "approvals"
     __table_args__ = (

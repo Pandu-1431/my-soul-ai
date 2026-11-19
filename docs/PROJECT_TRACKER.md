@@ -34,8 +34,8 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 | M3 | Authentication + sessions (roadmap P1) | ✅ |
 | M4 | Next.js PWA: dashboard, chat, UPSC, approval inbox shell (P2, P8) | ✅ |
 | M5 | User-controlled memory (P3) | ✅ |
-| M6 | Central brain flow + research pipeline + routing evals (P4, P5) | ✅ (PR pending) |
-| M7 | Approval engine + audit log (P7) | ⬜ |
+| M6 | Central brain flow + research pipeline + routing evals (P4, P5) | ✅ |
+| M7 | Approval engine + audit log (P7) | ✅ (PR pending) |
 | M8 | Connectors behind approval (email, calendar, social, documents) | ⬜ |
 | M9 | Specialist departments, one per PR (P9) | ⬜ |
 | M10 | Deploy, backups, monitoring (P10) | ⬜ |
@@ -57,7 +57,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 Node 26.13.1 · npm 11.20 · Python 3.12.16 (`python3.12`) · PostgreSQL 17.12 running as a Homebrew service on localhost:5432 · pgvector 0.8.7 · gh 2.105.0 (logged in as Pandu-1431; repo is private)
 
 ## Current step
-M6 complete on branch `m6-brain` (local). Next: owner pushes; PR; merge. Then M7 (approval engine + audit log) — must come before any external connector (M8).
+M7 complete on branch `m7-approvals` (local). Next: owner pushes; PR; merge. Then M8 (connectors behind approval: email, calendar, …) — each needs owner approval incl. any account/API setup.
 
 ## Session log
 - 2026-11-19: Studied prototype and blueprint. Agreed stack, hosting and working agreement. Created this tracker.
@@ -81,3 +81,4 @@ M6 complete on branch `m6-brain` (local). Next: owner pushes; PR; merge. Then M7
   M6c: research saved as reports (migration 0005) with claims labelled by a fixed rule (disputed / confirmed on 2+ hosts / developing / unverified); Research screen.
   M6d: "Research this" in chat (diagram 02): sources gathered, answer cites [S1]…, report saved and linked from the reply (migration 0006).
   233 API tests. Commit-gating lesson recorded (one failing commit amended before push).
+- 2026-11-19: PR #8 (M6) merged. M7 — approval engine (`app/approvals/`): propose (validate, SHA-256 fingerprint of canonical action, 30-min expiry), approve-and-execute (ownership, status, expiry, shown-fingerprint and stored-payload checks; conditional single-use claim; execute once; verify; audit every step incl. blocked/failed/expired), reject; actions `memory.create`, `upsc.revision.schedule`; `/api/approvals`, `/api/audit`; Approvals inbox + Audit log screens. Race test made to truly collide (barrier) and proven to fail without the single-use guard. Walk-through found and fixed: approved temporary memories skipped the 7-day retention rule. 250 API tests.
