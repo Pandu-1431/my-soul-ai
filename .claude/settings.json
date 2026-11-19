@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./**/.env)",
+      "Read(./**/.env.local)",
+      "Read(./**/.env.development)",
+      "Read(./**/.env.production)",
+      "Read(./**/.env.*.local)",
+      "Read(./legacy/database/**)",
+      "Read(./database/**)",
+      "Bash(git push *)",
+      "Bash(git push)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-on-stop.sh",
+            "timeout": 180,
+            "statusMessage": "Running make check-fast..."
+          }
+        ]
+      }
+    ]
+  }
+}

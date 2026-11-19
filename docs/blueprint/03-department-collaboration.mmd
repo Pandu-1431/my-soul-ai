@@ -1,0 +1,27 @@
+flowchart TB
+  B[Central Brain] --> G[2 Global Intelligence and Technology]
+  B --> N[3 Newspaper and Current Affairs]
+  B --> U[4 UPSC and Learning]
+  B --> P[5 Progress Analytics]
+  B --> C[6 Career and Jobs]
+  B --> L[7 English and Hindi Coach]
+  B --> F[8 F9 Business]
+  B --> NGO[9 Vizag Volunteers and NGO]
+  B --> I[10 Investment Research]
+  B --> CR[11 Creative Studio]
+  B --> D[12 Daily Life]
+  B --> V[13 Voice and Cross-Platform]
+  B --> S[14 Security and Approvals]
+  G <-->|Current affairs| N
+  N <-->|Syllabus relevance| U
+  U <-->|Learning records| P
+  P <-->|Skill gaps| C
+  C <-->|Communication skills| L
+  G <-->|Technology opportunities| F
+  F <-->|Project coordination| NGO
+  G <-->|Economic context| I
+  NGO <-->|Campaign materials| CR
+  F <-->|Business content| CR
+  D <-->|Tasks and schedules| P
+  B <--> MEM[(Shared Approved Memory)]
+  S -.->|Permission checks| B

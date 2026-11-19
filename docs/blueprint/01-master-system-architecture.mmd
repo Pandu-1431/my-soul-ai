@@ -1,0 +1,92 @@
+flowchart TB
+  U[USER]
+  subgraph DEVICES[ACCESS LAYER]
+    A[Android / PWA]
+    M[Mac / Desktop]
+    W[Web Browser]
+    V[Voice Input and Output]
+  end
+  subgraph APP[APPLICATION LAYER]
+    UI[MY SOUL AI Dashboard]
+    CHAT[Central Chat]
+    AUTH[Authentication and Sessions]
+    APUI[Approval Inbox]
+  end
+  subgraph CORE[CENTRAL INTELLIGENCE ENGINE]
+    API[Backend API Gateway]
+    ROUTER[Central Brain and Intent Router]
+    CTX[Context Builder]
+    PLAN[Task Planner]
+    GUARD[Permission and Safety Guard]
+    RESP[Response Generator]
+  end
+  subgraph DEPTS[14 CONNECTED DEPARTMENTS]
+    D1[1 Central Brain and Memory]
+    D2[2 Global Intelligence and Technology]
+    D3[3 Newspaper and Current Affairs]
+    D4[4 UPSC and Learning Mentor]
+    D5[5 Progress Analytics]
+    D6[6 Career and Jobs]
+    D7[7 English and Hindi Coach]
+    D8[8 F9 Business Management]
+    D9[9 Vizag Volunteers and NGO]
+    D10[10 Investment Research]
+    D11[11 Creative Studio]
+    D12[12 Daily Life Assistant]
+    D13[13 Voice and Cross-Platform]
+    D14[14 Security and Approvals]
+  end
+  subgraph DATA[KNOWLEDGE AND DATA]
+    DB[(PostgreSQL Database)]
+    MEM[(Personal Memory)]
+    DOC[(Documents and Files)]
+    VEC[(Optional Vector Search)]
+    AUD[(Audit and Activity Logs)]
+  end
+  subgraph INTEL[RESEARCH AND AI]
+    SRC[Approved Research Sources]
+    VERIFY[Source Verification]
+    AI[AI Model Gateway]
+    LOCAL[Optional Local AI]
+    CLOUD[Optional Cloud AI APIs]
+    JOBS[Background Jobs and Scheduler]
+  end
+  subgraph ACTIONS[CONTROLLED ACTION LAYER]
+    PREP[Prepare Exact Action]
+    REVIEW[User Reviews Preview]
+    APPROVE[One-Time Approval]
+    EXEC[Authorised Connector]
+    CHECK[Verify Result]
+  end
+  U --> DEVICES
+  A --> UI
+  M --> UI
+  W --> UI
+  V --> CHAT
+  UI --> AUTH
+  UI --> CHAT
+  UI --> APUI
+  CHAT --> API
+  AUTH --> API
+  APUI --> D14
+  API --> ROUTER --> CTX
+  CTX <--> DB
+  CTX <--> MEM
+  CTX <--> DOC
+  CTX <--> VEC
+  CTX --> PLAN --> GUARD --> DEPTS
+  DEPTS --> RESP --> API --> CHAT
+  D1 <--> MEM
+  D2 --> SRC
+  D3 --> SRC
+  D6 --> SRC
+  D10 --> SRC
+  SRC --> VERIFY --> AI
+  AI --> LOCAL
+  AI --> CLOUD
+  JOBS --> SRC
+  JOBS --> D5
+  GUARD --> PREP --> REVIEW --> APUI
+  APUI --> APPROVE --> EXEC --> CHECK --> AUD
+  API --> AUD
+  D14 --> AUD
