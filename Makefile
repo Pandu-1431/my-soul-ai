@@ -3,7 +3,7 @@ API      := apps/api
 WEB      := apps/web
 PY       := $(API)/.venv/bin
 
-.PHONY: setup db dev migrate check check-fast check-api check-web
+.PHONY: setup db dev migrate import-legacy check check-fast check-api check-web
 
 ## One-time setup: Python venv, npm packages, local databases.
 setup:
@@ -28,6 +28,12 @@ dev:
 
 migrate:
 	cd $(API) && .venv/bin/alembic upgrade head
+
+## Copy the prototype's SQLite data into mysoul_dev (one time, verified counts).
+## Usage: make import-legacy SQLITE=/path/to/mysoul.db OWNER=you@example.com
+import-legacy:
+	@test -n "$(SQLITE)" -a -n "$(OWNER)" || (echo "Usage: make import-legacy SQLITE=... OWNER=..."; exit 2)
+	cd $(API) && .venv/bin/python -m app.importers.legacy_sqlite --sqlite "$(abspath $(SQLITE))" --owner-email "$(OWNER)"
 
 ## Full gate: everything must pass before a commit or PR.
 check: check-api check-web
