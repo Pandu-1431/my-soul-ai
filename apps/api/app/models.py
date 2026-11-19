@@ -32,7 +32,7 @@ MESSAGE_ROLES = ("user", "assistant", "system")
 MEMORY_TYPES = ("preference", "goal", "project", "learning", "research", "temporary", "general")
 CLAIM_STATUSES = ("confirmed", "developing", "disputed", "unverified")
 CLAIM_STANCES = ("supports", "contradicts")
-RESEARCH_METHODS = ("research", "verify", "discover", "auto_verify", "multi_verify")
+RESEARCH_METHODS = ("research", "verify", "discover", "auto_verify", "multi_verify", "chat")
 UPSC_TOPIC_STATUSES = ("not_started", "in_progress", "completed")
 UPSC_EXAM_TYPES = ("Prelims", "Mains", "Sociology Optional", "CSAT")
 APPROVAL_STATUSES = ("pending", "approved", "rejected", "expired", "executed", "failed")
@@ -123,6 +123,10 @@ class Message(Base):
     role: Mapped[str] = mapped_column(String(20))
     content: Mapped[str] = mapped_column(Text)
     department_id: Mapped[str | None] = mapped_column(ForeignKey("departments.id"))
+    # Set when the reply was researched from sources ("Research this" in chat).
+    research_report_id: Mapped[int | None] = mapped_column(
+        ForeignKey("research_reports.id", ondelete="SET NULL")
+    )
     created_at: Mapped[datetime] = _created()
 
 

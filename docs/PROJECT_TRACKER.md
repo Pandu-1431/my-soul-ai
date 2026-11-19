@@ -33,8 +33,8 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 | M2 | Port backend to FastAPI, merge duplicate versions, parity tests | ✅ |
 | M3 | Authentication + sessions (roadmap P1) | ✅ |
 | M4 | Next.js PWA: dashboard, chat, UPSC, approval inbox shell (P2, P8) | ✅ |
-| M5 | User-controlled memory (P3) | ✅ (PR pending) |
-| M6 | Central brain flow + research pipeline + routing evals (P4, P5) | ⬜ |
+| M5 | User-controlled memory (P3) | ✅ |
+| M6 | Central brain flow + research pipeline + routing evals (P4, P5) | ✅ (PR pending) |
 | M7 | Approval engine + audit log (P7) | ⬜ |
 | M8 | Connectors behind approval (email, calendar, social, documents) | ⬜ |
 | M9 | Specialist departments, one per PR (P9) | ⬜ |
@@ -57,7 +57,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 Node 26.13.1 · npm 11.20 · Python 3.12.16 (`python3.12`) · PostgreSQL 17.12 running as a Homebrew service on localhost:5432 · pgvector 0.8.7 · gh 2.105.0 (logged in as Pandu-1431; repo is private)
 
 ## Current step
-M5 complete on branch `m5-memory` (local). Next: owner pushes; PR; merge. Then M6 (central brain flow + research pipeline with claim labels + routing evals).
+M6 complete on branch `m6-brain` (local). Next: owner pushes; PR; merge. Then M7 (approval engine + audit log) — must come before any external connector (M8).
 
 ## Session log
 - 2026-11-19: Studied prototype and blueprint. Agreed stack, hosting and working agreement. Created this tracker.
@@ -75,3 +75,9 @@ M5 complete on branch `m5-memory` (local). Next: owner pushes; PR; merge. Then M
 - 2026-11-19: PRs #3 (M2) and #5 (M3) merged (#4 auto-closed when its base branch was deleted; replaced by #5). Owner set local password.
 - 2026-11-19: M4 — Next.js app: login, signed-in shell (sidebar / phone tab bar), home dashboard, chat (Markdown + KaTeX, department picker), memories, UPSC (stats, plan, timetable, revisions, logging forms), approvals inbox placeholder; installable PWA (manifest + icons); typed API client from OpenAPI with a stale-types check; Vitest. Verified live through the dev proxy and by phone/desktop screenshots via headless Chrome; fixed page-scroll and Chrome scrollIntoView issues found that way.
 - 2026-11-19: PR #6 (M4) merged. M5 — edit memories (`PATCH /api/memories/{id}`, null only allowed for expiry), retention rule (temporary → 7 days), per-user "share memories with AI" switch (`/api/settings`, migration 0003, replaces the env var), chat shows matched memories and whether they were shared; 195 API tests; verified by phone screenshots incl. edit and switch states.
+- 2026-11-19: PR #7 (M5) merged. M6 —
+  M6a: `evals/routing_cases.json` (94 labelled questions, all 14 departments), `make eval-routing`, plural-aware keywords (74→79/94), regression floor test.
+  M6b: AI routing fallback when no keyword matches (strict department-id answer, never with mock), per-user `ai_routing` setting (migration 0004), Settings screen; `/api/settings` is PATCH.
+  M6c: research saved as reports (migration 0005) with claims labelled by a fixed rule (disputed / confirmed on 2+ hosts / developing / unverified); Research screen.
+  M6d: "Research this" in chat (diagram 02): sources gathered, answer cites [S1]…, report saved and linked from the reply (migration 0006).
+  233 API tests. Commit-gating lesson recorded (one failing commit amended before push).

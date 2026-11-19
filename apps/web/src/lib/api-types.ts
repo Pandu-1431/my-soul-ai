@@ -475,6 +475,11 @@ export interface components {
             department_id?: string | null;
             /** Message */
             message: string;
+            /**
+             * Research
+             * @default false
+             */
+            research?: boolean;
         };
         /** ChatResponse */
         ChatResponse: {
@@ -488,6 +493,11 @@ export interface components {
             memories_shared_with_ai: boolean;
             /** Relevant Memories */
             relevant_memories: components["schemas"]["ChatMemoryOut"][];
+            /**
+             * Research Sources
+             * @default 0
+             */
+            research_sources?: number;
             /** Routing Method */
             routing_method: string;
             /** Status */
@@ -662,6 +672,8 @@ export interface components {
             department_id: string | null;
             /** Id */
             id: number;
+            /** Research Report Id */
+            research_report_id?: number | null;
             /** Role */
             role: string;
         };

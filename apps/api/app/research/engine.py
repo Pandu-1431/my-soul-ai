@@ -5,6 +5,7 @@ auto_verification and multi_source. Prompts are unchanged. Nothing is ever
 labelled independently verified: the AI only compares supplied text.
 """
 
+from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -196,8 +197,16 @@ def auto_verify(question: str, department: Department, limit: int) -> Found:
     return result, sources
 
 
-def multi_source_verify(question: str, department: Department, limit: int) -> Found:
-    """Wikipedia + OpenAlex; either may fail without stopping the other."""
+@dataclass
+class Gathered:
+    sources: list[Source]
+    providers: dict[str, int]
+    errors: list[str]
+
+
+def gather_sources(question: str, limit: int) -> Gathered:
+    """Wikipedia + OpenAlex, at most five sources with at least one from each provider
+    when both have results. Either provider may fail without stopping the other."""
     errors: list[str] = []
     wiki: list[Source] = []
     academic: list[Source] = []
@@ -209,11 +218,14 @@ def multi_source_verify(question: str, department: Department, limit: int) -> Fo
         academic = openalex_sources(question, limit)
     except SourceProviderError:
         errors.append("OpenAlex unavailable")
-    providers = {"Wikipedia": len(wiki), "OpenAlex": len(academic)}
-
-    # Comparison takes at most five sources; keep at least one from each provider.
     selected = wiki[:1] + academic[:1]
     selected += (wiki[1:] + academic[1:])[: 5 - len(selected)]
+    return Gathered(selected, {"Wikipedia": len(wiki), "OpenAlex": len(academic)}, errors)
+
+
+def multi_source_verify(question: str, department: Department, limit: int) -> Found:
+    gathered = gather_sources(question, limit)
+    selected, providers, errors = gathered.sources, gathered.providers, gathered.errors
 
     if not selected:
         return {

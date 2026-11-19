@@ -10,7 +10,9 @@ router = APIRouter(prefix="/api/chat", tags=["chat"])
 @router.post("")
 def post_chat(body: ChatRequest, session: DbSession, user: CurrentUser) -> ChatResponse:
     try:
-        result = chat(session, user, body.message, body.conversation_id, body.department_id)
+        result = chat(
+            session, user, body.message, body.conversation_id, body.department_id, body.research
+        )
     except ChatError as error:
         raise HTTPException(error.status_code, str(error)) from error
     return ChatResponse(
@@ -23,4 +25,5 @@ def post_chat(body: ChatRequest, session: DbSession, user: CurrentUser) -> ChatR
         status=result.status,
         user_message=MessageOut.model_validate(result.user_message),
         assistant_message=MessageOut.model_validate(result.assistant_message),
+        research_sources=result.research_sources,
     )

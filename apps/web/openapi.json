@@ -58,6 +58,11 @@
       "minLength": 1,
       "title": "Message",
       "type": "string"
+     },
+     "research": {
+      "default": false,
+      "title": "Research",
+      "type": "boolean"
      }
     },
     "required": [
@@ -92,6 +97,11 @@
       },
       "title": "Relevant Memories",
       "type": "array"
+     },
+     "research_sources": {
+      "default": 0,
+      "title": "Research Sources",
+      "type": "integer"
      },
      "routing_method": {
       "title": "Routing Method",
@@ -563,6 +573,17 @@
      "id": {
       "title": "Id",
       "type": "integer"
+     },
+     "research_report_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Research Report Id"
      },
      "role": {
       "title": "Role",
