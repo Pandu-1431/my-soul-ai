@@ -4,14 +4,17 @@ import re
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from argon2 import PasswordHasher
 from fastapi.testclient import TestClient
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
+from app import deps
 from app.auth import service
+from app.config import Settings
 from app.deps import SESSION_COOKIE
 from app.main import app
-from app.models import User, UserSession
+from app.models import LoginAttempt, User, UserSession
 
 EMAIL = "login-owner@example.com"
 PASSWORD = "correct horse battery staple"  # noqa: S105 (test fixture)
@@ -124,16 +127,79 @@ def test_account_without_password_cannot_log_in(anon_client: TestClient, db: Ses
     assert log_in(anon_client, "anything at all", "imported@example.com") == 401
 
 
-def test_five_failures_lock_the_email_even_for_the_right_password(
+def test_five_failures_lock_that_address_even_for_the_right_password(
     anon_client: TestClient, account: User
 ) -> None:
-    for _ in range(service.MAX_FAILURES_PER_EMAIL):
+    for _ in range(service.MAX_FAILURES_PER_EMAIL_AND_IP):
         assert log_in(anon_client, "wrong") == 401
     assert log_in(anon_client) == 429
 
 
+@pytest.fixture
+def behind_proxy(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(deps, "get_settings", lambda: Settings(trust_proxy_headers=True))
+
+
+def login_from(client: TestClient, ip: str, password: str = PASSWORD) -> int:
+    body = {"email": EMAIL, "password": password}
+    return client.post("/api/auth/login", json=body, headers={"x-forwarded-for": ip}).status_code
+
+
+def test_stranger_cannot_lock_owner_out(
+    anon_client: TestClient, account: User, behind_proxy: None
+) -> None:
+    for _ in range(service.MAX_FAILURES_PER_IP):
+        login_from(anon_client, "203.0.113.9", "wrong")
+    assert login_from(anon_client, "203.0.113.9") == 429  # the attacker's address is blocked
+    assert login_from(anon_client, "198.51.100.7") == 200  # the owner's device is not
+
+
+def test_forwarded_header_ignored_unless_trusted(anon_client: TestClient, account: User) -> None:
+    for i in range(service.MAX_FAILURES_PER_EMAIL_AND_IP):
+        login_from(anon_client, f"203.0.113.{i}", "wrong")  # rotating fake addresses
+    assert login_from(anon_client, "203.0.113.200") == 429  # all counted as one real address
+
+
+def test_unknown_email_still_runs_password_check(
+    anon_client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls: list[str] = []
+    original = PasswordHasher.verify
+
+    def spy(self: PasswordHasher, hash: str, password: str) -> bool:
+        calls.append(hash)
+        return original(self, hash, password)
+
+    monkeypatch.setattr(PasswordHasher, "verify", spy)
+    log_in(anon_client, "whatever", "nobody-here@example.com")
+    assert len(calls) == 1  # same argon2 work as a real account: no timing leak
+
+
+def test_old_failed_attempts_are_pruned(anon_client: TestClient, db: Session) -> None:
+    old = datetime.now(UTC) - service.RATE_WINDOW - timedelta(minutes=1)
+    db.add(LoginAttempt(email="x@example.com", ip_address="1.2.3.4", created_at=old))
+    db.flush()
+    log_in(anon_client, "whatever", "nobody-here@example.com")
+    assert (
+        db.scalar(
+            select(func.count()).select_from(LoginAttempt).where(LoginAttempt.created_at == old)
+        )
+        == 0
+    )
+
+
+def test_last_seen_not_rewritten_on_every_request(
+    anon_client: TestClient, account: User, db: Session
+) -> None:
+    log_in(anon_client)
+    first = db.scalars(select(UserSession.last_seen_at)).one()
+    anon_client.get("/api/auth/me")
+    db.expire_all()
+    assert db.scalars(select(UserSession.last_seen_at)).one() == first
+
+
 def test_successful_login_clears_earlier_failures(anon_client: TestClient, account: User) -> None:
-    for _ in range(service.MAX_FAILURES_PER_EMAIL - 1):
+    for _ in range(service.MAX_FAILURES_PER_EMAIL_AND_IP - 1):
         log_in(anon_client, "wrong")
     assert log_in(anon_client) == 200
     assert log_in(anon_client, "wrong") == 401  # counter restarted, not locked

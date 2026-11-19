@@ -6,7 +6,7 @@ from datetime import UTC, datetime, timedelta
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, text
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -14,8 +14,11 @@ from app.models import LoginAttempt, User, UserSession
 
 MIN_PASSWORD_LENGTH = 12
 RATE_WINDOW = timedelta(minutes=15)
-MAX_FAILURES_PER_EMAIL = 5
+# Failures are counted per (email, address) so a stranger guessing elsewhere cannot
+# lock the owner out of their own device; the per-address cap limits spraying.
+MAX_FAILURES_PER_EMAIL_AND_IP = 5
 MAX_FAILURES_PER_IP = 20
+LAST_SEEN_INTERVAL = timedelta(minutes=5)
 
 _hasher = PasswordHasher()
 # Verified against when the email is unknown, so response time doesn't reveal accounts.
@@ -33,10 +36,12 @@ def hash_password(password: str) -> str:
 
 
 def _verify(password_hash: str | None, password: str) -> bool:
+    """Always runs argon2 once, whether or not there is a real hash."""
     try:
-        return _hasher.verify(password_hash or _DUMMY_HASH, password) and password_hash is not None
+        matched = _hasher.verify(password_hash or _DUMMY_HASH, password)
     except (VerificationError, InvalidHashError):
         return False
+    return matched and password_hash is not None
 
 
 def _token_hash(token: str) -> str:
@@ -48,32 +53,42 @@ def _now() -> datetime:
 
 
 def _recent_failures(session: Session, email: str, ip_address: str) -> tuple[int, int]:
-    """Failed logins in the window: (for this email, from this address)."""
+    """Failed logins in the window: (this email from this address, any email from it)."""
     recent = LoginAttempt.created_at > _now() - RATE_WINDOW
-    by_email = select(func.count()).where(recent, LoginAttempt.email == email)
-    by_ip = select(func.count()).where(recent, LoginAttempt.ip_address == ip_address)
-    return session.scalar(by_email) or 0, session.scalar(by_ip) or 0
+    from_ip = LoginAttempt.ip_address == ip_address
+    pair = select(func.count()).where(recent, from_ip, LoginAttempt.email == email)
+    by_ip = select(func.count()).where(recent, from_ip)
+    return session.scalar(pair) or 0, session.scalar(by_ip) or 0
 
 
 def login(session: Session, email: str, password: str, ip_address: str) -> tuple[User, str] | None:
     """Return (user, session token) on success, None on bad credentials.
 
-    Raises RateLimited after too many recent failures for this email or address.
+    Raises RateLimited after too many recent failures from this address.
     """
     email = email.strip().lower()
-    email_failures, ip_failures = _recent_failures(session, email, ip_address)
-    if email_failures >= MAX_FAILURES_PER_EMAIL or ip_failures >= MAX_FAILURES_PER_IP:
+    # Serialize logins per address so parallel guesses can't all pass the count
+    # check before any failure is recorded. Released when the transaction ends.
+    session.execute(text("SELECT pg_advisory_xact_lock(hashtext(:key))"), {"key": ip_address})
+    session.execute(delete(LoginAttempt).where(LoginAttempt.created_at < _now() - RATE_WINDOW))
+    pair_failures, ip_failures = _recent_failures(session, email, ip_address)
+    if pair_failures >= MAX_FAILURES_PER_EMAIL_AND_IP or ip_failures >= MAX_FAILURES_PER_IP:
+        session.commit()
         raise RateLimited
 
     user = session.scalar(select(User).where(func.lower(User.email) == email))
-    if user is None or not _verify(user.password_hash, password):
+    if not _verify(user.password_hash if user else None, password) or user is None:
         session.add(LoginAttempt(email=email, ip_address=ip_address))
         session.commit()
         return None
 
     if _hasher.check_needs_rehash(user.password_hash or ""):
         user.password_hash = _hasher.hash(password)
-    session.execute(delete(LoginAttempt).where(LoginAttempt.email == email))
+    session.execute(
+        delete(LoginAttempt).where(
+            LoginAttempt.email == email, LoginAttempt.ip_address == ip_address
+        )
+    )
     session.execute(delete(UserSession).where(UserSession.expires_at < _now()))
     token = secrets.token_urlsafe(32)
     session.add(
@@ -95,8 +110,10 @@ def user_for_token(session: Session, token: str) -> User | None:
     )
     if found is None:
         return None
-    found.last_seen_at = _now()
-    session.commit()
+    # Avoid a database write on every request; "last seen" only needs to be roughly right.
+    if found.last_seen_at < _now() - LAST_SEEN_INTERVAL:
+        found.last_seen_at = _now()
+        session.commit()
     return session.get(User, found.user_id)
 
 

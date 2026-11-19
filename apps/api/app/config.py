@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     # Browser origins allowed to call the API besides the API's own origin
     # (the Next.js dev server proxies /api from port 3000).
     allowed_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
+    # Use X-Forwarded-For for the client address. Only enable behind a proxy that
+    # overwrites it (Vercel does); otherwise clients could fake their address.
+    trust_proxy_headers: bool = False
     # "Today" for study plans and overdue revisions; servers (Vercel) run on UTC.
     timezone: str = "Asia/Kolkata"
 

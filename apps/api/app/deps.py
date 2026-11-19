@@ -25,8 +25,8 @@ CurrentUser = Annotated[User, Depends(get_current_user)]
 
 
 def client_ip(request: Request) -> str:
-    """Vercel overwrites X-Forwarded-For with the real client; locally use the socket."""
-    if get_settings().env != "development":
+    """The socket address, or X-Forwarded-For when explicitly trusted (behind Vercel)."""
+    if get_settings().trust_proxy_headers:
         forwarded = request.headers.get("x-forwarded-for", "")
         if forwarded:
             return forwarded.split(",")[0].strip()[:64]
