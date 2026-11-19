@@ -4,6 +4,7 @@ import os
 os.environ["MYSOUL_DATABASE_URL"] = os.environ.get(
     "MYSOUL_TEST_DATABASE_URL", "postgresql+psycopg://localhost:5432/mysoul_test"
 )
+os.environ["MYSOUL_OWNER_EMAIL"] = "owner@example.com"
 
 from collections.abc import Iterator  # noqa: E402
 from pathlib import Path  # noqa: E402
@@ -15,7 +16,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy import text  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
-from app.db import engine  # noqa: E402
+from app.db import engine, get_session  # noqa: E402
 from app.main import app  # noqa: E402
 
 API_ROOT = Path(__file__).resolve().parent.parent
@@ -43,5 +44,10 @@ def db() -> Iterator[Session]:
 
 
 @pytest.fixture
-def client() -> TestClient:
-    return TestClient(app)
+def client(db: Session) -> Iterator[TestClient]:
+    """API client whose requests share the test's rolled-back session."""
+    app.dependency_overrides[get_session] = lambda: db
+    try:
+        yield TestClient(app)
+    finally:
+        app.dependency_overrides.clear()

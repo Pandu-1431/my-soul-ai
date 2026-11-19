@@ -8,6 +8,8 @@ class Settings(BaseSettings):
 
     env: str = "development"
     database_url: str = "postgresql+psycopg://localhost:5432/mysoul_dev"
+    # Until authentication (M3), every request acts as this single owner.
+    owner_email: str = "owner@localhost"
 
 
 @lru_cache

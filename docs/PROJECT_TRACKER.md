@@ -29,8 +29,8 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 | Phase | Scope | Status |
 |---|---|---|
 | M0 | Harness + skeleton: tools, `legacy/`, monorepo layout, CLAUDE.md, `make check`, guardrails, blueprint into repo | ✅ |
-| M1 | PostgreSQL schema + migrations + SQLite→Postgres import | 🟨 |
-| M2 | Port backend to FastAPI, merge duplicate versions, parity tests | ⬜ |
+| M1 | PostgreSQL schema + migrations + SQLite→Postgres import | ✅ |
+| M2 | Port backend to FastAPI, merge duplicate versions, parity tests | 🟨 a ✅ · b ⬜ · c ⬜ · d ⬜ · e ⬜ |
 | M3 | Authentication + sessions (roadmap P1) | ⬜ |
 | M4 | Next.js PWA: dashboard, chat, UPSC, approval inbox shell (P2, P8) | ⬜ |
 | M5 | User-controlled memory (P3) | ⬜ |
@@ -42,6 +42,8 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 
 ## Open items
 - Phone data imported into local `mysoul_dev` only (copy kept at `~/Downloads/my-soul-ai-main/mysoul_transfer.db`, outside git). It reaches Neon only when we deploy (M10), by re-running `make import-legacy` against Neon.
+- Single-owner mode until M3: every request acts as `MYSOUL_OWNER_EMAIL` (set in local `apps/api/.env`, gitignored).
+- The prototype's `/notes` endpoints are merged into `/api/memories` (same table in the prototype).
 - The 3 imported notes are memories of type `general`; classify them in M5.
 - Tests show a harmless deprecation warning (Starlette prefers `httpx2` over `httpx`); swapping packages was blocked by the auto-mode safety check, so the owner decides later.
 - Web app has lint + type checks but no unit test runner yet; add Vitest in M4 when real UI arrives.
@@ -51,7 +53,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 Node 26.13.1 · npm 11.20 · Python 3.12.16 (`python3.12`) · PostgreSQL 17.12 running as a Homebrew service on localhost:5432 · pgvector 0.8.7 · gh 2.105.0 (logged in as Pandu-1431; repo is private)
 
 ## Current step
-M1 parts 1–3 done on branch `m1-database`. Next: owner pushes branch → PR #2 → CI → merge.
+M2 on branch `m2-backend`. M2a done (departments, memories, conversations). Next: M2b — AI gateway (awaiting approval).
 
 ## Session log
 - 2026-11-19: Studied prototype and blueprint. Agreed stack, hosting and working agreement. Created this tracker.
@@ -59,3 +61,4 @@ M1 parts 1–3 done on branch `m1-database`. Next: owner pushes branch → PR #2
 - 2026-11-19: M0 step 2 done — prototype moved to `legacy/`, blueprint into `docs/blueprint/`, FastAPI skeleton (`/api/health` + test, Alembic, mypy strict, ruff), Next.js 16 skeleton, Makefile (`make dev`/`check`/`check-fast`), CLAUDE.md, `.claude/settings.json` (deny .env/database reads and git push; Stop hook runs `make check-fast`). Local DBs `mysoul_dev`/`mysoul_test` created. `make check` passes; live `/api/health` returns ok.
 - 2026-11-19: M0 step 3 done — GitHub login, CI workflow (`.github/workflows/check.yml`, ~1.5 min/run), PR #1 passed CI and was squash-merged to `main` (347eccd). Push policy: Claude cannot push; owner runs `! git push`.
 - 2026-11-19: M1 — schema (14 tables, CHECK rules, 14 departments seeded, append-only audit_log) as Alembic migration 0001; importer with verified counts; 21 tests pass. Phone data imported into `mysoul_dev`: 18 conversations (incl. 1 for 2 orphan messages), 110 messages, 3 memories; per-department counts match the phone.
+- 2026-11-19: PR #2 merged (c20d059). M2a — `/api/departments`, `/api/memories` (create/search/get/delete, prototype keyword search), `/api/conversations` (list/create/messages); 38 tests; verified on imported data (14/18/3).
