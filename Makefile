@@ -3,7 +3,7 @@ API      := apps/api
 WEB      := apps/web
 PY       := $(API)/.venv/bin
 
-.PHONY: setup db dev migrate import-legacy check check-fast check-api check-web
+.PHONY: setup db dev migrate import-legacy set-password check check-fast check-api check-web
 
 ## One-time setup: Python venv, npm packages, local databases.
 setup:
@@ -34,6 +34,11 @@ migrate:
 import-legacy:
 	@test -n "$(SQLITE)" -a -n "$(OWNER)" || (echo "Usage: make import-legacy SQLITE=... OWNER=..."; exit 2)
 	cd $(API) && .venv/bin/python -m app.importers.legacy_sqlite --sqlite "$(abspath $(SQLITE))" --owner-email "$(OWNER)"
+
+## Set or reset a login password (prompts, nothing echoed). Usage: make set-password EMAIL=you@example.com
+set-password:
+	@test -n "$(EMAIL)" || (echo "Usage: make set-password EMAIL=..."; exit 2)
+	cd $(API) && .venv/bin/python -m app.auth.set_password "$(EMAIL)"
 
 ## Full gate: everything must pass before a commit or PR.
 check: check-api check-web
