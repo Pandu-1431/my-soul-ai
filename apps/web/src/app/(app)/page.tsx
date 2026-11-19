@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/app-shell";
 import { Card, Empty, ErrorText, Spinner, Stat } from "@/components/ui";
 import { api, unwrap } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { percent, shortTime } from "@/lib/format";
+import { percent, plural, shortTime } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
 
 type Analytics = {
@@ -42,7 +42,7 @@ export default function HomePage() {
           <>
             <Card title="UPSC at a glance" action={<Link href="/upsc" className="text-xs text-accent">Open</Link>}>
               <div className="grid grid-cols-2 gap-2">
-                <Stat label="Accuracy" value={percent(home.data.analytics.practice.accuracy_percent)} hint={`${home.data.analytics.practice.attempts} attempts`} />
+                <Stat label="Accuracy" value={percent(home.data.analytics.practice.accuracy_percent)} hint={plural(home.data.analytics.practice.attempts, "attempt")} />
                 <Stat label="Topics done" value={`${home.data.analytics.topics.completed}/${home.data.analytics.topics.total}`} />
                 <Stat label="Revisions due" value={home.data.analytics.revisions.pending} />
                 <Stat label="Overdue" value={home.data.analytics.revisions.overdue} />

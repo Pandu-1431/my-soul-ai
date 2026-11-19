@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { percent, shortTime } from "./format";
+import { percent, plural, shortTime } from "./format";
 
 describe("shortTime", () => {
   const now = new Date(2026, 10, 19, 18, 0);
@@ -22,5 +22,12 @@ describe("percent", () => {
   it("rounds to one decimal and handles missing values", () => {
     expect(percent(53.333)).toBe("53.3%");
     expect(percent(null)).toBe("—");
+  });
+});
+
+describe("plural", () => {
+  it("adds s except for one", () => {
+    expect(plural(1, "attempt")).toBe("1 attempt");
+    expect(plural(0, "attempt")).toBe("0 attempts");
   });
 });

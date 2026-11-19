@@ -31,6 +31,7 @@ Personal AI ecosystem: a central brain that routes requests to 14 departments, w
 | `make import-legacy SQLITE=... OWNER=...` | One-time import of the prototype's SQLite data |
 | `make check` | Lint, format check, mypy strict, pytest, ESLint, TypeScript, Next build |
 | `make check-fast` | Same without the Next build |
+| `make api-types` | Regenerate `apps/web/openapi.json` + `src/lib/api-types.ts` after any API change (`make check` fails if stale) |
 
 PostgreSQL 17 runs as a Homebrew service; binaries are in `/opt/homebrew/opt/postgresql@17/bin` (not on PATH).
 
@@ -43,3 +44,4 @@ PostgreSQL 17 runs as a Homebrew service; binaries are in `/opt/homebrew/opt/pos
 - API routes live under `/api/` so the web app and API share one origin on Vercel.
 - **Auth:** every feature router is mounted with `Depends(get_current_user)` in `app/main.py`; only `/api/health` and `/api/auth/*` are public. `tests/test_auth.py` walks every route to enforce this; update its count guard when adding routes. Tests use `client` (logged in) or `anon_client`.
 - Match existing style: ruff (line length 100), mypy strict, typed function signatures.
+- **Web app:** pages live in `apps/web/src/app/(app)/` (signed-in, wrapped by `AppShell`) and `src/app/login/`. Call the API only through `api` / `unwrap` in `src/lib/api.ts` (typed from OpenAPI); load data with `useApi`. Unit tests are Vitest (`*.test.ts`). Check UI changes visually at phone width (390px) as well as desktop.

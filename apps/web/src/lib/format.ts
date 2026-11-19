@@ -16,3 +16,8 @@ function startOfDay(date: Date): Date {
 export function percent(value: number | null | undefined): string {
   return value === null || value === undefined ? "—" : `${Math.round(value * 10) / 10}%`;
 }
+
+/** "1 attempt", "3 attempts". */
+export function plural(count: number, word: string): string {
+  return `${count} ${word}${count === 1 ? "" : "s"}`;
+}

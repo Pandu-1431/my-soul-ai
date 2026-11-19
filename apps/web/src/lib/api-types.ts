@@ -446,7 +446,7 @@ export interface components {
              * Title
              * @default New conversation
              */
-            title: string;
+            title?: string;
         };
         /** ConversationOut */
         ConversationOut: {
@@ -482,7 +482,7 @@ export interface components {
              * Limit
              * @default 3
              */
-            limit: number;
+            limit?: number;
             /** Question */
             question: string;
         };
@@ -504,29 +504,29 @@ export interface components {
              * Category
              * @default general
              */
-            category: string;
+            category?: string;
             /**
              * Confidence
              * @default 1
              */
-            confidence: number;
+            confidence?: number;
             /**
              * Content
              * @default
              */
-            content: string;
+            content?: string;
             /** Expires At */
             expires_at?: string | null;
             /**
              * Importance
              * @default 3
              */
-            importance: number;
+            importance?: number;
             /**
              * Source
              * @default user
              */
-            source: string;
+            source?: string;
             /** Tags */
             tags?: string[];
             /** Title */
@@ -536,7 +536,7 @@ export interface components {
              * @default general
              * @enum {string}
              */
-            type: "preference" | "goal" | "project" | "learning" | "research" | "temporary" | "general";
+            type?: "preference" | "goal" | "project" | "learning" | "research" | "temporary" | "general";
         };
         /** MemoryOut */
         MemoryOut: {
@@ -600,7 +600,7 @@ export interface components {
              * Feedback
              * @default
              */
-            feedback: string;
+            feedback?: string;
             /** Max Score */
             max_score: number;
             /** Score */
@@ -632,7 +632,7 @@ export interface components {
              * Url
              * @default
              */
-            url: string;
+            url?: string;
         };
         /** TopicIn */
         TopicIn: {
@@ -640,7 +640,7 @@ export interface components {
              * Confidence
              * @default 0
              */
-            confidence: number;
+            confidence?: number;
             /**
              * Status
              * @enum {string}

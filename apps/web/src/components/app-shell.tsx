@@ -30,16 +30,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     if (!loading && !user) router.replace(`/login?next=${encodeURIComponent(pathname)}`);
   }, [loading, user, pathname, router]);
 
-  if (loading || !user) {
-    return (
-      <div className="flex flex-1 items-center justify-center">
-        <Spinner />
-      </div>
-    );
-  }
+  // The page is always rendered (so Next.js can prerender it for instant navigation)
+  // but stays hidden until the session is confirmed. Its data requests run in
+  // parallel; if the session is missing they get 401 and redirect to /login.
+  const signedIn = !loading && user !== null;
 
   return (
     <div className="flex min-h-dvh flex-1">
+      {!signedIn && (
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-background">
+          <Spinner />
+        </div>
+      )}
       <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r border-border bg-surface p-4 md:flex">
         <div className="mb-6 text-lg font-semibold tracking-tight">MY SOUL AI</div>
         <nav className="flex flex-col gap-1">
@@ -60,7 +62,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <div className="mt-auto border-t border-border pt-4 text-xs text-muted">
-          <div className="truncate">{user.email}</div>
+          <div className="truncate">{user?.email}</div>
           <button
             onClick={() => void logout().then(() => router.replace("/login"))}
             className="mt-2 text-foreground hover:text-accent"
@@ -70,7 +72,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 pb-20 md:pb-0">{children}</main>
+      <main className="min-w-0 flex-1 pb-20 md:pb-0" aria-hidden={!signedIn}>
+        {children}
+      </main>
 
       <nav className="fixed inset-x-0 bottom-0 z-10 flex border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
         {NAV.map((item) => (

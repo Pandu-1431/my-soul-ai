@@ -41,9 +41,12 @@ set-password:
 	cd $(API) && .venv/bin/python -m app.auth.set_password "$(EMAIL)"
 
 ## Regenerate the web app's TypeScript types from the API's OpenAPI schema.
+## OUT=<dir> writes them elsewhere (used by check-web to detect stale types).
+OUT ?= $(WEB)
 api-types:
-	cd $(API) && .venv/bin/python -c "import json; from app.main import app; print(json.dumps(app.openapi(), indent=1, sort_keys=True))" > ../web/openapi.json
-	cd $(WEB) && npx openapi-typescript openapi.json -o src/lib/api-types.ts --alphabetize > /dev/null
+	@mkdir -p $(OUT)/src/lib
+	cd $(API) && .venv/bin/python -c "import json; from app.main import app; print(json.dumps(app.openapi(), indent=1, sort_keys=True))" > $(abspath $(OUT))/openapi.json
+	cd $(WEB) && npx openapi-typescript $(abspath $(OUT))/openapi.json -o $(abspath $(OUT))/src/lib/api-types.ts --alphabetize --default-non-nullable false > /dev/null
 
 ## Full gate: everything must pass before a commit or PR.
 check: check-api check-web
@@ -57,7 +60,10 @@ check-api:
 		&& .venv/bin/mypy && .venv/bin/pytest -q
 
 check-web:
-	@# The committed API types must match the current API (run `make api-types` after API changes).
-	@$(MAKE) -s api-types && git diff --quiet -- $(WEB)/openapi.json $(WEB)/src/lib/api-types.ts \
-		|| (echo "API types are out of date: run 'make api-types' and commit"; exit 1)
+	@# The web app's API types must match the current API (run `make api-types` after API changes).
+	@tmp=$$(mktemp -d); $(MAKE) -s api-types OUT=$$tmp \
+		&& cmp -s $$tmp/openapi.json $(WEB)/openapi.json \
+		&& cmp -s $$tmp/src/lib/api-types.ts $(WEB)/src/lib/api-types.ts; \
+		status=$$?; rm -rf $$tmp; \
+		if [ $$status -ne 0 ]; then echo "API types are out of date: run 'make api-types'"; exit 1; fi
 	cd $(WEB) && npm run -s lint && npm run -s typecheck && npx vitest run --passWithNoTests
