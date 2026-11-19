@@ -30,9 +30,9 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 |---|---|---|
 | M0 | Harness + skeleton: tools, `legacy/`, monorepo layout, CLAUDE.md, `make check`, guardrails, blueprint into repo | ✅ |
 | M1 | PostgreSQL schema + migrations + SQLite→Postgres import | ✅ |
-| M2 | Port backend to FastAPI, merge duplicate versions, parity tests | ✅ (a–e, PR pending) |
-| M3 | Authentication + sessions (roadmap P1) | ✅ (PR pending) |
-| M4 | Next.js PWA: dashboard, chat, UPSC, approval inbox shell (P2, P8) | ⬜ |
+| M2 | Port backend to FastAPI, merge duplicate versions, parity tests | ✅ |
+| M3 | Authentication + sessions (roadmap P1) | ✅ |
+| M4 | Next.js PWA: dashboard, chat, UPSC, approval inbox shell (P2, P8) | ✅ (PR pending) |
 | M5 | User-controlled memory (P3) | ⬜ |
 | M6 | Central brain flow + research pipeline + routing evals (P4, P5) | ⬜ |
 | M7 | Approval engine + audit log (P7) | ⬜ |
@@ -47,18 +47,17 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 - Not ported (unused in the prototype's chat): brain.py v1 keyword list, central_brain_v4 unified-memory result, conversation_memory search. Revisit conversation search in M5 as an opt-in feature.
 - Memories are sent to the AI only with `MYSOUL_AI_SHARE_MEMORIES=true` (off by default, as in the prototype).
 - When deploying (M10): set `MYSOUL_ENV=production`, `MYSOUL_TRUST_PROXY_HEADERS=true`, and `MYSOUL_ALLOWED_ORIGINS` if the web app is on another origin.
-- Login exists since M3. Before first use the owner runs `make set-password EMAIL=projects@f9tech.com` in their own Terminal (password prompt, nothing echoed).
+- Owner password set on local `mysoul_dev` (2026-11-19).
 - Possible improvement (M6): OpenAlex often returns works without abstracts, which are skipped; request extra results and keep those with abstracts.
 - The 3 imported notes are memories of type `general`; classify them in M5.
 - Tests show a harmless deprecation warning (Starlette prefers `httpx2` over `httpx`); swapping packages was blocked by the auto-mode safety check, so the owner decides later.
-- Web app has lint + type checks but no unit test runner yet; add Vitest in M4 when real UI arrives.
 - PostgreSQL 17 is keg-only in Homebrew: binaries at `/opt/homebrew/opt/postgresql@17/bin` (not on PATH by default).
 
 ## Dev environment (Mac)
 Node 26.13.1 · npm 11.20 · Python 3.12.16 (`python3.12`) · PostgreSQL 17.12 running as a Homebrew service on localhost:5432 · pgvector 0.8.7 · gh 2.105.0 (logged in as Pandu-1431; repo is private)
 
 ## Current step
-M2 and M3 complete and reviewed; branches `m2-backend` and `m3-auth` (stacked) are local only. Next: owner pushes both; Claude opens PR #3 (M2 → main) and PR #4 (M3 → m2-backend, retargets to main after #3 merges), watches CI, owner approves merges. Then owner runs `make set-password`. Then M4 (Next.js app).
+M4 complete on branch `m4-web` (local). Next: owner pushes; PR; merge. Then M5 (user-controlled memory: edit, reclassify, retention).
 
 ## Session log
 - 2026-11-19: Studied prototype and blueprint. Agreed stack, hosting and working agreement. Created this tracker.
@@ -73,3 +72,5 @@ M2 and M3 complete and reviewed; branches `m2-backend` and `m3-auth` (stacked) a
 - 2026-11-19: M2e — UPSC records, progress, analytics, study plan, daily schedule in `app/upsc/` with 8 endpoints under `/api/upsc`; "today" uses `MYSOUL_TIMEZONE` (Asia/Kolkata); hand-computed parity tests; 159 tests. **M2 complete.** UPSC dashboard page moves to M4.
 - 2026-11-19: M3 — login with argon2 password hashes, hashed session tokens in an HttpOnly SameSite=Lax cookie (30 days), DB-backed rate limit (5/email, 20/IP per 15 min), all feature routes require login (route-walking test), cross-site write blocking, API docs hidden outside development, `make set-password`; migration 0002 (applied to local `mysoul_dev`); 176 tests; live login/logout verified.
 - 2026-11-19: Independent code review of M2+M3 (10 findings, all fixed with regression tests): login timing leak, rate-limit race, owner lockout, spoofable client IP, unpruned login attempts, per-request session write, expired memories recalled, AI call inside a DB transaction, oversized-score 500, undocumented settings. M2 alone: 162 tests; M3: 184 tests.
+- 2026-11-19: PRs #3 (M2) and #5 (M3) merged (#4 auto-closed when its base branch was deleted; replaced by #5). Owner set local password.
+- 2026-11-19: M4 — Next.js app: login, signed-in shell (sidebar / phone tab bar), home dashboard, chat (Markdown + KaTeX, department picker), memories, UPSC (stats, plan, timetable, revisions, logging forms), approvals inbox placeholder; installable PWA (manifest + icons); typed API client from OpenAPI with a stale-types check; Vitest. Verified live through the dev proxy and by phone/desktop screenshots via headless Chrome; fixed page-scroll and Chrome scrollIntoView issues found that way.
