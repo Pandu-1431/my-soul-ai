@@ -48,7 +48,7 @@ def test_every_route_requires_login_except_public_ones(anon_client: TestClient) 
             response = anon_client.request(method, path, json={})
             assert response.status_code == 401, f"{method} {route_path} is not protected"
             checked += 1
-    assert checked >= 23  # guard: the loop really exercised the routes (23 as of M3)
+    assert checked >= 26  # guard: the loop really exercised the routes (26 as of M5)
 
 
 # Login and sessions

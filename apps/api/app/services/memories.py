@@ -1,4 +1,5 @@
 import re
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import ColumnElement, Select, func, or_, select
 
@@ -10,6 +11,16 @@ STOP_WORDS = frozenset(
     "what when where how can me my into prepare".split()
 )
 MAX_SEARCH_WORDS = 8
+
+
+TEMPORARY_LIFETIME = timedelta(days=7)
+
+
+def apply_retention(memory: Memory) -> None:
+    """Retention rule (blueprint diagram 05): temporary memories expire after 7 days
+    unless the owner chose a date."""
+    if memory.type == "temporary" and memory.expires_at is None:
+        memory.expires_at = datetime.now(UTC) + TEMPORARY_LIFETIME
 
 
 def not_expired() -> ColumnElement[bool]:

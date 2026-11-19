@@ -1,7 +1,14 @@
 from datetime import datetime
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+    model_validator,
+)
 
 from app.models import MEMORY_TYPES
 
@@ -19,26 +26,59 @@ class DepartmentOut(Out):
     description: str
 
 
+Category = Annotated[str, StringConstraints(strip_whitespace=True, max_length=50)]
+Importance = Annotated[int, Field(ge=1, le=5)]
+Confidence = Annotated[float, Field(ge=0, le=1)]
+Tags = Annotated[list[str], Field(max_length=30)]
+
+
+def _split_tags(value: object) -> object:
+    # The prototype accepted "a, b, c" as well as a list.
+    if isinstance(value, str):
+        value = value.split(",")
+    if isinstance(value, list):
+        return [str(t).strip()[:50] for t in value if str(t).strip()]
+    return value
+
+
 class MemoryCreate(BaseModel):
     title: Title
     content: str = Field(default="", max_length=20_000)
     type: MemoryType = "general"
-    category: Annotated[str, StringConstraints(strip_whitespace=True, max_length=50)] = "general"
+    category: Category = "general"
     source: Annotated[str, StringConstraints(strip_whitespace=True, max_length=100)] = "user"
-    importance: int = Field(default=3, ge=1, le=5)
-    confidence: float = Field(default=1.0, ge=0, le=1)
-    tags: list[str] = Field(default_factory=list, max_length=30)
+    importance: Importance = 3
+    confidence: Confidence = 1.0
+    tags: Tags = Field(default_factory=list)
     expires_at: datetime | None = None
 
-    @field_validator("tags", mode="before")
-    @classmethod
-    def split_tags(cls, value: object) -> object:
-        # The prototype accepted "a, b, c" as well as a list.
-        if isinstance(value, str):
-            value = value.split(",")
-        if isinstance(value, list):
-            return [str(t).strip()[:50] for t in value if str(t).strip()]
-        return value
+    _tags = field_validator("tags", mode="before")(_split_tags)
+
+
+class MemoryUpdate(BaseModel):
+    """Partial edit: only the fields sent are changed. Send expires_at: null to keep forever."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    title: Title | None = None
+    content: str | None = Field(default=None, max_length=20_000)
+    type: MemoryType | None = None
+    category: Category | None = None
+    importance: Importance | None = None
+    confidence: Confidence | None = None
+    tags: Tags | None = None
+    expires_at: datetime | None = None
+
+    _tags = field_validator("tags", mode="before")(_split_tags)
+
+    @model_validator(mode="after")
+    def only_expiry_can_be_cleared(self) -> Self:
+        cleared = [
+            f for f in self.model_fields_set if f != "expires_at" and getattr(self, f) is None
+        ]
+        if cleared:
+            raise ValueError(f"{', '.join(sorted(cleared))} cannot be null")
+        return self
 
 
 class MemoryOut(Out):
@@ -101,3 +141,7 @@ class ChatResponse(BaseModel):
     status: str
     user_message: MessageOut
     assistant_message: MessageOut
+
+
+class UserSettings(BaseModel):
+    share_memories_with_ai: bool

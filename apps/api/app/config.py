@@ -31,8 +31,6 @@ class Settings(BaseSettings):
     # Free OpenRouter fallback when Gemini is temporarily unavailable; off by default.
     ai_enable_fallback: bool = False
     ai_openrouter_key: SecretStr = SecretStr("")
-    # Send relevant saved memories to the AI provider (prototype: MY_SOUL_AI_SHARE_MEMORIES=1).
-    ai_share_memories: bool = False
 
     @field_validator("ai_provider", mode="before")
     @classmethod

@@ -11,7 +11,10 @@ import { shortTime } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
 
 type Message = Schemas["MessageOut"] & { pending?: boolean };
-type ChatMeta = Pick<Schemas["ChatResponse"], "department" | "routing_method" | "status">;
+type ChatMeta = Pick<
+  Schemas["ChatResponse"],
+  "department" | "routing_method" | "status" | "relevant_memories" | "memories_shared_with_ai"
+>;
 
 function ChatScreen() {
   const router = useRouter();
@@ -157,6 +160,12 @@ function ChatScreen() {
               → {meta.department.name}
               {meta.status === "mock" && " · mock AI"}
               {meta.status === "gateway_unavailable" && " · AI unavailable"}
+              {meta.relevant_memories.length > 0 && (
+                <span title={meta.relevant_memories.map((m) => m.title).join(", ")}>
+                  {` · ${meta.relevant_memories.length} memor${meta.relevant_memories.length === 1 ? "y" : "ies"} matched`}
+                  {meta.memories_shared_with_ai ? " (shared with AI)" : " (not shared)"}
+                </span>
+              )}
             </span>
           )}
           <button className="ml-auto text-xs text-accent lg:hidden" onClick={() => openConversation(null)}>
