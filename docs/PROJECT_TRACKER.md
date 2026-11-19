@@ -31,7 +31,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 | M0 | Harness + skeleton: tools, `legacy/`, monorepo layout, CLAUDE.md, `make check`, guardrails, blueprint into repo | ✅ |
 | M1 | PostgreSQL schema + migrations + SQLite→Postgres import | ✅ |
 | M2 | Port backend to FastAPI, merge duplicate versions, parity tests | ✅ (a–e, PR pending) |
-| M3 | Authentication + sessions (roadmap P1) | ⬜ |
+| M3 | Authentication + sessions (roadmap P1) | ✅ (PR pending) |
 | M4 | Next.js PWA: dashboard, chat, UPSC, approval inbox shell (P2, P8) | ⬜ |
 | M5 | User-controlled memory (P3) | ⬜ |
 | M6 | Central brain flow + research pipeline + routing evals (P4, P5) | ⬜ |
@@ -42,12 +42,12 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 
 ## Open items
 - Phone data imported into local `mysoul_dev` only (copy kept at `~/Downloads/my-soul-ai-main/mysoul_transfer.db`, outside git). It reaches Neon only when we deploy (M10), by re-running `make import-legacy` against Neon.
-- Single-owner mode until M3: every request acts as `MYSOUL_OWNER_EMAIL` (set in local `apps/api/.env`, gitignored).
 - The prototype's `/notes` endpoints are merged into `/api/memories` (same table in the prototype).
 - Real AI on the Mac: owner copies the Gemini key into `apps/api/.env` as `MYSOUL_AI_PROVIDER=gemini` + `MYSOUL_AI_API_KEY=...` (Claude cannot read .env). Tests force mock mode regardless.
 - Not ported (unused in the prototype's chat): brain.py v1 keyword list, central_brain_v4 unified-memory result, conversation_memory search. Revisit conversation search in M5 as an opt-in feature.
 - Memories are sent to the AI only with `MYSOUL_AI_SHARE_MEMORIES=true` (off by default, as in the prototype).
-- **Do not deploy before M3 (login).** The prototype restricted research endpoints to the phone itself; the new API is open to anyone who can reach it until authentication exists.
+- When deploying (M10): set `MYSOUL_ENV=production`, `MYSOUL_TRUST_PROXY_HEADERS=true`, and `MYSOUL_ALLOWED_ORIGINS` if the web app is on another origin.
+- Login exists since M3. Before first use the owner runs `make set-password EMAIL=projects@f9tech.com` in their own Terminal (password prompt, nothing echoed).
 - Possible improvement (M6): OpenAlex often returns works without abstracts, which are skipped; request extra results and keep those with abstracts.
 - The 3 imported notes are memories of type `general`; classify them in M5.
 - Tests show a harmless deprecation warning (Starlette prefers `httpx2` over `httpx`); swapping packages was blocked by the auto-mode safety check, so the owner decides later.
@@ -58,7 +58,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 Node 26.13.1 · npm 11.20 · Python 3.12.16 (`python3.12`) · PostgreSQL 17.12 running as a Homebrew service on localhost:5432 · pgvector 0.8.7 · gh 2.105.0 (logged in as Pandu-1431; repo is private)
 
 ## Current step
-M2 complete on `m2-backend` (not yet pushed). Owner approved (2026-11-19, while away): M2e, M3 login, a code-review pass, and PR preparation. Next: M3 on branch `m3-auth`.
+M2 and M3 complete and reviewed; branches `m2-backend` and `m3-auth` (stacked) are local only. Next: owner pushes both; Claude opens PR #3 (M2 → main) and PR #4 (M3 → m2-backend, retargets to main after #3 merges), watches CI, owner approves merges. Then owner runs `make set-password`. Then M4 (Next.js app).
 
 ## Session log
 - 2026-11-19: Studied prototype and blueprint. Agreed stack, hosting and working agreement. Created this tracker.
@@ -71,3 +71,5 @@ M2 complete on `m2-backend` (not yet pushed). Owner approved (2026-11-19, while 
 - 2026-11-19: M2c — one central brain (`app/brain/`): routing_v2 phrases, weighted memory recall, context builder, UPSC prompts (verified identical), CSAT exact maths, `POST /api/chat` with the prototype's fallback reply; 99 tests; live mock chat verified on the test database.
 - 2026-11-19: M2d — research ported to `app/research/` (Wikipedia + OpenAlex discovery, source-grounded research, evidence comparison, auto and multi-source verification); 5 endpoints under `/api/research`; prompts verified identical; 123 tests; live Wikipedia/OpenAlex call verified.
 - 2026-11-19: M2e — UPSC records, progress, analytics, study plan, daily schedule in `app/upsc/` with 8 endpoints under `/api/upsc`; "today" uses `MYSOUL_TIMEZONE` (Asia/Kolkata); hand-computed parity tests; 159 tests. **M2 complete.** UPSC dashboard page moves to M4.
+- 2026-11-19: M3 — login with argon2 password hashes, hashed session tokens in an HttpOnly SameSite=Lax cookie (30 days), DB-backed rate limit (5/email, 20/IP per 15 min), all feature routes require login (route-walking test), cross-site write blocking, API docs hidden outside development, `make set-password`; migration 0002 (applied to local `mysoul_dev`); 176 tests; live login/logout verified.
+- 2026-11-19: Independent code review of M2+M3 (10 findings, all fixed with regression tests): login timing leak, rate-limit race, owner lockout, spoofable client IP, unpruned login attempts, per-request session write, expired memories recalled, AI call inside a DB transaction, oversized-score 500, undocumented settings. M2 alone: 162 tests; M3: 184 tests.

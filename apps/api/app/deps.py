@@ -1,25 +1,33 @@
 from typing import Annotated
 
-from fastapi import Depends
-from sqlalchemy import select
+from fastapi import Depends, HTTPException, Request, status
 from sqlalchemy.orm import Session
 
+from app.auth.service import user_for_token
 from app.config import get_settings
 from app.db import get_session
 from app.models import User
 
+SESSION_COOKIE = "mysoul_session"
+
 DbSession = Annotated[Session, Depends(get_session)]
 
 
-def get_current_user(session: DbSession) -> User:
-    """Single-owner mode until M3 adds login: the configured owner, created on first use."""
-    email = get_settings().owner_email
-    user = session.scalar(select(User).where(User.email == email))
+def get_current_user(request: Request, session: DbSession) -> User:
+    token = request.cookies.get(SESSION_COOKIE)
+    user = user_for_token(session, token) if token else None
     if user is None:
-        user = User(email=email)
-        session.add(user)
-        session.commit()
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Login required")
     return user
 
 
 CurrentUser = Annotated[User, Depends(get_current_user)]
+
+
+def client_ip(request: Request) -> str:
+    """The socket address, or X-Forwarded-For when explicitly trusted (behind Vercel)."""
+    if get_settings().trust_proxy_headers:
+        forwarded = request.headers.get("x-forwarded-for", "")
+        if forwarded:
+            return forwarded.split(",")[0].strip()[:64]
+    return (request.client.host if request.client else "unknown")[:64]

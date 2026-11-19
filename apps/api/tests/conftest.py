@@ -4,7 +4,6 @@ import os
 os.environ["MYSOUL_DATABASE_URL"] = os.environ.get(
     "MYSOUL_TEST_DATABASE_URL", "postgresql+psycopg://localhost:5432/mysoul_test"
 )
-os.environ["MYSOUL_OWNER_EMAIL"] = "owner@example.com"
 # Environment variables beat apps/api/.env, so real AI keys there can never reach a test.
 os.environ.update(
     MYSOUL_AI_PROVIDER="mock",
@@ -27,7 +26,9 @@ from sqlalchemy import text  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
 from app.db import engine, get_session  # noqa: E402
+from app.deps import get_current_user  # noqa: E402
 from app.main import app  # noqa: E402
+from app.models import User  # noqa: E402
 
 API_ROOT = Path(__file__).resolve().parent.parent
 
@@ -54,10 +55,25 @@ def db() -> Iterator[Session]:
 
 
 @pytest.fixture
-def client(db: Session) -> Iterator[TestClient]:
-    """API client whose requests share the test's rolled-back session."""
+def owner(db: Session) -> User:
+    user = User(email="owner@example.com")
+    db.add(user)
+    db.flush()
+    return user
+
+
+@pytest.fixture
+def anon_client(db: Session) -> Iterator[TestClient]:
+    """A visitor who is not logged in; requests share the test's rolled-back session."""
     app.dependency_overrides[get_session] = lambda: db
     try:
         yield TestClient(app)
     finally:
         app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def client(anon_client: TestClient, owner: User) -> TestClient:
+    """Logged in as `owner` (login itself is covered in test_auth.py)."""
+    app.dependency_overrides[get_current_user] = lambda: owner
+    return anon_client

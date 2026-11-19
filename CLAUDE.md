@@ -27,6 +27,8 @@ Personal AI ecosystem: a central brain that routes requests to 14 departments, w
 | `make setup` | venv + npm install + local databases |
 | `make dev` | API on :8000 and web on :3000 (web proxies `/api/*` to the API in development) |
 | `make migrate` | Apply Alembic migrations to `mysoul_dev` |
+| `make set-password EMAIL=...` | Set or reset a login password (prompts; run in your own terminal) |
+| `make import-legacy SQLITE=... OWNER=...` | One-time import of the prototype's SQLite data |
 | `make check` | Lint, format check, mypy strict, pytest, ESLint, TypeScript, Next build |
 | `make check-fast` | Same without the Next build |
 
@@ -39,4 +41,5 @@ PostgreSQL 17 runs as a Homebrew service; binaries are in `/opt/homebrew/opt/pos
 - **External actions** (email, calendar, posting, file services) only run through the approval engine (blueprint diagram 06): preview → payload fingerprint → one-time approval → execute → audit. No exceptions, including "just for testing".
 - **Database changes** go through Alembic migrations; never edit tables by hand.
 - API routes live under `/api/` so the web app and API share one origin on Vercel.
+- **Auth:** every feature router is mounted with `Depends(get_current_user)` in `app/main.py`; only `/api/health` and `/api/auth/*` are public. `tests/test_auth.py` walks every route to enforce this; update its count guard when adding routes. Tests use `client` (logged in) or `anon_client`.
 - Match existing style: ruff (line length 100), mypy strict, typed function signatures.
