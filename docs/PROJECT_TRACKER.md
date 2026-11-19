@@ -30,7 +30,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 |---|---|---|
 | M0 | Harness + skeleton: tools, `legacy/`, monorepo layout, CLAUDE.md, `make check`, guardrails, blueprint into repo | ✅ |
 | M1 | PostgreSQL schema + migrations + SQLite→Postgres import | ✅ |
-| M2 | Port backend to FastAPI, merge duplicate versions, parity tests | 🟨 a ✅ · b ✅ · c ✅ · d ✅ · e ⬜ |
+| M2 | Port backend to FastAPI, merge duplicate versions, parity tests | ✅ (a–e, PR pending) |
 | M3 | Authentication + sessions (roadmap P1) | ⬜ |
 | M4 | Next.js PWA: dashboard, chat, UPSC, approval inbox shell (P2, P8) | ⬜ |
 | M5 | User-controlled memory (P3) | ⬜ |
@@ -58,7 +58,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 Node 26.13.1 · npm 11.20 · Python 3.12.16 (`python3.12`) · PostgreSQL 17.12 running as a Homebrew service on localhost:5432 · pgvector 0.8.7 · gh 2.105.0 (logged in as Pandu-1431; repo is private)
 
 ## Current step
-M2 on branch `m2-backend`. M2a–d done. Next: M2e — UPSC features (awaiting approval).
+M2 complete on `m2-backend` (not yet pushed). Owner approved (2026-11-19, while away): M2e, M3 login, a code-review pass, and PR preparation. Next: M3 on branch `m3-auth`.
 
 ## Session log
 - 2026-11-19: Studied prototype and blueprint. Agreed stack, hosting and working agreement. Created this tracker.
@@ -70,3 +70,4 @@ M2 on branch `m2-backend`. M2a–d done. Next: M2e — UPSC features (awaiting a
 - 2026-11-19: M2b — AI gateway ported to `app/ai/gateway.py` (mock / Gemini with 1s,2s retries / OpenAI-compatible / free OpenRouter fallback), httpx with simulated providers in tests; settings renamed MY_SOUL_AI_* → MYSOUL_AI_*; 70 tests.
 - 2026-11-19: M2c — one central brain (`app/brain/`): routing_v2 phrases, weighted memory recall, context builder, UPSC prompts (verified identical), CSAT exact maths, `POST /api/chat` with the prototype's fallback reply; 99 tests; live mock chat verified on the test database.
 - 2026-11-19: M2d — research ported to `app/research/` (Wikipedia + OpenAlex discovery, source-grounded research, evidence comparison, auto and multi-source verification); 5 endpoints under `/api/research`; prompts verified identical; 123 tests; live Wikipedia/OpenAlex call verified.
+- 2026-11-19: M2e — UPSC records, progress, analytics, study plan, daily schedule in `app/upsc/` with 8 endpoints under `/api/upsc`; "today" uses `MYSOUL_TIMEZONE` (Asia/Kolkata); hand-computed parity tests; 159 tests. **M2 complete.** UPSC dashboard page moves to M4.

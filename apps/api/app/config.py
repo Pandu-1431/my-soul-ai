@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://localhost:5432/mysoul_dev"
     # Until authentication (M3), every request acts as this single owner.
     owner_email: str = "owner@localhost"
+    # "Today" for study plans and overdue revisions; servers (Vercel) run on UTC.
+    timezone: str = "Asia/Kolkata"
 
     # AI gateway (ported from the prototype's MY_SOUL_AI_* settings).
     # "mock" never contacts a provider and labels its replies as not real AI.
