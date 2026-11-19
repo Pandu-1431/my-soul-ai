@@ -15,6 +15,7 @@ if config.config_file_name is not None:
 # add your model's MetaData object here
 # for 'autogenerate' support
 # from myapp import mymodel
+from app import models  # noqa: E402, F401  (registers tables on Base.metadata)
 from app.config import get_settings  # noqa: E402
 from app.db import Base  # noqa: E402
 
