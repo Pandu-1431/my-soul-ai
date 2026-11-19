@@ -63,6 +63,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <div className="mt-auto border-t border-border pt-4 text-xs text-muted">
+          <Link href="/departments" className="mb-2 block text-foreground hover:text-accent">
+            Departments
+          </Link>
           <Link href="/settings" className="mb-2 block text-foreground hover:text-accent">
             Settings
           </Link>

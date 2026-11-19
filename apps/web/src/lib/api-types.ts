@@ -664,6 +664,11 @@ export interface components {
         DepartmentOut: {
             /** Description */
             description: string;
+            /**
+             * Has Workspace
+             * @default false
+             */
+            has_workspace?: boolean;
             /** Id */
             id: string;
             /** Name */

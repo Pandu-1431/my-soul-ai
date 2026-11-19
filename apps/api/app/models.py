@@ -275,6 +275,30 @@ class UpscRevision(Base):
     created_at: Mapped[datetime] = _created()
 
 
+class DepartmentItem(Base):
+    """Generic record for specialist departments (M9): tasks, habits, goals, flashcards,
+    clients, volunteers, watchlist entries, drafts... `kind` names the record type
+    within the department; `data` holds kind-specific fields validated by that
+    department's own schema (see app/depts/)."""
+
+    __tablename__ = "department_items"
+    __table_args__ = (
+        Index("ix_department_items_user_dept_kind", "user_id", "department_id", "kind"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    user_id: Mapped[int] = _owner()
+    department_id: Mapped[str] = mapped_column(ForeignKey("departments.id"))
+    kind: Mapped[str] = mapped_column(String(40))
+    title: Mapped[str] = mapped_column(String(300))
+    body: Mapped[str] = mapped_column(Text, default="", server_default="")
+    data: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, server_default="{}")
+    status: Mapped[str] = mapped_column(String(30), default="open", server_default="open")
+    due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created()
+    updated_at: Mapped[datetime] = _created()
+
+
 class Approval(Base):
     """One proposed action awaiting the owner (blueprint diagram 06); see app/approvals."""
 

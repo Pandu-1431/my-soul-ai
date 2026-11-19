@@ -341,6 +341,11 @@
       "title": "Description",
       "type": "string"
      },
+     "has_workspace": {
+      "default": false,
+      "title": "Has Workspace",
+      "type": "boolean"
+     },
      "id": {
       "title": "Id",
       "type": "string"

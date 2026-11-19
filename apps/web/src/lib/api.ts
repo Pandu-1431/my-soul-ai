@@ -56,3 +56,30 @@ export async function unwrap<T>(
   if (!response.ok) throw new ApiError(response.status, errorMessage(error, response.status));
   return data as T;
 }
+
+/**
+ * Untyped JSON call for department workspaces (/api/d/<id>/...), whose routes are
+ * added by departments independently. Same session cookie, 401 redirect and
+ * error messages as `api`.
+ */
+export async function apiFetch<T>(
+  method: "GET" | "POST" | "PATCH" | "DELETE",
+  path: string,
+  body?: unknown,
+): Promise<T> {
+  const response = await fetch(path, {
+    method,
+    credentials: "same-origin",
+    headers: body === undefined ? undefined : { "content-type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (response.status === 401 && typeof window !== "undefined") {
+    const next = encodeURIComponent(window.location.pathname + window.location.search);
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign(`/login?next=${next}`);
+  }
+  const text = await response.text();
+  const parsed: unknown = text ? JSON.parse(text) : undefined;
+  if (!response.ok) throw new ApiError(response.status, errorMessage(parsed, response.status));
+  return parsed as T;
+}

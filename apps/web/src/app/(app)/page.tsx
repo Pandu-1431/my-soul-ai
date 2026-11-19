@@ -83,12 +83,16 @@ export default function HomePage() {
               <Stat label="Saved memories" value={home.data.memories.length} hint="Used to personalise answers" />
             </Card>
 
-            <Card title="Departments" className="md:col-span-2">
+            <Card
+              title="Departments"
+              className="md:col-span-2"
+              action={<Link href="/departments" className="text-xs text-accent">All workspaces</Link>}
+            >
               <div className="flex flex-wrap gap-2">
                 {home.data.departments.map((d) => (
                   <Link
                     key={d.id}
-                    href={`/chat?d=${d.id}`}
+                    href={d.has_workspace ? (d.id === "upsc" ? "/upsc" : `/d/${d.id}`) : `/chat?d=${d.id}`}
                     title={d.description}
                     className="rounded-full border border-border px-3 py-1 text-xs hover:border-accent hover:text-accent"
                   >
