@@ -147,7 +147,10 @@ def compare_evidence(
     }
 
 
-def discover_and_research(question: str, department: Department, limit: int) -> dict[str, Any]:
+Found = tuple[dict[str, Any], list[Source]]
+
+
+def discover_and_research(question: str, department: Department, limit: int) -> Found:
     sources = wikipedia_sources(question, limit)
     if not sources:
         return {
@@ -156,7 +159,7 @@ def discover_and_research(question: str, department: Department, limit: int) -> 
             "answer": "No usable source text was found.",
             "sources": [],
             "independently_verified": False,
-        }
+        }, []
     result = research(question, sources, department)
     result["discovery"] = {
         "provider": "Wikipedia",
@@ -164,10 +167,10 @@ def discover_and_research(question: str, department: Department, limit: int) -> 
         "method": "public_api",
         "cross_checked": False,
     }
-    return result
+    return result, sources
 
 
-def auto_verify(question: str, department: Department, limit: int) -> dict[str, Any]:
+def auto_verify(question: str, department: Department, limit: int) -> Found:
     sources = wikipedia_sources(question, limit)
     if not sources:
         return {
@@ -176,7 +179,7 @@ def auto_verify(question: str, department: Department, limit: int) -> dict[str, 
             "answer": "No usable public source text found.",
             "sources": [],
             "verification": {"method": "no_evidence", "independently_verified": False},
-        }
+        }, []
     result = compare_evidence(question, sources, department)
     result["discovery"] = {
         "provider": "Wikipedia",
@@ -190,10 +193,10 @@ def auto_verify(question: str, department: Department, limit: int) -> dict[str, 
         "independent_publishers_verified": False,
         "human_review_required": True,
     }
-    return result
+    return result, sources
 
 
-def multi_source_verify(question: str, department: Department, limit: int) -> dict[str, Any]:
+def multi_source_verify(question: str, department: Department, limit: int) -> Found:
     """Wikipedia + OpenAlex; either may fail without stopping the other."""
     errors: list[str] = []
     wiki: list[Source] = []
@@ -220,7 +223,7 @@ def multi_source_verify(question: str, department: Department, limit: int) -> di
             "sources": [],
             "discovery": {"providers": providers, "errors": errors},
             "verification": {"independently_verified": False, "human_review_required": True},
-        }
+        }, []
 
     result = compare_evidence(question, selected, department)
     for ref, source in zip(result["sources"], selected, strict=True):
@@ -245,4 +248,4 @@ def multi_source_verify(question: str, department: Department, limit: int) -> di
         "independently_verified": False,
         "human_review_required": True,
     }
-    return result
+    return result, selected

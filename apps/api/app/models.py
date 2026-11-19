@@ -31,6 +31,8 @@ MESSAGE_ROLES = ("user", "assistant", "system")
 # "general" holds memories not yet classified (e.g. imported prototype notes).
 MEMORY_TYPES = ("preference", "goal", "project", "learning", "research", "temporary", "general")
 CLAIM_STATUSES = ("confirmed", "developing", "disputed", "unverified")
+CLAIM_STANCES = ("supports", "contradicts")
+RESEARCH_METHODS = ("research", "verify", "discover", "auto_verify", "multi_verify")
 UPSC_TOPIC_STATUSES = ("not_started", "in_progress", "completed")
 UPSC_EXAM_TYPES = ("Prelims", "Mains", "Sociology Optional", "CSAT")
 APPROVAL_STATUSES = ("pending", "approved", "rejected", "expired", "executed", "failed")
@@ -147,7 +149,25 @@ class Memory(Base):
     updated_at: Mapped[datetime] = _created()
 
 
+class ResearchReport(Base):
+    """One research run (blueprint diagram 04): question, answer, sources and claims."""
+
+    __tablename__ = "research_reports"
+    __table_args__ = (CheckConstraint(_in("method", RESEARCH_METHODS), name="method_valid"),)
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    user_id: Mapped[int] = _owner()
+    question: Mapped[str] = mapped_column(Text)
+    answer: Mapped[str] = mapped_column(Text)
+    method: Mapped[str] = mapped_column(String(20))
+    department_id: Mapped[str | None] = mapped_column(ForeignKey("departments.id"))
+    ai_connected: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = _created()
+
+
 class ResearchSource(Base):
+    """A source seen in research, de-duplicated per user by URL."""
+
     __tablename__ = "research_sources"
     __table_args__ = (UniqueConstraint("user_id", "url"),)
 
@@ -155,9 +175,23 @@ class ResearchSource(Base):
     user_id: Mapped[int] = _owner()
     url: Mapped[str] = mapped_column(Text)
     title: Mapped[str] = mapped_column(Text, default="")
+    excerpt: Mapped[str] = mapped_column(Text, default="", server_default="")
+    provider: Mapped[str] = mapped_column(String(50), default="", server_default="")
     publisher: Mapped[str] = mapped_column(String(200), default="")
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     fetched_at: Mapped[datetime] = _created()
+
+
+class ReportSource(Base):
+    """Which sources a report used, under the reference shown in its answer ([S1], [S2]...)."""
+
+    __tablename__ = "report_sources"
+
+    report_id: Mapped[int] = mapped_column(
+        ForeignKey("research_reports.id", ondelete="CASCADE"), primary_key=True
+    )
+    ref: Mapped[str] = mapped_column(String(5), primary_key=True)
+    source_id: Mapped[int] = mapped_column(ForeignKey("research_sources.id", ondelete="CASCADE"))
 
 
 class ResearchClaim(Base):
@@ -166,6 +200,9 @@ class ResearchClaim(Base):
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     user_id: Mapped[int] = _owner()
+    report_id: Mapped[int | None] = mapped_column(
+        ForeignKey("research_reports.id", ondelete="CASCADE"), index=True
+    )
     topic: Mapped[str] = mapped_column(String(200))
     text: Mapped[str] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(20), default="unverified")
@@ -175,6 +212,7 @@ class ResearchClaim(Base):
 
 class ClaimSource(Base):
     __tablename__ = "claim_sources"
+    __table_args__ = (CheckConstraint(_in("stance", CLAIM_STANCES), name="stance_valid"),)
 
     claim_id: Mapped[int] = mapped_column(
         ForeignKey("research_claims.id", ondelete="CASCADE"), primary_key=True
@@ -182,6 +220,7 @@ class ClaimSource(Base):
     source_id: Mapped[int] = mapped_column(
         ForeignKey("research_sources.id", ondelete="CASCADE"), primary_key=True
     )
+    stance: Mapped[str] = mapped_column(String(12), default="supports", server_default="supports")
 
 
 class UpscTopic(Base):
