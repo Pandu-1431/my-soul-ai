@@ -5,10 +5,10 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.db import get_session
-from app.routers import conversations, departments, memories
+from app.routers import chat, conversations, departments, memories
 
 app = FastAPI(title="MY SOUL AI API", version="0.1.0")
-for module in (departments, memories, conversations):
+for module in (departments, memories, conversations, chat):
     app.include_router(module.router)
 
 

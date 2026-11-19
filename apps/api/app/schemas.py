@@ -74,3 +74,30 @@ class MessageOut(Out):
     content: str
     department_id: str | None
     created_at: datetime
+
+
+class ChatRequest(BaseModel):
+    message: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=10_000)
+    ]
+    conversation_id: int | None = None
+    department_id: str | None = None
+
+
+class ChatMemoryOut(Out):
+    id: int
+    title: str
+    type: str
+    importance: int
+
+
+class ChatResponse(BaseModel):
+    conversation_id: int
+    department: DepartmentOut
+    routing_method: str
+    relevant_memories: list[ChatMemoryOut]
+    memories_shared_with_ai: bool
+    ai_connected: bool
+    status: str
+    user_message: MessageOut
+    assistant_message: MessageOut

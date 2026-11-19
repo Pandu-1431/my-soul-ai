@@ -13,6 +13,7 @@ os.environ.update(
     MYSOUL_AI_MODEL="gemini-3.5-flash-lite",
     MYSOUL_AI_ENABLE_FALLBACK="false",
     MYSOUL_AI_OPENROUTER_KEY="",
+    MYSOUL_AI_SHARE_MEMORIES="false",
 )
 
 from collections.abc import Iterator  # noqa: E402
