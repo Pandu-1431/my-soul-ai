@@ -45,10 +45,30 @@ def evaluate(router: Callable[[str], str], cases: list[tuple[str, str]]) -> Repo
 
 
 def main() -> None:
-    from app.brain.routing import route
+    """--with-ai also tries the AI fallback (needs a real provider; uses ~1 AI call per miss)."""
+    import sys
 
-    report = evaluate(lambda q: route(q).department_id, load_cases())
-    print(f"Routing accuracy: {report.correct}/{report.total} = {report.accuracy:.0%}\n")
+    from sqlalchemy import select
+
+    from app.brain.ai_router import suggest_department
+    from app.brain.routing import route
+    from app.db import SessionLocal
+    from app.models import Department
+
+    with SessionLocal() as session:
+        departments = list(session.scalars(select(Department).order_by(Department.sort_order)))
+
+    def hybrid(question: str) -> str:
+        routed = route(question)
+        if routed.method == "default":
+            return suggest_department(question, departments) or routed.department_id
+        return routed.department_id
+
+    with_ai = "--with-ai" in sys.argv
+    router = hybrid if with_ai else (lambda q: route(q).department_id)
+    report = evaluate(router, load_cases())
+    label = "keywords + AI fallback" if with_ai else "keywords only"
+    print(f"Routing accuracy ({label}): {report.correct}/{report.total} = {report.accuracy:.0%}\n")
     for department, (right, total) in report.per_department.items():
         print(f"  {department:20} {right:3}/{total:<3} {'#' * right}{'.' * (total - right)}")
     print("\nMistakes (expected -> got):")

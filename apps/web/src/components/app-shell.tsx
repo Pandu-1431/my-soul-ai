@@ -62,6 +62,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <div className="mt-auto border-t border-border pt-4 text-xs text-muted">
+          <Link href="/settings" className="mb-2 block text-foreground hover:text-accent">
+            Settings
+          </Link>
           <div className="truncate">{user?.email}</div>
           <button
             onClick={() => void logout().then(() => router.replace("/login"))}
@@ -99,9 +102,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
 export function PageHeader({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
-    <header className="px-4 pt-6 pb-4 md:px-8">
-      <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-      {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
+    <header className="flex items-start gap-3 px-4 pt-6 pb-4 md:px-8">
+      <div className="min-w-0 flex-1">
+        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
+      </div>
+      {/* Phones have no sidebar, so Settings lives in every page header there. */}
+      <Link href="/settings" aria-label="Settings" className="rounded-lg p-2 text-lg text-muted hover:text-accent md:hidden">
+        ⚙
+      </Link>
     </header>
   );
 }

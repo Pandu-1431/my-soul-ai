@@ -272,13 +272,13 @@ export interface paths {
         };
         /** Get Settings */
         get: operations["get_settings_api_settings_get"];
-        /** Update Settings */
-        put: operations["update_settings_api_settings_put"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /** Update Settings */
+        patch: operations["update_settings_api_settings_patch"];
         trace?: never;
     };
     "/api/upsc/analytics": {
@@ -703,8 +703,17 @@ export interface components {
         };
         /** UserSettings */
         UserSettings: {
+            /** Ai Routing */
+            ai_routing: boolean;
             /** Share Memories With Ai */
             share_memories_with_ai: boolean;
+        };
+        /** UserSettingsUpdate */
+        UserSettingsUpdate: {
+            /** Ai Routing */
+            ai_routing?: boolean | null;
+            /** Share Memories With Ai */
+            share_memories_with_ai?: boolean | null;
         };
         /** ValidationError */
         ValidationError: {
@@ -1337,7 +1346,7 @@ export interface operations {
             };
         };
     };
-    update_settings_api_settings_put: {
+    update_settings_api_settings_patch: {
         parameters: {
             query?: never;
             header?: never;
@@ -1346,7 +1355,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["UserSettings"];
+                "application/json": components["schemas"]["UserSettingsUpdate"];
             };
         };
         responses: {

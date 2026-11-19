@@ -145,3 +145,11 @@ class ChatResponse(BaseModel):
 
 class UserSettings(BaseModel):
     share_memories_with_ai: bool
+    ai_routing: bool
+
+
+class UserSettingsUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    share_memories_with_ai: bool | None = None
+    ai_routing: bool | None = None

@@ -158,6 +158,7 @@ function ChatScreen() {
           {meta && (
             <span className="truncate text-xs text-muted">
               → {meta.department.name}
+              {meta.routing_method === "ai_suggested" && " (chosen by AI)"}
               {meta.status === "mock" && " · mock AI"}
               {meta.status === "gateway_unavailable" && " · AI unavailable"}
               {meta.relevant_memories.length > 0 && (

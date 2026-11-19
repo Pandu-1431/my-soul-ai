@@ -6,13 +6,15 @@ route -> save user message -> recall memories -> build context -> AI -> save rep
 from dataclasses import dataclass
 from typing import Literal
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.ai.gateway import ChatMessage, GatewayError, generate
+from app.brain.ai_router import suggest_department
 from app.brain.context import build_context
 from app.brain.csat import verified_csat_context
 from app.brain.memory import relevant_memories
-from app.brain.routing import RoutingMethod, route
+from app.brain.routing import Route, RoutingMethod, route
 from app.models import Conversation, Department, Memory, Message, User
 from app.services.conversations import add_message, get_conversation, recent_messages
 
@@ -51,6 +53,12 @@ def chat(
         raise ChatError("Message cannot be empty")
 
     routed = route(message, department_id)
+    if routed.method == "default" and user.ai_routing:
+        departments = list(session.scalars(select(Department).order_by(Department.sort_order)))
+        session.commit()  # no transaction held open during the AI call
+        suggested = suggest_department(message, departments)
+        if suggested and suggested != routed.department_id:
+            routed = Route(suggested, "ai_suggested")
     department = session.get(Department, routed.department_id)
     if department is None:
         raise ChatError("Invalid department selected")

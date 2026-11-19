@@ -52,7 +52,7 @@ PHRASES: dict[str, tuple[str, ...]] = {
     ),
 }  # fmt: skip
 
-RoutingMethod = Literal["user_selected", "keyword_match", "default"]
+RoutingMethod = Literal["user_selected", "keyword_match", "ai_suggested", "default"]
 
 
 @dataclass(frozen=True)

@@ -49,8 +49,9 @@ api-types:
 	cd $(WEB) && npx openapi-typescript $(abspath $(OUT))/openapi.json -o $(abspath $(OUT))/src/lib/api-types.ts --alphabetize --default-non-nullable false > /dev/null
 
 ## Score routing on apps/api/evals/routing_cases.json (accuracy per department + mistakes).
+## ARGS=--with-ai also scores the AI fallback (needs real AI in apps/api/.env).
 eval-routing:
-	cd $(API) && .venv/bin/python -m app.brain.routing_eval
+	cd $(API) && .venv/bin/python -m app.brain.routing_eval $(ARGS)
 
 ## Full gate: everything must pass before a commit or PR.
 check: check-api check-web

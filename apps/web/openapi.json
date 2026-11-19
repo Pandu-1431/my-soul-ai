@@ -763,15 +763,49 @@
    },
    "UserSettings": {
     "properties": {
+     "ai_routing": {
+      "title": "Ai Routing",
+      "type": "boolean"
+     },
      "share_memories_with_ai": {
       "title": "Share Memories With Ai",
       "type": "boolean"
      }
     },
     "required": [
-     "share_memories_with_ai"
+     "share_memories_with_ai",
+     "ai_routing"
     ],
     "title": "UserSettings",
+    "type": "object"
+   },
+   "UserSettingsUpdate": {
+    "additionalProperties": false,
+    "properties": {
+     "ai_routing": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ai Routing"
+     },
+     "share_memories_with_ai": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Share Memories With Ai"
+     }
+    },
+    "title": "UserSettingsUpdate",
     "type": "object"
    },
    "ValidationError": {
@@ -1663,13 +1697,13 @@
      "settings"
     ]
    },
-   "put": {
-    "operationId": "update_settings_api_settings_put",
+   "patch": {
+    "operationId": "update_settings_api_settings_patch",
     "requestBody": {
      "content": {
       "application/json": {
        "schema": {
-        "$ref": "#/components/schemas/UserSettings"
+        "$ref": "#/components/schemas/UserSettingsUpdate"
        }
       }
      },

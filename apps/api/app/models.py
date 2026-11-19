@@ -60,6 +60,8 @@ class User(Base):
     share_memories_with_ai: Mapped[bool] = mapped_column(
         Boolean, default=False, server_default="false"
     )
+    # When no keyword matches, let the AI choose the department (uses one extra AI call).
+    ai_routing: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
     created_at: Mapped[datetime] = _created()
 
 
