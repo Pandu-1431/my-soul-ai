@@ -8,7 +8,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.models import Memory
-from app.services.memories import search_words
+from app.services.memories import not_expired, search_words
 
 FIELD_WEIGHTS = (("title", 5), ("tags", 4), ("category", 3), ("content", 1))
 MAX_LIMIT = 20
@@ -41,7 +41,7 @@ def relevant_memories(session: Session, user_id: int, query: str, limit: int = 5
             tags_text.ilike(pattern),
         ]
     candidates = session.scalars(
-        select(Memory).where(Memory.user_id == user_id, or_(*conditions))
+        select(Memory).where(Memory.user_id == user_id, not_expired(), or_(*conditions))
     ).all()
 
     ranked = []

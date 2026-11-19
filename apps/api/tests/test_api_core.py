@@ -148,3 +148,11 @@ def test_add_message_validates_like_the_prototype(db: Session, role: str, conten
     db.flush()
     with pytest.raises(ValueError):
         add_message(db, conv, role, content)
+
+
+def test_expired_memories_hidden_from_search(client: TestClient) -> None:
+    make_memory(client, title="Exam venue", expires_at="2020-01-01T00:00:00Z")
+    make_memory(client, title="Exam date")
+    assert [m["title"] for m in client.get("/api/memories", params={"q": "exam"}).json()] == [
+        "Exam date"
+    ]

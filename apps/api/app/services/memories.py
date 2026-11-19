@@ -1,6 +1,6 @@
 import re
 
-from sqlalchemy import Select, func, or_, select
+from sqlalchemy import ColumnElement, Select, func, or_, select
 
 from app.models import Memory
 
@@ -10,6 +10,10 @@ STOP_WORDS = frozenset(
     "what when where how can me my into prepare".split()
 )
 MAX_SEARCH_WORDS = 8
+
+
+def not_expired() -> ColumnElement[bool]:
+    return or_(Memory.expires_at.is_(None), Memory.expires_at > func.now())
 
 
 def search_words(query: str) -> list[str]:
@@ -22,7 +26,7 @@ def search_memories(
     user_id: int, query: str = "", category: str = "", memory_type: str = "", limit: int = 50
 ) -> Select[Memory]:
     """Every search word must appear in the title, content, category or tags."""
-    stmt = select(Memory).where(Memory.user_id == user_id)
+    stmt = select(Memory).where(Memory.user_id == user_id, not_expired())
     tags_text = func.array_to_string(Memory.tags, " ")
     for word in search_words(query):
         pattern = f"%{word}%"

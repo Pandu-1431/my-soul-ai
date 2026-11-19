@@ -1,6 +1,7 @@
 """Central brain: routing, memory recall, context, CSAT maths and the chat flow."""
 
 from collections.abc import Sequence
+from datetime import UTC, datetime
 from typing import Any
 
 import pytest
@@ -80,6 +81,11 @@ def test_memory_more_words_matched_ranks_higher(db: Session, owner: User) -> Non
     both = add_memory(db, owner, title="Polity", content="preamble")
     assert relevant_memories(db, owner.id, "polity preamble")[0].id == both.id
     assert one in relevant_memories(db, owner.id, "polity preamble")
+
+
+def test_expired_memories_never_recalled(db: Session, owner: User) -> None:
+    add_memory(db, owner, title="Polity", expires_at=datetime(2020, 1, 1, tzinfo=UTC))
+    assert relevant_memories(db, owner.id, "polity") == []
 
 
 def test_memory_recall_skips_stop_words_and_other_users(db: Session, owner: User) -> None:

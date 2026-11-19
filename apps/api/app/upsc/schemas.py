@@ -25,7 +25,11 @@ class PracticeIn(BaseModel):
 
     @model_validator(mode="after")
     def scores_in_range(self) -> Self:
-        if not (math.isfinite(self.score) and math.isfinite(self.max_score)):
+        try:
+            finite = math.isfinite(self.score) and math.isfinite(self.max_score)
+        except OverflowError:  # integers too large to compare as numbers
+            finite = False
+        if not finite:
             raise ValueError("Scores must be finite numbers")
         if self.max_score <= 0 or self.score < 0 or self.score > self.max_score:
             raise ValueError("Scores must satisfy 0 <= score <= max_score and max_score > 0")

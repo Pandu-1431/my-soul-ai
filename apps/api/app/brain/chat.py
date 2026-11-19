@@ -74,6 +74,9 @@ def chat(
     context = build_context(message, department, memories if share else (), history)
     if department.id == "upsc" and (verified := verified_csat_context(message)):
         context.insert(1, _csat_note(verified))
+    # Save the question and end the transaction before the (slow) AI call, so no row
+    # locks or connections are held while waiting and the question survives a timeout.
+    session.commit()
 
     try:
         reply = generate(context)

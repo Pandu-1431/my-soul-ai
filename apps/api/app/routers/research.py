@@ -40,6 +40,8 @@ def _department(session: DbSession, question: str, department_id: str | None) ->
     department = session.get(Department, route(question, department_id).department_id)
     if department is None:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Invalid department")
+    # End the read transaction before slow calls to source providers and the AI.
+    session.commit()
     return department
 
 

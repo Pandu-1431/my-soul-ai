@@ -73,6 +73,7 @@ def test_record_practice(client: TestClient) -> None:
         {"subject": "   "},
         {"topic": "x" * 201},
         {"feedback": "x" * 2001},
+        {"score": 1, "max_score": 10**400},
     ],
 )
 def test_practice_validation(client: TestClient, change: dict[str, Any]) -> None:
