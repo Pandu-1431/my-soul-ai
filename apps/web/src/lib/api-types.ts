@@ -174,7 +174,8 @@ export interface paths {
         delete: operations["delete_memory_api_memories__memory_id__delete"];
         options?: never;
         head?: never;
-        patch?: never;
+        /** Update Memory */
+        patch: operations["update_memory_api_memories__memory_id__patch"];
         trace?: never;
     };
     "/api/research": {
@@ -256,6 +257,24 @@ export interface paths {
         put?: never;
         /** Verify */
         post: operations["verify_api_research_verify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Settings */
+        get: operations["get_settings_api_settings_get"];
+        /** Update Settings */
+        put: operations["update_settings_api_settings_put"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -571,6 +590,28 @@ export interface components {
              */
             updated_at: string;
         };
+        /**
+         * MemoryUpdate
+         * @description Partial edit: only the fields sent are changed. Send expires_at: null to keep forever.
+         */
+        MemoryUpdate: {
+            /** Category */
+            category?: string | null;
+            /** Confidence */
+            confidence?: number | null;
+            /** Content */
+            content?: string | null;
+            /** Expires At */
+            expires_at?: string | null;
+            /** Importance */
+            importance?: number | null;
+            /** Tags */
+            tags?: string[] | null;
+            /** Title */
+            title?: string | null;
+            /** Type */
+            type?: ("preference" | "goal" | "project" | "learning" | "research" | "temporary" | "general") | null;
+        };
         /** MessageOut */
         MessageOut: {
             /** Content */
@@ -659,6 +700,11 @@ export interface components {
             email: string;
             /** Id */
             id: number;
+        };
+        /** UserSettings */
+        UserSettings: {
+            /** Share Memories With Ai */
+            share_memories_with_ai: boolean;
         };
         /** ValidationError */
         ValidationError: {
@@ -1061,6 +1107,41 @@ export interface operations {
             };
         };
     };
+    update_memory_api_memories__memory_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memory_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MemoryUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     research_api_research_post: {
         parameters: {
             query?: never;
@@ -1223,6 +1304,59 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_settings_api_settings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserSettings"];
+                };
+            };
+        };
+    };
+    update_settings_api_settings_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UserSettings"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserSettings"];
                 };
             };
             /** @description Validation Error */

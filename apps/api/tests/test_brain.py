@@ -15,7 +15,6 @@ from app.brain.context import build_context
 from app.brain.csat import verified_csat_context
 from app.brain.memory import relevant_memories
 from app.brain.routing import Route, rank_departments, route
-from app.config import Settings
 from app.models import Department, Memory, Message, User
 
 # Routing
@@ -215,9 +214,7 @@ def test_chat_when_ai_is_down_still_saves_a_reply(client: TestClient, fake_ai: F
     )
 
 
-def test_memories_not_sent_to_ai_unless_owner_opts_in(
-    client: TestClient, fake_ai: FakeAI, monkeypatch: pytest.MonkeyPatch, db: Session
-) -> None:
+def test_memories_not_sent_to_ai_unless_owner_opts_in(client: TestClient, fake_ai: FakeAI) -> None:
     client.post("/api/memories", json={"title": "Polity", "content": "Article 21"})
 
     body = client.post("/api/chat", json={"message": "polity"}).json()
@@ -225,7 +222,7 @@ def test_memories_not_sent_to_ai_unless_owner_opts_in(
     assert body["memories_shared_with_ai"] is False
     assert not any("Article 21" in m["content"] for m in fake_ai.calls[-1])
 
-    monkeypatch.setattr(chat_module, "get_settings", lambda: Settings(ai_share_memories=True))
+    assert client.put("/api/settings", json={"share_memories_with_ai": True}).status_code == 200
     body = client.post("/api/chat", json={"message": "polity"}).json()
     assert body["memories_shared_with_ai"] is True
     assert any("Article 21" in m["content"] for m in fake_ai.calls[-1])

@@ -56,6 +56,10 @@ class User(Base):
     display_name: Mapped[str] = mapped_column(String(100), default="")
     # argon2 hash; None means the account cannot log in yet.
     password_hash: Mapped[str | None] = mapped_column(String(255))
+    # Privacy (blueprint diagram 05): saved memories reach the AI provider only if True.
+    share_memories_with_ai: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default="false"
+    )
     created_at: Mapped[datetime] = _created()
 
 

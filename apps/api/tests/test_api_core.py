@@ -1,5 +1,6 @@
 """Parity tests for the prototype's notes/memories, departments and conversations APIs."""
 
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import pytest
@@ -156,3 +157,65 @@ def test_expired_memories_hidden_from_search(client: TestClient) -> None:
     assert [m["title"] for m in client.get("/api/memories", params={"q": "exam"}).json()] == [
         "Exam date"
     ]
+
+
+# Editing and retention (M5)
+
+
+def test_edit_changes_only_sent_fields(client: TestClient) -> None:
+    memory = make_memory(client, title="Exam date", content="Prelims in May", tags=["upsc"])
+    response = client.patch(f"/api/memories/{memory['id']}", json={"type": "goal", "importance": 5})
+    edited = response.json()
+    assert (edited["type"], edited["importance"]) == ("goal", 5)
+    assert (edited["title"], edited["content"], edited["tags"]) == (
+        "Exam date",
+        "Prelims in May",
+        ["upsc"],
+    )
+
+
+@pytest.mark.parametrize(
+    "body",
+    [{"title": None}, {"type": None}, {"title": "  "}, {"importance": 9}, {"owner": "someone"}],
+)
+def test_invalid_edits_rejected(client: TestClient, body: dict[str, Any]) -> None:
+    memory_id = make_memory(client)["id"]
+    assert client.patch(f"/api/memories/{memory_id}", json=body).status_code == 422
+
+
+def test_cannot_edit_someone_elses_memory(client: TestClient, db: Session) -> None:
+    other = User(email="not-me@example.com")
+    db.add(other)
+    db.flush()
+    theirs = Memory(user_id=other.id, type="general", title="theirs")
+    db.add(theirs)
+    db.flush()
+    assert client.patch(f"/api/memories/{theirs.id}", json={"title": "mine now"}).status_code == 404
+
+
+def test_temporary_memories_expire_after_a_week(client: TestClient) -> None:
+    memory = make_memory(client, title="Library closed today", type="temporary")
+    expires = datetime.fromisoformat(memory["expires_at"])
+    assert timedelta(days=6, hours=23) < expires - datetime.now(UTC) <= timedelta(days=7)
+
+
+def test_chosen_expiry_kept_and_can_be_cleared_for_normal_memories(client: TestClient) -> None:
+    memory = make_memory(client, title="Mock test", expires_at="2030-01-01T00:00:00Z")
+    assert memory["expires_at"].startswith("2030-01-01")
+    cleared = client.patch(f"/api/memories/{memory['id']}", json={"expires_at": None}).json()
+    assert cleared["expires_at"] is None
+
+
+def test_switching_to_temporary_starts_the_clock(client: TestClient) -> None:
+    memory = make_memory(client, title="Note")
+    edited = client.patch(f"/api/memories/{memory['id']}", json={"type": "temporary"}).json()
+    assert edited["expires_at"] is not None
+
+
+# Settings
+
+
+def test_memory_sharing_is_off_until_switched_on(client: TestClient) -> None:
+    assert client.get("/api/settings").json() == {"share_memories_with_ai": False}
+    client.put("/api/settings", json={"share_memories_with_ai": True})
+    assert client.get("/api/settings").json() == {"share_memories_with_ai": True}
