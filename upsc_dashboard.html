@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY SOUL AI | UPSC Learning</title>
+<style>
+body{font-family:system-ui;background:#101827;color:#edf2fa;margin:0;padding:18px}
+main{max-width:850px;margin:auto}
+h1{color:#91caff}section{background:#1d293b;border-radius:12px;padding:18px;margin:16px 0}
+label{display:block;margin-top:12px}input,select,textarea{box-sizing:border-box;width:100%;padding:11px;margin-top:5px;border:1px solid #526078;border-radius:7px;background:#111b2b;color:white}
+button{padding:11px 16px;margin-top:14px;border:0;border-radius:7px;background:#60a5fa;color:#071526;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}.message{min-height:20px;color:#a7f3d0;white-space:pre-wrap}.error{color:#fca5a5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:500px){.grid{grid-template-columns:1fr}}
+a{color:#93c5fd}
+</style>
+</head>
+<body><main>
+<h1>MY SOUL AI — UPSC CSE 2027</h1>
+<p><a href="/">Main Dashboard</a></p>
+<section><h2>Practice Record</h2>
+<form id="practice">
+<label>Subject<input name="subject" required maxlength="200" placeholder="Polity"></label>
+<label>Topic<input name="topic" required maxlength="200" placeholder="Fundamental Rights"></label>
+<label>Exam Type<select name="exam_type"><option>Prelims</option><option>Mains</option><option>Sociology Optional</option><option>CSAT</option></select></label>
+<div class="grid"><label>Score<input name="score" type="number" step="any" min="0" required></label><label>Maximum Score<input name="max_score" type="number" step="any" min="0.000001" required></label></div>
+<label>Feedback<textarea name="feedback" maxlength="2000"></textarea></label>
+<button type="submit">Save Practice</button><p class="message" aria-live="polite"></p>
+</form></section>
+<section><h2>Topic Progress</h2><form id="topic">
+<label>Subject<input name="subject" required maxlength="200"></label>
+<label>Topic<input name="topic" required maxlength="200"></label>
+<label>Status<select name="status"><option value="not_started">Not Started</option><option value="in_progress">In Progress</option><option value="completed">Completed</option></select></label>
+<label>Confidence (0–5)<input name="confidence" type="number" min="0" max="5" step="1" value="0" required></label>
+<button type="submit">Update Topic</button><p class="message" aria-live="polite"></p>
+</form></section>
+<section><h2>Revision Planner</h2><form id="revision">
+<label>Subject<input name="subject" required maxlength="200"></label>
+<label>Topic<input name="topic" required maxlength="200"></label>
+<label>Revision Date<input name="due_date" type="date" required></label>
+<button type="submit">Schedule Revision</button><p class="message" aria-live="polite"></p>
+</form></section>
+<section><h2>Learning Summary</h2><button type="button" id="refresh">Refresh Summary</button><pre id="summary" style="white-space:pre-wrap;overflow-wrap:anywhere">Loading...</pre></section>
+<script>
+async function refresh(){
+ const box=document.getElementById('summary');
+ try{
+  const r=await fetch('/upsc/progress');
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const d=await r.json();
+  box.textContent=JSON.stringify(d,null,2);
+ }catch(e){box.textContent='Unable to load progress: '+e.message;}
+}
+async function submitForm(id,url,convert){
+ const form=document.getElementById(id);
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const message=form.querySelector('.message');
+  const button=form.querySelector('button[type=submit]');
+  const data=Object.fromEntries(new FormData(form));
+  convert(data);
+  if(id==='practice'&&!(Number.isFinite(data.score)&&Number.isFinite(data.max_score)&&data.max_score>0&&data.score>=0&&data.score<=data.max_score)){
+   message.textContent='Invalid score or maximum score';message.className='message error';return;
+  }
+  button.disabled=true;message.textContent='Saving...';message.className='message';
+  try{
+   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+   const result=await r.json();
+   if(!r.ok)throw Error(result.error||'HTTP '+r.status);
+   message.textContent='Saved successfully'+(result.id?' (ID '+result.id+')':'');
+   await refresh();
+  }catch(err){message.textContent='Save failed: '+err.message;message.className='message error';}
+  finally{button.disabled=false;}
+ });
+}
+submitForm('practice','/upsc/practice',d=>{d.score=Number(d.score);d.max_score=Number(d.max_score)});
+submitForm('topic','/upsc/topics',d=>{d.confidence=Number(d.confidence)});
+submitForm('revision','/upsc/revisions',()=>{});
+document.getElementById('refresh').addEventListener('click',refresh);
+refresh();
+
+function renderInsights(data){
+ const box=document.getElementById('insights');
+ if(!box)return;
+ const entries=[
+  ['Practice attempts',data.practice_attempts],
+  ['Weak subjects',data.weak_subjects],
+  ['Pending revisions',data.pending_revisions],
+  ['Topic progress',data.topic_status]
+ ];
+ box.replaceChildren();
+ for(const [name,value] of entries){
+  const p=document.createElement('p');
+  p.textContent=name+': '+(value===undefined?'Unavailable':JSON.stringify(value));
+  box.appendChild(p);
+ }
+}
+(function(){
+ const originalRefresh=refresh;
+ refresh=async function(){
+  await originalRefresh();
+  try{
+   const response=await fetch('/upsc/progress');
+   if(!response.ok)throw Error('HTTP '+response.status);
+   renderInsights(await response.json());
+  }catch(error){
+   document.getElementById('insights').textContent=
+    'Insights unavailable: '+error.message;
+  }
+ };
+ const form=document.getElementById('completeRevision');
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const input=form.elements.revision_id;
+  const id=Number(input.value);
+  const message=form.querySelector('.message');
+  if(!Number.isSafeInteger(id)||id<1){
+   message.textContent='Enter a valid revision ID';
+   return;
+  }
+  const button=form.querySelector('button');
+  button.disabled=true;
+  message.textContent='Updating...';
+  try{
+   const response=await fetch(
+    '/upsc/revisions/'+id+'/complete',
+    {method:'POST'}
+   );
+   const result=await response.json();
+   if(!response.ok){
+    throw Error(result.error||'HTTP '+response.status);
+   }
+   message.textContent='Revision completed successfully';
+   await refresh();
+  }catch(error){
+   message.textContent='Update failed: '+error.message;
+  }
+  finally{button.disabled=false;}
+ });
+})();
+
+// MY SOUL AI advanced analytics visualization
+async function loadAdvancedAnalytics(){
+ const message=document.getElementById('analyticsMessage');
+ const cards=document.getElementById('analyticsCards');
+ const subjects=document.getElementById('subjectPerformance');
+ const weak=document.getElementById('weakTopics');
+ message.textContent='Loading analytics...';
+ try{
+  const response=await fetch('/upsc/analytics');
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json();
+  cards.replaceChildren();
+  subjects.replaceChildren();
+  weak.replaceChildren();
+
+  const items=[
+   ['Practice Attempts',data.practice.attempts],
+   ['Overall Accuracy',
+    data.practice.accuracy_percent===null
+     ?'No data':data.practice.accuracy_percent+'%'],
+   ['Topics Completed',data.topics.completed],
+   ['Average Confidence',
+    data.topics.average_confidence===null
+     ?'No data':data.topics.average_confidence+'/5'],
+   ['Pending Revisions',data.revisions.pending],
+   ['Overdue Revisions',data.revisions.overdue]
+  ];
+
+  for(const [label,value] of items){
+   const card=document.createElement('div');
+   card.className='analytics-card';
+   const title=document.createElement('span');
+   title.textContent=label;
+   const number=document.createElement('strong');
+   number.textContent=value;
+   card.append(title,number);
+   cards.appendChild(card);
+  }
+
+  if(!data.subjects.length)
+   subjects.textContent='No practice records yet.';
+
+  for(const item of data.subjects){
+   const row=document.createElement('div');
+   row.className='subject-row';
+   const label=document.createElement('div');
+   label.textContent=item.subject+' — '+
+    (item.accuracy_percent===null
+     ?'No score':item.accuracy_percent+'%')+
+    ' ('+item.attempts+' attempts)';
+
+   const bar=document.createElement('div');
+   bar.className='subject-bar';
+   const fill=document.createElement('div');
+   fill.className='subject-fill';
+   fill.style.width=Math.max(
+    0,Math.min(100,Number(item.accuracy_percent)||0)
+   )+'%';
+   bar.appendChild(fill);
+   row.append(label,bar);
+   subjects.appendChild(row);
+  }
+
+  if(!data.low_confidence_topics.length)
+   weak.textContent='No low-confidence topics recorded.';
+
+  for(const item of data.low_confidence_topics){
+   const row=document.createElement('p');
+   row.textContent=item.subject+' / '+item.topic+
+    ' — confidence '+item.confidence+'/5';
+   weak.appendChild(row);
+  }
+
+  message.textContent='Analytics updated.';
+ }catch(error){
+  message.textContent=
+   'Analytics unavailable: '+error.message;
+ }
+}
+
+document.getElementById(
+ 'refreshAnalytics'
+).addEventListener(
+ 'click',loadAdvancedAnalytics
+);
+loadAdvancedAnalytics();
+
+// MY SOUL AI study plan frontend
+async function loadTodayStudyPlan(){
+ const container=document.getElementById('studyPlanTasks');
+ const message=document.getElementById('studyPlanMessage');
+ const mode=document.getElementById('studyPlanMode');
+ const date=document.getElementById('studyPlanDate');
+
+ message.textContent='Loading study plan...';
+
+ try{
+  const response=await fetch(
+   '/upsc/study-plan',{cache:'no-store'}
+  );
+
+  if(!response.ok)
+   throw new Error('HTTP '+response.status);
+
+  const data=await response.json();
+
+  if(!Array.isArray(data.tasks))
+   throw new Error('Invalid plan response');
+
+  container.replaceChildren();
+  date.textContent='Plan date: '+data.date;
+
+  mode.textContent=data.personalized
+   ?'Personalized using recorded study activity'
+   :'Starter plan — record study activity to personalize';
+
+  if(!data.tasks.length){
+   const empty=document.createElement('p');
+   empty.textContent='No recommendations available.';
+   container.appendChild(empty);
+  }
+
+  for(const task of data.tasks){
+   const card=document.createElement('article');
+   card.className='study-task';
+
+   const heading=document.createElement('h3');
+   heading.textContent=task.topic;
+
+   const priority=document.createElement('p');
+   priority.className='study-priority';
+   priority.textContent='Priority '+task.priority+
+    ' — '+task.type.replaceAll('_',' ');
+
+   const subject=document.createElement('p');
+   subject.textContent='Subject: '+task.subject;
+
+   const reason=document.createElement('p');
+   reason.textContent='Why: '+task.reason;
+
+   card.append(
+    heading,priority,subject,reason
+   );
+
+   container.appendChild(card);
+  }
+
+  message.textContent='Study plan updated: '+
+   data.tasks.length+' recommendation(s).';
+
+ }catch(error){
+  message.textContent=
+   'Unable to load study plan: '+error.message;
+ }
+}
+
+document.getElementById(
+ 'refreshStudyPlan'
+).addEventListener(
+ 'click',loadTodayStudyPlan
+);
+
+loadTodayStudyPlan();
+
+// MY SOUL AI timetable frontend
+async function generateDailyTimetable(event){
+ if(event)event.preventDefault();
+
+ const summary=document.getElementById('timetableSummary');
+ const container=document.getElementById('timetableSessions');
+ const start=document.getElementById('timetableStart').value;
+ const minutes=Number(document.getElementById('timetableMinutes').value);
+ const breaks=Number(document.getElementById('timetableBreak').value);
+
+ if(!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(start) ||
+    !Number.isInteger(minutes) || minutes<30 || minutes>720 ||
+    !Number.isInteger(breaks) || breaks<0 || breaks>60){
+   summary.textContent='Please enter valid schedule settings.';
+   return;
+ }
+
+ summary.textContent='Generating timetable...';
+
+ const query=new URLSearchParams({
+   start_time:start,
+   study_minutes:String(minutes),
+   break_minutes:String(breaks)
+ });
+
+ try{
+  const response=await fetch(
+   '/upsc/daily-schedule?'+query.toString(),
+   {cache:'no-store'}
+  );
+
+  if(!response.ok)
+   throw new Error('HTTP '+response.status);
+
+  const data=await response.json();
+
+  if(!Array.isArray(data.sessions))
+   throw new Error('Invalid timetable response');
+
+  container.replaceChildren();
+
+  for(const session of data.sessions){
+   const card=document.createElement('article');
+
+   card.className='timetable-session'+
+    (session.type==='break'?' timetable-break':'');
+
+   const heading=document.createElement('h3');
+   heading.textContent=session.start+' – '+session.end+
+    ' | '+(session.type==='break'?'Break':'Study');
+
+   const detail=document.createElement('p');
+
+   detail.textContent=session.type==='break'
+    ?session.minutes+' minute break'
+    :session.subject+' — '+session.topic+
+     ' ('+session.minutes+' minutes, priority '+
+     session.priority+')';
+
+   card.append(heading,detail);
+
+   if(session.type==='study' && session.reason){
+    const reason=document.createElement('p');
+    reason.textContent='Reason: '+session.reason;
+    card.appendChild(reason);
+   }
+
+   container.appendChild(card);
+  }
+
+  summary.textContent='Study: '+
+   data.total_study_minutes+' min | Breaks: '+
+   (data.total_break_minutes||0)+' min | '+
+   (data.personalized?'Personalized':'Starter timetable');
+
+ }catch(error){
+  summary.textContent=
+   'Unable to generate timetable: '+error.message;
+ }
+}
+
+document.getElementById(
+ 'timetableForm'
+).addEventListener(
+ 'submit',generateDailyTimetable
+);
+
+generateDailyTimetable();
+</script>
+<!-- MY_SOUL_AI_UPSC_ANALYTICS_V1 -->
+<section><h2>Revision Completion</h2>
+<p>Enter the revision ID shown in the learning summary.</p>
+<form id="completeRevision">
+<label>Revision ID<input name="revision_id" type="number" min="1" step="1" required></label>
+<button type="submit">Mark Revision Completed</button>
+<p class="message" aria-live="polite"></p>
+</form></section>
+<section><h2>Study Insights</h2><div id="insights" aria-live="polite">Loading...</div></section>
+<!-- MY_SOUL_AI_VISUAL_ANALYTICS_V1 -->
+<section id="visualAnalytics">
+<h2>Advanced Learning Analytics</h2>
+<button type="button" id="refreshAnalytics">
+Refresh Analytics
+</button>
+<div id="analyticsCards" class="analytics-grid"></div>
+<h3>Subject Performance</h3>
+<div id="subjectPerformance"></div>
+<h3>Topics Needing Attention</h3>
+<div id="weakTopics"></div>
+<p id="analyticsMessage" aria-live="polite"></p>
+</section>
+<style>
+.analytics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
+.analytics-card{background:#111b2b;border:1px solid #40516b;border-radius:10px;padding:14px}
+.analytics-card strong{display:block;font-size:24px;color:#93c5fd;margin-top:6px}
+.analytics-card span{font-size:13px;color:#cbd5e1}
+.subject-row{margin:14px 0}
+.subject-bar{height:12px;background:#34445d;border-radius:8px;overflow:hidden;margin-top:6px}
+.subject-fill{height:100%;background:#60a5fa}
+</style>
+<!-- MY_SOUL_AI_TODAY_STUDY_PLAN_V1 -->
+<section id="todayStudyPlan"
+ aria-labelledby="studyPlanHeading">
+<h2 id="studyPlanHeading">Today's Study Plan</h2>
+<p id="studyPlanDate"></p>
+<p id="studyPlanMode"></p>
+<button type="button" id="refreshStudyPlan">
+Refresh Study Plan
+</button>
+<div id="studyPlanTasks" aria-live="polite"></div>
+<p id="studyPlanMessage" role="status"></p>
+</section>
+<style>
+#todayStudyPlan{margin-top:24px;padding:18px;border:1px solid #40516b;border-radius:12px}
+.study-task{border:1px solid #40516b;border-radius:10px;padding:14px;margin:12px 0;background:#111b2b}
+.study-task h3{margin:0 0 8px}
+.study-task p{margin:6px 0}
+.study-priority{font-weight:bold;color:#93c5fd}
+</style>
+<!-- MY_SOUL_AI_DAILY_TIMETABLE_V1 -->
+<section id="dailyTimetable" style="margin-top:24px;padding:18px;border:1px solid #40516b;border-radius:12px">
+<h2>Daily Study Timetable</h2>
+<form id="timetableForm">
+<label for="timetableStart">Start time</label>
+<input id="timetableStart" type="time" value="06:00" required>
+<label for="timetableMinutes">Study minutes</label>
+<input id="timetableMinutes" type="number" min="30" max="720" value="180" required>
+<label for="timetableBreak">Break minutes</label>
+<input id="timetableBreak" type="number" min="0" max="60" value="10" required>
+<button type="submit">Generate Timetable</button>
+</form>
+<p id="timetableSummary" role="status"></p>
+<div id="timetableSessions" aria-live="polite"></div>
+</section>
+<style>
+#timetableForm{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}
+#timetableForm input{max-width:125px;padding:7px}
+.timetable-session{padding:12px;margin:8px 0;border:1px solid #40516b;border-radius:9px}
+.timetable-session h3{margin:0 0 6px}
+.timetable-break{opacity:.8;border-style:dashed}
+</style>
+</main></body></html>

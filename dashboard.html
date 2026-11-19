@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY SOUL AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:#edf2ff;font-family:Arial,sans-serif}
+header{padding:24px 18px;background:#192338}
+h1{margin:0;color:#8db8ff}
+header p{color:#aab8d0;margin-bottom:0}
+main{max-width:650px;margin:auto;padding:18px}
+.panel{background:#1b263a;padding:18px;border-radius:14px;margin-bottom:18px}
+input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #46536c;border-radius:9px;background:#111b2c;color:white;font-size:16px}
+textarea{min-height:90px}
+button{padding:12px 16px;border:0;border-radius:9px;background:#528cff;color:white;font-weight:bold;cursor:pointer}
+.note{background:#25334a;padding:15px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}
+.note h3{margin:0 0 8px;color:#9fc3ff}
+.note small{color:#aab8d0}
+.delete{background:#a94452;margin-top:12px}
+#status{color:#9fc3ff}
+</style>
+</head>
+<body>
+<!-- MY_SOUL_AI_UNIFIED_NAV_V1 -->
+<nav aria-label="MY SOUL AI navigation"
+style="display:flex;flex-wrap:wrap;gap:10px;
+padding:15px;background:#17263d;
+border-radius:12px;margin:15px 0;">
+
+<a href="/" style="color:white;">🏠 Home</a>
+<a href="/chat-ui" style="color:#60a5fa;">🧠 Central Brain</a>
+<a href="/#memories" style="color:white;">💾 Memories</a>
+<a href="/upsc" style="color:white;">📚 UPSC Learning</a>
+
+</nav>
+
+<header>
+<h1>MY SOUL AI</h1>
+<p>Your Personal Intelligence & Memory System</p>
+</header>
+<main>
+<section class="panel">
+<h2>Welcome back</h2>
+<p>Your personal AI server is connected.</p>
+<p id="status">Checking connection...</p>
+</section>
+
+<section class="panel">
+<h2>Save a Memory</h2>
+<form id="noteForm">
+<input id="title" placeholder="Memory title" required>
+<textarea id="content" placeholder="Write your information..." required></textarea>
+<button type="submit">Save Memory</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>Your Memories</h2>
+<input id="search" placeholder="Search memories..." oninput="loadNotes()">
+<div id="notes">Loading memories...</div>
+</section>
+<!-- MY_SOUL_AI_UPSC_DASHBOARD_V1 -->
+<section class="panel">
+<h2>UPSC CSE 2027 Progress</h2>
+<p>Personalized learning and revision intelligence</p>
+<div id="upscProgress" aria-live="polite">Loading UPSC progress...</div>
+<button type="button" id="refreshUpsc">Refresh Progress</button>
+</section>
+<!-- MY_SOUL_AI_UPSC_LINK_V1 -->
+<section class="panel">
+<h2>UPSC Learning Workspace</h2>
+<p>Practice scores, topic tracking and revision scheduling.</p>
+<p><a href="/upsc/dashboard">Open UPSC Learning Dashboard</a></p>
+</section>
+</main>
+<script>
+const statusBox=document.getElementById("status");
+async function loadNotes(){
+ try{
+  const q=document.getElementById("search").value;
+  const response=await fetch("/notes?q="+encodeURIComponent(q));
+  if(!response.ok)throw new Error("Could not load notes");
+  const data=await response.json();
+  const area=document.getElementById("notes");
+  area.replaceChildren();
+  if(data.notes.length===0){area.textContent="No memories found.";return;}
+  data.notes.forEach(note=>{
+   const card=document.createElement("div");
+   card.className="note";
+   const heading=document.createElement("h3");
+   heading.textContent=note.title;
+   const content=document.createElement("p");
+   content.textContent=note.content||"";
+   const date=document.createElement("small");
+   date.textContent=note.created_at||"";
+   const del=document.createElement("button");
+   del.className="delete";
+   del.textContent="Delete";
+   del.onclick=()=>deleteNote(note.id);
+   card.append(heading,content,date,document.createElement("br"),del);
+   area.append(card);
+  });
+ }catch(e){document.getElementById("notes").textContent=e.message;}
+}
+async function deleteNote(id){
+ if(!confirm("Delete this memory permanently?"))return;
+ const response=await fetch("/notes/"+id,{method:"DELETE"});
+ if(response.ok)loadNotes();
+ else alert("Could not delete memory.");
+}
+document.getElementById("noteForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const title=document.getElementById("title").value.trim();
+ const content=document.getElementById("content").value.trim();
+ try{
+  const response=await fetch("/notes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,content})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"Save failed");
+  document.getElementById("noteForm").reset();
+  statusBox.textContent="Memory saved successfully!";
+  loadNotes();
+ }catch(error){statusBox.textContent=error.message;}
+});
+fetch("/health").then(r=>r.json()).then(d=>{
+ statusBox.textContent="Server connected: "+d.status;
+}).catch(()=>{statusBox.textContent="Server connection failed";});
+loadNotes();
+
+async function loadUpscProgress(){
+ const area=document.getElementById("upscProgress");
+ area.textContent="Loading UPSC progress...";
+ try{
+  const response=await fetch("/upsc/progress",{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  area.replaceChildren();
+
+  function line(value){
+   const p=document.createElement("p");
+   p.textContent=value;
+   area.append(p);
+  }
+
+  function section(title,items,format){
+   const h=document.createElement("h3");
+   h.textContent=title;
+   area.append(h);
+   if(!items.length){
+    line("No records yet.");
+    return;
+   }
+   const ul=document.createElement("ul");
+   items.forEach(item=>{
+    const li=document.createElement("li");
+    li.textContent=format(item);
+    ul.append(li);
+   });
+   area.append(ul);
+  }
+
+  line("Practice attempts: "+data.practice_attempts);
+
+  if(!data.has_practice_data)
+   line("No UPSC practice results recorded yet.");
+
+  section("Subject Performance",data.subjects||[],
+   s=>s.subject+": "+s.percentage+"% ("+s.attempts+" attempts)");
+
+  section("Weak Subjects",data.weak_subjects||[],
+   s=>s.subject+": "+s.percentage+"%");
+
+  section("Topic Status",data.topic_status||[],
+   s=>s.status+": "+s.total);
+
+  section("Pending Revisions",data.pending_revisions||[],
+   r=>r.subject+" — "+r.topic+" ("+r.due_date+")"+
+   (r.overdue?" OVERDUE":""));
+
+ }catch(error){
+  area.textContent="Unable to load UPSC progress: "+error.message;
+ }
+}
+
+document.getElementById("refreshUpsc")
+ .addEventListener("click",loadUpscProgress);
+
+loadUpscProgress();
+
+</script>
+</body>
+</html>

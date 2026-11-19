@@ -1,0 +1,56 @@
+
+
+# Secrets and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*
+*secret*
+*token*
+
+# Personal data and databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+database/
+backups/
+*.zip
+*.tar
+*.gz
+
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+
+# Automation runtime state
+automation/*.lock
+automation/*.pid
+automation/task_queue.json
+
+# Generated reports
+reports/
+
+# Old source backups
+*.backup
+*.backup_*
+*_backup.py
+
+# Local runtime data
+*.jsonl
+*.db-journal
+*.db-wal
+*.db-shm

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY SOUL AI — Chat</title>
+<style>
+body{margin:0;background:#0b1220;color:#e5edf8;font:16px system-ui}
+main{max-width:800px;margin:auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:23px}
+a{color:#93c5fd}
+#messages{min-height:55vh;max-height:65vh;overflow:auto;padding:12px 0}
+.bubble{padding:14px;border-radius:14px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{background:#1d4ed8;margin-left:15%}
+.assistant{background:#1e293b;margin-right:10%}
+.meta{font-size:12px;opacity:.75;margin-bottom:6px}
+form{display:flex;gap:8px}
+textarea{flex:1;background:#172033;color:white;border:1px solid #475569;border-radius:10px;padding:12px;font:inherit;min-width:0}
+button{background:#2563eb;color:white;border:0;border-radius:10px;padding:12px;cursor:pointer}
+button:disabled{opacity:.5}
+#status{font-size:13px;color:#a5b4fc;margin:12px 0}
+</style>
+<!-- MY_SOUL_AI_RICH_RENDER_V1 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+.assistant .rich{white-space:normal;line-height:1.6;overflow-wrap:anywhere}
+.assistant .rich p{margin:8px 0}
+.assistant .rich h1,.assistant .rich h2,.assistant .rich h3{margin:12px 0 7px}
+.assistant .rich ul,.assistant .rich ol{padding-left:22px}
+.assistant .rich li{margin:5px 0}
+.assistant .rich .katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 0}
+</style>
+
+</head>
+<body>
+<main>
+<header><h1>MY SOUL AI</h1><a href="/">Dashboard</a></header>
+<p>Your Personal Intelligence Assistant</p>
+<div id="status">Checking server...</div>
+<section id="messages" aria-live="polite"></section>
+<form id="chatForm">
+<textarea id="prompt" rows="2" maxlength="10000" placeholder="Ask MY SOUL AI..." required></textarea>
+<button id="send" type="submit">Send</button>
+</form>
+</main>
+<script>
+const messages=document.getElementById('messages');
+const promptBox=document.getElementById('prompt');
+const statusBox=document.getElementById('status');
+const send=document.getElementById('send');
+let conversationId=null;
+
+
+function renderAssistant(body,content){
+  body.className='rich';
+  if(typeof marked==='undefined'||typeof DOMPurify==='undefined'){
+    body.textContent=content;
+    return;
+  }
+  try{
+    const html=marked.parse(content,{breaks:true,gfm:true});
+    body.innerHTML=DOMPurify.sanitize(html);
+    if(typeof renderMathInElement==='function'){
+      renderMathInElement(body,{
+        delimiters:[
+          {left:'$$',right:'$$',display:true},
+          {left:'\\[',right:'\\]',display:true},
+          {left:'\\(',right:'\\)',display:false},
+          {left:'$',right:'$',display:false}
+        ],
+        throwOnError:false,
+        ignoredTags:['script','noscript','style','textarea','pre','code']
+      });
+    }
+  }catch(e){body.textContent=content;}
+}
+
+function bubble(role,content,department){
+ const div=document.createElement('div');
+ div.className='bubble '+role;
+ const meta=document.createElement('div');
+ meta.className='meta';
+ meta.textContent=role==='user'?'YOU':'MY SOUL AI'+(department?' · '+department:'');
+ const body=document.createElement('div');
+ if(role==='assistant')renderAssistant(body,content);
+  else body.textContent=content;
+ div.append(meta,body);
+ messages.appendChild(div);
+ messages.scrollTop=messages.scrollHeight;
+}
+
+async function health(){
+ try{
+  const r=await fetch('/health');
+  if(!r.ok)throw Error('Server unavailable');
+  statusBox.textContent='Server connected · AI status checked when you send a message';
+ }catch(e){
+  statusBox.textContent='Server connection failed: '+e.message;
+ }
+}
+
+document.getElementById('chatForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const message=promptBox.value.trim();
+ if(!message)return;
+ bubble('user',message);
+ promptBox.value='';
+ send.disabled=true;
+ statusBox.textContent='Processing...';
+ try{
+  const payload={message};
+  if(conversationId!==null)payload.conversation_id=conversationId;
+  const r=await fetch('/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(payload)
+  });
+  const data=await r.json();
+  if(!r.ok)throw Error(data.error||'Chat request failed');
+  conversationId=data.conversation_id;
+  const department=data.department?.name||'Central Brain';
+  const answer=data.messages?.assistant?.content||'No answer returned';
+  bubble('assistant',answer,department);
+  statusBox.textContent=data.ai_connected?'Real AI response received':(data.status==='gateway_unavailable'?'AI gateway temporarily unavailable':'AI response not generated');
+ }catch(err){
+  bubble('assistant','Request failed: '+err.message);
+  statusBox.textContent='Error';
+ }
+ finally{
+  send.disabled=false;
+  promptBox.focus();
+ }
+});
+health();
+</script>
+</body>
+</html>
