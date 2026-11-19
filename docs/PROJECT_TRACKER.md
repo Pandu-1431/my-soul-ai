@@ -30,7 +30,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 |---|---|---|
 | M0 | Harness + skeleton: tools, `legacy/`, monorepo layout, CLAUDE.md, `make check`, guardrails, blueprint into repo | ✅ |
 | M1 | PostgreSQL schema + migrations + SQLite→Postgres import | ✅ |
-| M2 | Port backend to FastAPI, merge duplicate versions, parity tests | 🟨 a ✅ · b ✅ · c ✅ · d ⬜ · e ⬜ |
+| M2 | Port backend to FastAPI, merge duplicate versions, parity tests | 🟨 a ✅ · b ✅ · c ✅ · d ✅ · e ⬜ |
 | M3 | Authentication + sessions (roadmap P1) | ⬜ |
 | M4 | Next.js PWA: dashboard, chat, UPSC, approval inbox shell (P2, P8) | ⬜ |
 | M5 | User-controlled memory (P3) | ⬜ |
@@ -47,6 +47,8 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 - Real AI on the Mac: owner copies the Gemini key into `apps/api/.env` as `MYSOUL_AI_PROVIDER=gemini` + `MYSOUL_AI_API_KEY=...` (Claude cannot read .env). Tests force mock mode regardless.
 - Not ported (unused in the prototype's chat): brain.py v1 keyword list, central_brain_v4 unified-memory result, conversation_memory search. Revisit conversation search in M5 as an opt-in feature.
 - Memories are sent to the AI only with `MYSOUL_AI_SHARE_MEMORIES=true` (off by default, as in the prototype).
+- **Do not deploy before M3 (login).** The prototype restricted research endpoints to the phone itself; the new API is open to anyone who can reach it until authentication exists.
+- Possible improvement (M6): OpenAlex often returns works without abstracts, which are skipped; request extra results and keep those with abstracts.
 - The 3 imported notes are memories of type `general`; classify them in M5.
 - Tests show a harmless deprecation warning (Starlette prefers `httpx2` over `httpx`); swapping packages was blocked by the auto-mode safety check, so the owner decides later.
 - Web app has lint + type checks but no unit test runner yet; add Vitest in M4 when real UI arrives.
@@ -56,7 +58,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 Node 26.13.1 · npm 11.20 · Python 3.12.16 (`python3.12`) · PostgreSQL 17.12 running as a Homebrew service on localhost:5432 · pgvector 0.8.7 · gh 2.105.0 (logged in as Pandu-1431; repo is private)
 
 ## Current step
-M2 on branch `m2-backend`. M2a–c done. Next: M2d — research (awaiting approval).
+M2 on branch `m2-backend`. M2a–d done. Next: M2e — UPSC features (awaiting approval).
 
 ## Session log
 - 2026-11-19: Studied prototype and blueprint. Agreed stack, hosting and working agreement. Created this tracker.
@@ -67,3 +69,4 @@ M2 on branch `m2-backend`. M2a–c done. Next: M2d — research (awaiting approv
 - 2026-11-19: PR #2 merged (c20d059). M2a — `/api/departments`, `/api/memories` (create/search/get/delete, prototype keyword search), `/api/conversations` (list/create/messages); 38 tests; verified on imported data (14/18/3).
 - 2026-11-19: M2b — AI gateway ported to `app/ai/gateway.py` (mock / Gemini with 1s,2s retries / OpenAI-compatible / free OpenRouter fallback), httpx with simulated providers in tests; settings renamed MY_SOUL_AI_* → MYSOUL_AI_*; 70 tests.
 - 2026-11-19: M2c — one central brain (`app/brain/`): routing_v2 phrases, weighted memory recall, context builder, UPSC prompts (verified identical), CSAT exact maths, `POST /api/chat` with the prototype's fallback reply; 99 tests; live mock chat verified on the test database.
+- 2026-11-19: M2d — research ported to `app/research/` (Wikipedia + OpenAlex discovery, source-grounded research, evidence comparison, auto and multi-source verification); 5 endpoints under `/api/research`; prompts verified identical; 123 tests; live Wikipedia/OpenAlex call verified.
