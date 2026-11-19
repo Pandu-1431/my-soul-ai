@@ -58,6 +58,11 @@
       "minLength": 1,
       "title": "Message",
       "type": "string"
+     },
+     "research": {
+      "default": false,
+      "title": "Research",
+      "type": "boolean"
      }
     },
     "required": [
@@ -92,6 +97,11 @@
       },
       "title": "Relevant Memories",
       "type": "array"
+     },
+     "research_sources": {
+      "default": 0,
+      "title": "Research Sources",
+      "type": "integer"
      },
      "routing_method": {
       "title": "Routing Method",
@@ -564,6 +574,17 @@
       "title": "Id",
       "type": "integer"
      },
+     "research_report_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Research Report Id"
+     },
      "role": {
       "title": "Role",
       "type": "string"
@@ -641,6 +662,52 @@
      "max_score"
     ],
     "title": "PracticeIn",
+    "type": "object"
+   },
+   "ReportSummary": {
+    "properties": {
+     "ai_connected": {
+      "title": "Ai Connected",
+      "type": "boolean"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "department_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Department Id"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "method": {
+      "title": "Method",
+      "type": "string"
+     },
+     "question": {
+      "title": "Question",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "question",
+     "method",
+     "department_id",
+     "ai_connected",
+     "created_at"
+    ],
+    "title": "ReportSummary",
     "type": "object"
    },
    "RevisionIn": {
@@ -763,15 +830,49 @@
    },
    "UserSettings": {
     "properties": {
+     "ai_routing": {
+      "title": "Ai Routing",
+      "type": "boolean"
+     },
      "share_memories_with_ai": {
       "title": "Share Memories With Ai",
       "type": "boolean"
      }
     },
     "required": [
-     "share_memories_with_ai"
+     "share_memories_with_ai",
+     "ai_routing"
     ],
     "title": "UserSettings",
+    "type": "object"
+   },
+   "UserSettingsUpdate": {
+    "additionalProperties": false,
+    "properties": {
+     "ai_routing": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ai Routing"
+     },
+     "share_memories_with_ai": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Share Memories With Ai"
+     }
+    },
+    "title": "UserSettingsUpdate",
     "type": "object"
    },
    "ValidationError": {
@@ -1600,6 +1701,132 @@
     ]
    }
   },
+  "/api/research/reports": {
+   "get": {
+    "operationId": "list_reports_api_research_reports_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ReportSummary"
+         },
+         "title": "Response List Reports Api Research Reports Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Reports",
+    "tags": [
+     "research"
+    ]
+   }
+  },
+  "/api/research/reports/{report_id}": {
+   "delete": {
+    "operationId": "delete_report_api_research_reports__report_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "report_id",
+      "required": true,
+      "schema": {
+       "title": "Report Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Report",
+    "tags": [
+     "research"
+    ]
+   },
+   "get": {
+    "operationId": "get_report_api_research_reports__report_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "report_id",
+      "required": true,
+      "schema": {
+       "title": "Report Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Report Api Research Reports  Report Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Report",
+    "tags": [
+     "research"
+    ]
+   }
+  },
   "/api/research/verify": {
    "post": {
     "operationId": "verify_api_research_verify_post",
@@ -1663,13 +1890,13 @@
      "settings"
     ]
    },
-   "put": {
-    "operationId": "update_settings_api_settings_put",
+   "patch": {
+    "operationId": "update_settings_api_settings_patch",
     "requestBody": {
      "content": {
       "application/json": {
        "schema": {
-        "$ref": "#/components/schemas/UserSettings"
+        "$ref": "#/components/schemas/UserSettingsUpdate"
        }
       }
      },

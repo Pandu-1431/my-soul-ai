@@ -3,7 +3,7 @@ API      := apps/api
 WEB      := apps/web
 PY       := $(API)/.venv/bin
 
-.PHONY: setup db dev migrate import-legacy set-password api-types check check-fast check-api check-web
+.PHONY: setup db dev migrate import-legacy set-password api-types eval-routing check check-fast check-api check-web
 
 ## One-time setup: Python venv, npm packages, local databases.
 setup:
@@ -47,6 +47,11 @@ api-types:
 	@mkdir -p $(OUT)/src/lib
 	cd $(API) && .venv/bin/python -c "import json; from app.main import app; print(json.dumps(app.openapi(), indent=1, sort_keys=True))" > $(abspath $(OUT))/openapi.json
 	cd $(WEB) && npx openapi-typescript $(abspath $(OUT))/openapi.json -o $(abspath $(OUT))/src/lib/api-types.ts --alphabetize --default-non-nullable false > /dev/null
+
+## Score routing on apps/api/evals/routing_cases.json (accuracy per department + mistakes).
+## ARGS=--with-ai also scores the AI fallback (needs real AI in apps/api/.env).
+eval-routing:
+	cd $(API) && .venv/bin/python -m app.brain.routing_eval $(ARGS)
 
 ## Full gate: everything must pass before a commit or PR.
 check: check-api check-web

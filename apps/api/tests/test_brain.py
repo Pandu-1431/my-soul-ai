@@ -222,7 +222,7 @@ def test_memories_not_sent_to_ai_unless_owner_opts_in(client: TestClient, fake_a
     assert body["memories_shared_with_ai"] is False
     assert not any("Article 21" in m["content"] for m in fake_ai.calls[-1])
 
-    assert client.put("/api/settings", json={"share_memories_with_ai": True}).status_code == 200
+    assert client.patch("/api/settings", json={"share_memories_with_ai": True}).status_code == 200
     body = client.post("/api/chat", json={"message": "polity"}).json()
     assert body["memories_shared_with_ai"] is True
     assert any("Article 21" in m["content"] for m in fake_ai.calls[-1])

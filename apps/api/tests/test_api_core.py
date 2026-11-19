@@ -216,6 +216,6 @@ def test_switching_to_temporary_starts_the_clock(client: TestClient) -> None:
 
 
 def test_memory_sharing_is_off_until_switched_on(client: TestClient) -> None:
-    assert client.get("/api/settings").json() == {"share_memories_with_ai": False}
-    client.put("/api/settings", json={"share_memories_with_ai": True})
-    assert client.get("/api/settings").json() == {"share_memories_with_ai": True}
+    assert client.get("/api/settings").json()["share_memories_with_ai"] is False
+    client.patch("/api/settings", json={"share_memories_with_ai": True})
+    assert client.get("/api/settings").json()["share_memories_with_ai"] is True

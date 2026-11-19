@@ -113,6 +113,7 @@ class MessageOut(Out):
     role: str
     content: str
     department_id: str | None
+    research_report_id: int | None = None
     created_at: datetime
 
 
@@ -122,6 +123,7 @@ class ChatRequest(BaseModel):
     ]
     conversation_id: int | None = None
     department_id: str | None = None
+    research: bool = False  # find sources and answer from them ("Research this")
 
 
 class ChatMemoryOut(Out):
@@ -141,7 +143,16 @@ class ChatResponse(BaseModel):
     status: str
     user_message: MessageOut
     assistant_message: MessageOut
+    research_sources: int = 0
 
 
 class UserSettings(BaseModel):
     share_memories_with_ai: bool
+    ai_routing: bool
+
+
+class UserSettingsUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    share_memories_with_ai: bool | None = None
+    ai_routing: bool | None = None

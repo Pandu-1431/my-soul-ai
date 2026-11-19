@@ -3,6 +3,7 @@
 import { type FormEvent, useState } from "react";
 
 import { PageHeader } from "@/components/app-shell";
+import { MemorySharingSwitch } from "@/components/setting-switch";
 import { Button, Card, cx, Empty, ErrorText, Field, Input, inputClass, Spinner } from "@/components/ui";
 import { api, ApiError, type Schemas, unwrap } from "@/lib/api";
 import { shortTime } from "@/lib/format";
@@ -111,47 +112,6 @@ function MemoryForm({
   );
 }
 
-function SharingSwitch() {
-  const settings = useApi(() => unwrap(api.GET("/api/settings")));
-  const [saving, setSaving] = useState(false);
-  const on = settings.data?.share_memories_with_ai ?? false;
-
-  async function toggle() {
-    setSaving(true);
-    await api.PUT("/api/settings", { body: { share_memories_with_ai: !on } });
-    settings.reload();
-    setSaving(false);
-  }
-
-  return (
-    <Card>
-      <div className="flex items-center gap-4">
-        <div className="flex-1 text-sm">
-          <div className="font-medium">Share memories with the AI</div>
-          <p className="mt-0.5 text-muted">
-            {on
-              ? "On: relevant memories are sent to the AI provider (Gemini) with your question."
-              : "Off: memories stay in MY SOUL AI. Chat still shows which ones matched, but the AI never sees them."}
-          </p>
-        </div>
-        <button
-          role="switch"
-          aria-checked={on}
-          aria-label="Share memories with the AI"
-          disabled={saving || settings.loading}
-          onClick={() => void toggle()}
-          className={cx(
-            "relative h-7 w-12 shrink-0 rounded-full transition-colors disabled:opacity-50",
-            on ? "bg-accent" : "bg-border",
-          )}
-        >
-          <span className={cx("absolute top-1 h-5 w-5 rounded-full bg-white transition-all", on ? "left-6" : "left-1")} />
-        </button>
-      </div>
-    </Card>
-  );
-}
-
 export default function MemoriesPage() {
   const [query, setQuery] = useState("");
   const [type, setType] = useState<MemoryType | "">("");
@@ -181,7 +141,7 @@ export default function MemoriesPage() {
       <PageHeader title="Memory" subtitle="What MY SOUL AI remembers about you. You can inspect, edit or delete anything." />
       <div className="grid gap-4 px-4 pb-8 md:px-8 lg:grid-cols-[1fr_22rem]">
         <div className="flex flex-col gap-4">
-          <SharingSwitch />
+          <MemorySharingSwitch />
           <Card>
             <div className="mb-3 flex flex-col gap-2 sm:flex-row">
               <Input type="search" placeholder="Search memories…" value={query} onChange={(e) => setQuery(e.target.value)} />

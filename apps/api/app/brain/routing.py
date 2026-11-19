@@ -1,6 +1,6 @@
 """Department routing, ported from legacy/core/routing_v2.py (the router the prototype used).
 
-Multi-word phrases score 2, single words 1; matches are whole-word only.
+Multi-word phrases score 2, single words 1; matches are whole-word only (plurals allowed).
 Ties break alphabetically; no match goes to the Central Brain.
 """
 
@@ -52,7 +52,7 @@ PHRASES: dict[str, tuple[str, ...]] = {
     ),
 }  # fmt: skip
 
-RoutingMethod = Literal["user_selected", "keyword_match", "default"]
+RoutingMethod = Literal["user_selected", "keyword_match", "ai_suggested", "default"]
 
 
 @dataclass(frozen=True)
@@ -67,7 +67,8 @@ def _normalize(text: str) -> str:
 
 _PATTERNS: dict[str, list[tuple[re.Pattern[str], int]]] = {
     department: [
-        (re.compile(r"(?<!\w)" + re.escape(p) + r"(?!\w)"), 2 if " " in p else 1)
+        # Whole words only; a plural "s"/"es" also matches ("volunteers", "mutual funds").
+        (re.compile(r"(?<!\w)" + re.escape(p) + r"(?:e?s)?(?!\w)"), 2 if " " in p else 1)
         for p in (_normalize(phrase) for phrase in phrases)
     ]
     for department, phrases in PHRASES.items()

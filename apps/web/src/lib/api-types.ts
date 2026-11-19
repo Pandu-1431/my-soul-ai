@@ -246,6 +246,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/research/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Reports */
+        get: operations["list_reports_api_research_reports_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/research/reports/{report_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Report */
+        get: operations["get_report_api_research_reports__report_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Report */
+        delete: operations["delete_report_api_research_reports__report_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/research/verify": {
         parameters: {
             query?: never;
@@ -272,13 +307,13 @@ export interface paths {
         };
         /** Get Settings */
         get: operations["get_settings_api_settings_get"];
-        /** Update Settings */
-        put: operations["update_settings_api_settings_put"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /** Update Settings */
+        patch: operations["update_settings_api_settings_patch"];
         trace?: never;
     };
     "/api/upsc/analytics": {
@@ -440,6 +475,11 @@ export interface components {
             department_id?: string | null;
             /** Message */
             message: string;
+            /**
+             * Research
+             * @default false
+             */
+            research?: boolean;
         };
         /** ChatResponse */
         ChatResponse: {
@@ -453,6 +493,11 @@ export interface components {
             memories_shared_with_ai: boolean;
             /** Relevant Memories */
             relevant_memories: components["schemas"]["ChatMemoryOut"][];
+            /**
+             * Research Sources
+             * @default 0
+             */
+            research_sources?: number;
             /** Routing Method */
             routing_method: string;
             /** Status */
@@ -627,6 +672,8 @@ export interface components {
             department_id: string | null;
             /** Id */
             id: number;
+            /** Research Report Id */
+            research_report_id?: number | null;
             /** Role */
             role: string;
         };
@@ -650,6 +697,24 @@ export interface components {
             subject: string;
             /** Topic */
             topic: string;
+        };
+        /** ReportSummary */
+        ReportSummary: {
+            /** Ai Connected */
+            ai_connected: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Department Id */
+            department_id: string | null;
+            /** Id */
+            id: number;
+            /** Method */
+            method: string;
+            /** Question */
+            question: string;
         };
         /** RevisionIn */
         RevisionIn: {
@@ -703,8 +768,17 @@ export interface components {
         };
         /** UserSettings */
         UserSettings: {
+            /** Ai Routing */
+            ai_routing: boolean;
             /** Share Memories With Ai */
             share_memories_with_ai: boolean;
+        };
+        /** UserSettingsUpdate */
+        UserSettingsUpdate: {
+            /** Ai Routing */
+            ai_routing?: boolean | null;
+            /** Share Memories With Ai */
+            share_memories_with_ai?: boolean | null;
         };
         /** ValidationError */
         ValidationError: {
@@ -1282,6 +1356,99 @@ export interface operations {
             };
         };
     };
+    list_reports_api_research_reports_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportSummary"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_report_api_research_reports__report_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_report_api_research_reports__report_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     verify_api_research_verify_post: {
         parameters: {
             query?: never;
@@ -1337,7 +1504,7 @@ export interface operations {
             };
         };
     };
-    update_settings_api_settings_put: {
+    update_settings_api_settings_patch: {
         parameters: {
             query?: never;
             header?: never;
@@ -1346,7 +1513,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["UserSettings"];
+                "application/json": components["schemas"]["UserSettingsUpdate"];
             };
         };
         responses: {

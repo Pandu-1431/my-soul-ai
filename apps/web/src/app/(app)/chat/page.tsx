@@ -44,6 +44,7 @@ function ChatScreen() {
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [research, setResearch] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
 
   const messages: Message[] = [...(history.data ?? []), ...sent];
@@ -84,6 +85,7 @@ function ChatScreen() {
             message: text,
             conversation_id: conversationId,
             department_id: departmentId || null,
+            research,
           },
         }),
       );
@@ -158,6 +160,7 @@ function ChatScreen() {
           {meta && (
             <span className="truncate text-xs text-muted">
               → {meta.department.name}
+              {meta.routing_method === "ai_suggested" && " (chosen by AI)"}
               {meta.status === "mock" && " · mock AI"}
               {meta.status === "gateway_unavailable" && " · AI unavailable"}
               {meta.relevant_memories.length > 0 && (
@@ -199,9 +202,14 @@ function ChatScreen() {
                   {m.role === "assistant" ? (
                     <>
                       <Markdown>{m.content}</Markdown>
-                      {m.department_id && (
-                        <div className="mt-1 text-[11px] text-muted">{departmentName(m.department_id)}</div>
-                      )}
+                      <div className="mt-1 flex flex-wrap gap-x-3 text-[11px] text-muted">
+                        {m.department_id && <span>{departmentName(m.department_id)}</span>}
+                        {m.research_report_id && (
+                          <Link href={`/research?r=${m.research_report_id}`} className="text-accent hover:underline">
+                            Sources &amp; claims →
+                          </Link>
+                        )}
+                      </div>
                     </>
                   ) : (
                     <p className="text-sm whitespace-pre-wrap">{m.content}</p>
@@ -211,7 +219,7 @@ function ChatScreen() {
             ))}
             {busy && (
               <li>
-                <Spinner label="Thinking" />
+                <Spinner label={research ? "Finding sources and thinking" : "Thinking"} />
               </li>
             )}
           </ol>
@@ -229,6 +237,18 @@ function ChatScreen() {
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={onKeyDown}
             />
+            <button
+              type="button"
+              aria-pressed={research}
+              title="Research this: find sources and answer with citations"
+              onClick={() => setResearch((r) => !r)}
+              className={cx(
+                "shrink-0 rounded-lg border px-2.5 py-2 text-sm",
+                research ? "border-accent bg-accent-soft text-accent" : "border-border text-muted",
+              )}
+            >
+              🔎<span className="ml-1 hidden sm:inline">Research</span>
+            </button>
             <Button type="submit" disabled={busy || !draft.trim()}>
               Send
             </Button>
