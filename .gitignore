@@ -54,3 +54,6 @@ reports/
 *.db-journal
 *.db-wal
 *.db-shm
+
+# Parallel agent workspaces (git worktrees)
+.worktrees/
