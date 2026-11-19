@@ -335,6 +335,261 @@
     "title": "ConversationOut",
     "type": "object"
    },
+   "DailyHabitStreak": {
+    "properties": {
+     "checked_in_today": {
+      "title": "Checked In Today",
+      "type": "boolean"
+     },
+     "current_streak": {
+      "title": "Current Streak",
+      "type": "integer"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "last_checkin": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Checkin"
+     },
+     "target_met": {
+      "title": "Target Met",
+      "type": "boolean"
+     },
+     "target_per_week": {
+      "title": "Target Per Week",
+      "type": "integer"
+     },
+     "this_week": {
+      "title": "This Week",
+      "type": "integer"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "week_end": {
+      "format": "date",
+      "title": "Week End",
+      "type": "string"
+     },
+     "week_start": {
+      "format": "date",
+      "title": "Week Start",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "target_per_week",
+     "current_streak",
+     "checked_in_today",
+     "last_checkin",
+     "week_start",
+     "week_end",
+     "this_week",
+     "target_met"
+    ],
+    "title": "DailyHabitStreak",
+    "type": "object"
+   },
+   "DailyPlanOut": {
+    "properties": {
+     "ai": {
+      "title": "Ai",
+      "type": "boolean"
+     },
+     "day": {
+      "format": "date",
+      "title": "Day",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/DailyPlanStep"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     }
+    },
+    "required": [
+     "day",
+     "steps",
+     "summary",
+     "ai"
+    ],
+    "title": "DailyPlanOut",
+    "type": "object"
+   },
+   "DailyPlanStep": {
+    "properties": {
+     "due_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due At"
+     },
+     "priority": {
+      "enum": [
+       "low",
+       "medium",
+       "high"
+      ],
+      "title": "Priority",
+      "type": "string"
+     },
+     "task_id": {
+      "title": "Task Id",
+      "type": "integer"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "task_id",
+     "title",
+     "priority",
+     "due_at"
+    ],
+    "title": "DailyPlanStep",
+    "type": "object"
+   },
+   "DailyTodayOut": {
+    "properties": {
+     "day": {
+      "format": "date",
+      "title": "Day",
+      "type": "string"
+     },
+     "habits": {
+      "items": {
+       "$ref": "#/components/schemas/DailyHabitStreak"
+      },
+      "title": "Habits",
+      "type": "array"
+     },
+     "reminders": {
+      "items": {
+       "$ref": "#/components/schemas/DailyTodayReminder"
+      },
+      "title": "Reminders",
+      "type": "array"
+     },
+     "tasks": {
+      "items": {
+       "$ref": "#/components/schemas/DailyTodayTask"
+      },
+      "title": "Tasks",
+      "type": "array"
+     }
+    },
+    "required": [
+     "day",
+     "tasks",
+     "reminders",
+     "habits"
+    ],
+    "title": "DailyTodayOut",
+    "type": "object"
+   },
+   "DailyTodayReminder": {
+    "properties": {
+     "body": {
+      "title": "Body",
+      "type": "string"
+     },
+     "due_at": {
+      "format": "date-time",
+      "title": "Due At",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "body",
+     "due_at"
+    ],
+    "title": "DailyTodayReminder",
+    "type": "object"
+   },
+   "DailyTodayTask": {
+    "properties": {
+     "due_at": {
+      "format": "date-time",
+      "title": "Due At",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "overdue": {
+      "title": "Overdue",
+      "type": "boolean"
+     },
+     "priority": {
+      "enum": [
+       "low",
+       "medium",
+       "high"
+      ],
+      "title": "Priority",
+      "type": "string"
+     },
+     "tags": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "priority",
+     "tags",
+     "due_at",
+     "overdue"
+    ],
+    "title": "DailyTodayTask",
+    "type": "object"
+   },
    "DepartmentOut": {
     "properties": {
      "description": {
@@ -408,6 +663,201 @@
      }
     },
     "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "ItemCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "body": {
+      "default": "",
+      "maxLength": 20000,
+      "title": "Body",
+      "type": "string"
+     },
+     "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+     },
+     "due_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due At"
+     },
+     "kind": {
+      "maxLength": 40,
+      "title": "Kind",
+      "type": "string"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "maxLength": 30,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status"
+     },
+     "title": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "title"
+    ],
+    "title": "ItemCreate",
+    "type": "object"
+   },
+   "ItemOut": {
+    "properties": {
+     "body": {
+      "title": "Body",
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+     },
+     "department_id": {
+      "title": "Department Id",
+      "type": "string"
+     },
+     "due_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due At"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "department_id",
+     "kind",
+     "title",
+     "body",
+     "data",
+     "status",
+     "due_at",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "ItemOut",
+    "type": "object"
+   },
+   "ItemUpdate": {
+    "additionalProperties": false,
+    "description": "Partial edit; `kind` cannot change. Send due_at: null to clear it.",
+    "properties": {
+     "body": {
+      "anyOf": [
+       {
+        "maxLength": 20000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Body"
+     },
+     "data": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Data"
+     },
+     "due_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due At"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "maxLength": 30,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status"
+     },
+     "title": {
+      "anyOf": [
+       {
+        "maxLength": 300,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     }
+    },
+    "title": "ItemUpdate",
     "type": "object"
    },
    "LoginIn": {
@@ -830,6 +1280,307 @@
      "max_score"
     ],
     "title": "PracticeIn",
+    "type": "object"
+   },
+   "ProgressGoalCheckinIn": {
+    "additionalProperties": false,
+    "properties": {
+     "date": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Date"
+     },
+     "note": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Note",
+      "type": "string"
+     },
+     "value": {
+      "maximum": 1000000000.0,
+      "minimum": 0.0,
+      "title": "Value",
+      "type": "number"
+     }
+    },
+    "required": [
+     "value"
+    ],
+    "title": "ProgressGoalCheckinIn",
+    "type": "object"
+   },
+   "ProgressGoalSummary": {
+    "properties": {
+     "checkins": {
+      "title": "Checkins",
+      "type": "integer"
+     },
+     "complete": {
+      "title": "Complete",
+      "type": "boolean"
+     },
+     "days_left": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Days Left"
+     },
+     "deadline": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deadline"
+     },
+     "display_percent": {
+      "title": "Display Percent",
+      "type": "number"
+     },
+     "expected_by_today": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expected By Today"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "on_track": {
+      "title": "On Track",
+      "type": "boolean"
+     },
+     "percent": {
+      "title": "Percent",
+      "type": "number"
+     },
+     "remaining": {
+      "title": "Remaining",
+      "type": "number"
+     },
+     "required_per_day": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Required Per Day"
+     },
+     "start": {
+      "format": "date",
+      "title": "Start",
+      "type": "string"
+     },
+     "target": {
+      "title": "Target",
+      "type": "number"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "number"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "unit",
+     "target",
+     "total",
+     "percent",
+     "display_percent",
+     "remaining",
+     "complete",
+     "checkins",
+     "start",
+     "deadline",
+     "days_left",
+     "required_per_day",
+     "expected_by_today",
+     "on_track"
+    ],
+    "title": "ProgressGoalSummary",
+    "type": "object"
+   },
+   "ProgressStudyDay": {
+    "properties": {
+     "day": {
+      "format": "date",
+      "title": "Day",
+      "type": "string"
+     },
+     "minutes": {
+      "title": "Minutes",
+      "type": "integer"
+     },
+     "upsc_attempts": {
+      "title": "Upsc Attempts",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "day",
+     "minutes",
+     "upsc_attempts"
+    ],
+    "title": "ProgressStudyDay",
+    "type": "object"
+   },
+   "ProgressSubjectMinutes": {
+    "properties": {
+     "minutes": {
+      "title": "Minutes",
+      "type": "integer"
+     },
+     "subject": {
+      "title": "Subject",
+      "type": "string"
+     }
+    },
+    "required": [
+     "subject",
+     "minutes"
+    ],
+    "title": "ProgressSubjectMinutes",
+    "type": "object"
+   },
+   "ProgressUpscSubject": {
+    "properties": {
+     "attempts": {
+      "title": "Attempts",
+      "type": "integer"
+     },
+     "subject": {
+      "title": "Subject",
+      "type": "string"
+     }
+    },
+    "required": [
+     "subject",
+     "attempts"
+    ],
+    "title": "ProgressUpscSubject",
+    "type": "object"
+   },
+   "ProgressUpscWindow": {
+    "description": "The owner's UPSC practice attempts in the window, read-only from upsc_practice.",
+    "properties": {
+     "accuracy_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Accuracy Percent"
+     },
+     "attempts": {
+      "title": "Attempts",
+      "type": "integer"
+     },
+     "subjects": {
+      "items": {
+       "$ref": "#/components/schemas/ProgressUpscSubject"
+      },
+      "title": "Subjects",
+      "type": "array"
+     },
+     "total_max_score": {
+      "title": "Total Max Score",
+      "type": "number"
+     },
+     "total_score": {
+      "title": "Total Score",
+      "type": "number"
+     }
+    },
+    "required": [
+     "attempts",
+     "total_score",
+     "total_max_score",
+     "accuracy_percent",
+     "subjects"
+    ],
+    "title": "ProgressUpscWindow",
+    "type": "object"
+   },
+   "ProgressWeeklyStudy": {
+    "properties": {
+     "days": {
+      "items": {
+       "$ref": "#/components/schemas/ProgressStudyDay"
+      },
+      "title": "Days",
+      "type": "array"
+     },
+     "end": {
+      "format": "date",
+      "title": "End",
+      "type": "string"
+     },
+     "start": {
+      "format": "date",
+      "title": "Start",
+      "type": "string"
+     },
+     "subjects": {
+      "items": {
+       "$ref": "#/components/schemas/ProgressSubjectMinutes"
+      },
+      "title": "Subjects",
+      "type": "array"
+     },
+     "total_minutes": {
+      "title": "Total Minutes",
+      "type": "integer"
+     },
+     "upsc": {
+      "$ref": "#/components/schemas/ProgressUpscWindow"
+     }
+    },
+    "required": [
+     "start",
+     "end",
+     "days",
+     "total_minutes",
+     "subjects",
+     "upsc"
+    ],
+    "title": "ProgressWeeklyStudy",
     "type": "object"
    },
    "ProposeIn": {
@@ -1666,6 +2417,710 @@
     "summary": "List Messages",
     "tags": [
      "conversations"
+    ]
+   }
+  },
+  "/api/d/daily_life/habits/streaks": {
+   "get": {
+    "operationId": "habit_streaks_api_d_daily_life_habits_streaks_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/DailyHabitStreak"
+         },
+         "title": "Response Habit Streaks Api D Daily Life Habits Streaks Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Habit Streaks",
+    "tags": [
+     "daily_life"
+    ]
+   }
+  },
+  "/api/d/daily_life/habits/{item_id}/check-in": {
+   "post": {
+    "description": "Record today (India time). Checking in twice on the same day counts once.",
+    "operationId": "check_in_api_d_daily_life_habits__item_id__check_in_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DailyHabitStreak"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Check In",
+    "tags": [
+     "daily_life"
+    ]
+   }
+  },
+  "/api/d/daily_life/items": {
+   "get": {
+    "operationId": "daily_life_list_items_api_d_daily_life_items_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "kind",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ItemOut"
+         },
+         "title": "Response Daily Life List Items Api D Daily Life Items Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Daily Life List Items",
+    "tags": [
+     "daily_life"
+    ]
+   },
+   "post": {
+    "operationId": "daily_life_create_item_api_d_daily_life_items_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Daily Life Create Item",
+    "tags": [
+     "daily_life"
+    ]
+   }
+  },
+  "/api/d/daily_life/items/{item_id}": {
+   "delete": {
+    "operationId": "daily_life_delete_item_api_d_daily_life_items__item_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Daily Life Delete Item",
+    "tags": [
+     "daily_life"
+    ]
+   },
+   "get": {
+    "operationId": "daily_life_get_item_api_d_daily_life_items__item_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Daily Life Get Item",
+    "tags": [
+     "daily_life"
+    ]
+   },
+   "patch": {
+    "operationId": "daily_life_update_item_api_d_daily_life_items__item_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Daily Life Update Item",
+    "tags": [
+     "daily_life"
+    ]
+   }
+  },
+  "/api/d/daily_life/plan-day": {
+   "post": {
+    "description": "Order today's open tasks (due today or overdue). Uses the AI when it is connected\nand answers with a complete, valid order; otherwise a deterministic order.",
+    "operationId": "plan_day_api_d_daily_life_plan_day_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DailyPlanOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Plan Day",
+    "tags": [
+     "daily_life"
+    ]
+   }
+  },
+  "/api/d/daily_life/today": {
+   "get": {
+    "description": "Open tasks due today or overdue, reminders due today, habits not checked in today.",
+    "operationId": "today_panel_api_d_daily_life_today_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DailyTodayOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Today Panel",
+    "tags": [
+     "daily_life"
+    ]
+   }
+  },
+  "/api/d/progress/goals/summary": {
+   "get": {
+    "description": "Every goal that is not archived, with progress and the pace needed to finish.",
+    "operationId": "goals_summary_api_d_progress_goals_summary_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ProgressGoalSummary"
+         },
+         "title": "Response Goals Summary Api D Progress Goals Summary Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Goals Summary",
+    "tags": [
+     "progress"
+    ]
+   }
+  },
+  "/api/d/progress/goals/{goal_id}/check-in": {
+   "post": {
+    "description": "Record progress on one of the owner's goals (date defaults to today, India time).",
+    "operationId": "goal_check_in_api_d_progress_goals__goal_id__check_in_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "goal_id",
+      "required": true,
+      "schema": {
+       "title": "Goal Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProgressGoalCheckinIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Goal Check In",
+    "tags": [
+     "progress"
+    ]
+   }
+  },
+  "/api/d/progress/items": {
+   "get": {
+    "operationId": "progress_list_items_api_d_progress_items_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "kind",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ItemOut"
+         },
+         "title": "Response Progress List Items Api D Progress Items Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Progress List Items",
+    "tags": [
+     "progress"
+    ]
+   },
+   "post": {
+    "operationId": "progress_create_item_api_d_progress_items_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Progress Create Item",
+    "tags": [
+     "progress"
+    ]
+   }
+  },
+  "/api/d/progress/items/{item_id}": {
+   "delete": {
+    "description": "Delete one record; deleting a goal also deletes the owner's check-ins for it.",
+    "operationId": "progress_delete_item_api_d_progress_items__item_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Progress Delete Item",
+    "tags": [
+     "progress"
+    ]
+   },
+   "get": {
+    "operationId": "progress_get_item_api_d_progress_items__item_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Progress Get Item",
+    "tags": [
+     "progress"
+    ]
+   },
+   "patch": {
+    "operationId": "progress_update_item_api_d_progress_items__item_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Progress Update Item",
+    "tags": [
+     "progress"
+    ]
+   }
+  },
+  "/api/d/progress/study/weekly": {
+   "get": {
+    "description": "Study minutes for the last 7 days (India time), plus the owner's UPSC practice\nattempts in the same window (read-only).",
+    "operationId": "study_weekly_api_d_progress_study_weekly_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProgressWeeklyStudy"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Study Weekly",
+    "tags": [
+     "progress"
     ]
    }
   },
