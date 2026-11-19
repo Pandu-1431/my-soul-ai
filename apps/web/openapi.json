@@ -164,6 +164,108 @@
     "title": "AuditOut",
     "type": "object"
    },
+   "CagrIn-Input": {
+    "additionalProperties": false,
+    "properties": {
+     "end_value": {
+      "anyOf": [
+       {
+        "maximum": 1000000000000.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "End Value"
+     },
+     "start_value": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 1000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Start Value"
+     },
+     "years": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 100.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Years"
+     }
+    },
+    "required": [
+     "start_value",
+     "end_value",
+     "years"
+    ],
+    "title": "CagrIn",
+    "type": "object"
+   },
+   "CagrIn-Output": {
+    "additionalProperties": false,
+    "properties": {
+     "end_value": {
+      "title": "End Value",
+      "type": "string"
+     },
+     "start_value": {
+      "title": "Start Value",
+      "type": "string"
+     },
+     "years": {
+      "title": "Years",
+      "type": "string"
+     }
+    },
+    "required": [
+     "start_value",
+     "end_value",
+     "years"
+    ],
+    "title": "CagrIn",
+    "type": "object"
+   },
+   "CagrOut": {
+    "properties": {
+     "absolute_return_percent": {
+      "title": "Absolute Return Percent",
+      "type": "string"
+     },
+     "cagr_percent": {
+      "title": "Cagr Percent",
+      "type": "string"
+     },
+     "formula": {
+      "title": "Formula",
+      "type": "string"
+     },
+     "inputs": {
+      "$ref": "#/components/schemas/CagrIn-Output"
+     }
+    },
+    "required": [
+     "inputs",
+     "cagr_percent",
+     "absolute_return_percent",
+     "formula"
+    ],
+    "title": "CagrOut",
+    "type": "object"
+   },
    "ChatMemoryOut": {
     "properties": {
      "id": {
@@ -397,6 +499,351 @@
     "title": "Discovery",
     "type": "object"
    },
+   "EmiIn-Input": {
+    "additionalProperties": false,
+    "properties": {
+     "annual_rate_percent": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Annual Rate Percent"
+     },
+     "months": {
+      "maximum": 600.0,
+      "minimum": 1.0,
+      "title": "Months",
+      "type": "integer"
+     },
+     "principal": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 1000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Principal"
+     }
+    },
+    "required": [
+     "principal",
+     "annual_rate_percent",
+     "months"
+    ],
+    "title": "EmiIn",
+    "type": "object"
+   },
+   "EmiIn-Output": {
+    "additionalProperties": false,
+    "properties": {
+     "annual_rate_percent": {
+      "title": "Annual Rate Percent",
+      "type": "string"
+     },
+     "months": {
+      "maximum": 600.0,
+      "minimum": 1.0,
+      "title": "Months",
+      "type": "integer"
+     },
+     "principal": {
+      "title": "Principal",
+      "type": "string"
+     }
+    },
+    "required": [
+     "principal",
+     "annual_rate_percent",
+     "months"
+    ],
+    "title": "EmiIn",
+    "type": "object"
+   },
+   "EmiOut": {
+    "properties": {
+     "emi": {
+      "title": "Emi",
+      "type": "string"
+     },
+     "formula": {
+      "title": "Formula",
+      "type": "string"
+     },
+     "inputs": {
+      "$ref": "#/components/schemas/EmiIn-Output"
+     },
+     "total_interest": {
+      "title": "Total Interest",
+      "type": "string"
+     },
+     "total_payment": {
+      "title": "Total Payment",
+      "type": "string"
+     }
+    },
+    "required": [
+     "inputs",
+     "emi",
+     "total_payment",
+     "total_interest",
+     "formula"
+    ],
+    "title": "EmiOut",
+    "type": "object"
+   },
+   "ExplainIn": {
+    "additionalProperties": false,
+    "properties": {
+     "topic": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Topic",
+      "type": "string"
+     }
+    },
+    "required": [
+     "topic"
+    ],
+    "title": "ExplainIn",
+    "type": "object"
+   },
+   "ExplainOut": {
+    "properties": {
+     "connected": {
+      "title": "Connected",
+      "type": "boolean"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "connected"
+    ],
+    "title": "ExplainOut",
+    "type": "object"
+   },
+   "FdIn-Input": {
+    "additionalProperties": false,
+    "properties": {
+     "annual_rate_percent": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Annual Rate Percent"
+     },
+     "compounding": {
+      "default": "quarterly",
+      "enum": [
+       "yearly",
+       "half_yearly",
+       "quarterly",
+       "monthly"
+      ],
+      "title": "Compounding",
+      "type": "string"
+     },
+     "principal": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 1000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Principal"
+     },
+     "years": {
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Years",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "principal",
+     "annual_rate_percent",
+     "years"
+    ],
+    "title": "FdIn",
+    "type": "object"
+   },
+   "FdIn-Output": {
+    "additionalProperties": false,
+    "properties": {
+     "annual_rate_percent": {
+      "title": "Annual Rate Percent",
+      "type": "string"
+     },
+     "compounding": {
+      "default": "quarterly",
+      "enum": [
+       "yearly",
+       "half_yearly",
+       "quarterly",
+       "monthly"
+      ],
+      "title": "Compounding",
+      "type": "string"
+     },
+     "principal": {
+      "title": "Principal",
+      "type": "string"
+     },
+     "years": {
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Years",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "principal",
+     "annual_rate_percent",
+     "years"
+    ],
+    "title": "FdIn",
+    "type": "object"
+   },
+   "FdOut": {
+    "properties": {
+     "formula": {
+      "title": "Formula",
+      "type": "string"
+     },
+     "inputs": {
+      "$ref": "#/components/schemas/FdIn-Output"
+     },
+     "maturity_value": {
+      "title": "Maturity Value",
+      "type": "string"
+     },
+     "total_interest": {
+      "title": "Total Interest",
+      "type": "string"
+     },
+     "total_invested": {
+      "title": "Total Invested",
+      "type": "string"
+     }
+    },
+    "required": [
+     "inputs",
+     "maturity_value",
+     "total_invested",
+     "total_interest",
+     "formula"
+    ],
+    "title": "FdOut",
+    "type": "object"
+   },
+   "GenerateIn": {
+    "additionalProperties": false,
+    "properties": {
+     "brief": {
+      "maxLength": 1500,
+      "minLength": 1,
+      "title": "Brief",
+      "type": "string"
+     },
+     "format": {
+      "enum": [
+       "caption",
+       "poster_text",
+       "certificate",
+       "presentation_outline",
+       "poem",
+       "email_copy"
+      ],
+      "title": "Format",
+      "type": "string"
+     },
+     "save": {
+      "default": false,
+      "title": "Save",
+      "type": "boolean"
+     },
+     "title": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Title",
+      "type": "string"
+     },
+     "tone": {
+      "default": "friendly",
+      "enum": [
+       "friendly",
+       "formal",
+       "inspiring",
+       "playful"
+      ],
+      "title": "Tone",
+      "type": "string"
+     }
+    },
+    "required": [
+     "format",
+     "brief"
+    ],
+    "title": "GenerateIn",
+    "type": "object"
+   },
+   "GenerateOut": {
+    "properties": {
+     "connected": {
+      "title": "Connected",
+      "type": "boolean"
+     },
+     "item": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ItemOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "note": {
+      "default": "",
+      "description": "Why a template was used instead of AI",
+      "title": "Note",
+      "type": "string"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "connected"
+    ],
+    "title": "GenerateOut",
+    "type": "object"
+   },
    "HTTPValidationError": {
     "properties": {
      "detail": {
@@ -408,6 +855,201 @@
      }
     },
     "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "ItemCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "body": {
+      "default": "",
+      "maxLength": 20000,
+      "title": "Body",
+      "type": "string"
+     },
+     "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+     },
+     "due_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due At"
+     },
+     "kind": {
+      "maxLength": 40,
+      "title": "Kind",
+      "type": "string"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "maxLength": 30,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status"
+     },
+     "title": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "title"
+    ],
+    "title": "ItemCreate",
+    "type": "object"
+   },
+   "ItemOut": {
+    "properties": {
+     "body": {
+      "title": "Body",
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+     },
+     "department_id": {
+      "title": "Department Id",
+      "type": "string"
+     },
+     "due_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due At"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "department_id",
+     "kind",
+     "title",
+     "body",
+     "data",
+     "status",
+     "due_at",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "ItemOut",
+    "type": "object"
+   },
+   "ItemUpdate": {
+    "additionalProperties": false,
+    "description": "Partial edit; `kind` cannot change. Send due_at: null to clear it.",
+    "properties": {
+     "body": {
+      "anyOf": [
+       {
+        "maxLength": 20000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Body"
+     },
+     "data": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Data"
+     },
+     "due_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due At"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "maxLength": 30,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status"
+     },
+     "title": {
+      "anyOf": [
+       {
+        "maxLength": 300,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     }
+    },
+    "title": "ItemUpdate",
     "type": "object"
    },
    "LoginIn": {
@@ -430,6 +1072,108 @@
      "password"
     ],
     "title": "LoginIn",
+    "type": "object"
+   },
+   "LumpsumIn-Input": {
+    "additionalProperties": false,
+    "properties": {
+     "annual_return_percent": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Annual Return Percent"
+     },
+     "principal": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 1000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Principal"
+     },
+     "years": {
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Years",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "principal",
+     "annual_return_percent",
+     "years"
+    ],
+    "title": "LumpsumIn",
+    "type": "object"
+   },
+   "LumpsumIn-Output": {
+    "additionalProperties": false,
+    "properties": {
+     "annual_return_percent": {
+      "title": "Annual Return Percent",
+      "type": "string"
+     },
+     "principal": {
+      "title": "Principal",
+      "type": "string"
+     },
+     "years": {
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Years",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "principal",
+     "annual_return_percent",
+     "years"
+    ],
+    "title": "LumpsumIn",
+    "type": "object"
+   },
+   "LumpsumOut": {
+    "properties": {
+     "estimated_returns": {
+      "title": "Estimated Returns",
+      "type": "string"
+     },
+     "formula": {
+      "title": "Formula",
+      "type": "string"
+     },
+     "future_value": {
+      "title": "Future Value",
+      "type": "string"
+     },
+     "inputs": {
+      "$ref": "#/components/schemas/LumpsumIn-Output"
+     },
+     "total_invested": {
+      "title": "Total Invested",
+      "type": "string"
+     }
+    },
+    "required": [
+     "inputs",
+     "future_value",
+     "total_invested",
+     "estimated_returns",
+     "formula"
+    ],
+    "title": "LumpsumOut",
     "type": "object"
    },
    "MemoryCreate": {
@@ -937,6 +1681,113 @@
      "due_date"
     ],
     "title": "RevisionIn",
+    "type": "object"
+   },
+   "SipIn-Input": {
+    "additionalProperties": false,
+    "properties": {
+     "annual_return_percent": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Annual Return Percent"
+     },
+     "monthly_investment": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 1000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Monthly Investment"
+     },
+     "years": {
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Years",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "monthly_investment",
+     "annual_return_percent",
+     "years"
+    ],
+    "title": "SipIn",
+    "type": "object"
+   },
+   "SipIn-Output": {
+    "additionalProperties": false,
+    "properties": {
+     "annual_return_percent": {
+      "title": "Annual Return Percent",
+      "type": "string"
+     },
+     "monthly_investment": {
+      "title": "Monthly Investment",
+      "type": "string"
+     },
+     "years": {
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Years",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "monthly_investment",
+     "annual_return_percent",
+     "years"
+    ],
+    "title": "SipIn",
+    "type": "object"
+   },
+   "SipOut": {
+    "properties": {
+     "estimated_returns": {
+      "title": "Estimated Returns",
+      "type": "string"
+     },
+     "formula": {
+      "title": "Formula",
+      "type": "string"
+     },
+     "future_value": {
+      "title": "Future Value",
+      "type": "string"
+     },
+     "inputs": {
+      "$ref": "#/components/schemas/SipIn-Output"
+     },
+     "months": {
+      "title": "Months",
+      "type": "integer"
+     },
+     "total_invested": {
+      "title": "Total Invested",
+      "type": "string"
+     }
+    },
+    "required": [
+     "inputs",
+     "months",
+     "future_value",
+     "total_invested",
+     "estimated_returns",
+     "formula"
+    ],
+    "title": "SipOut",
     "type": "object"
    },
    "SourceIn": {
@@ -1666,6 +2517,783 @@
     "summary": "List Messages",
     "tags": [
      "conversations"
+    ]
+   }
+  },
+  "/api/d/creative/generate": {
+   "post": {
+    "operationId": "creative_generate_api_d_creative_generate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GenerateIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GenerateOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Creative Generate",
+    "tags": [
+     "creative"
+    ]
+   }
+  },
+  "/api/d/creative/items": {
+   "get": {
+    "operationId": "creative_list_items_api_d_creative_items_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "kind",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ItemOut"
+         },
+         "title": "Response Creative List Items Api D Creative Items Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Creative List Items",
+    "tags": [
+     "creative"
+    ]
+   },
+   "post": {
+    "operationId": "creative_create_item_api_d_creative_items_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Creative Create Item",
+    "tags": [
+     "creative"
+    ]
+   }
+  },
+  "/api/d/creative/items/{item_id}": {
+   "delete": {
+    "operationId": "creative_delete_item_api_d_creative_items__item_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Creative Delete Item",
+    "tags": [
+     "creative"
+    ]
+   },
+   "get": {
+    "operationId": "creative_get_item_api_d_creative_items__item_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Creative Get Item",
+    "tags": [
+     "creative"
+    ]
+   },
+   "patch": {
+    "operationId": "creative_update_item_api_d_creative_items__item_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Creative Update Item",
+    "tags": [
+     "creative"
+    ]
+   }
+  },
+  "/api/d/finance/calc/cagr": {
+   "post": {
+    "operationId": "finance_calc_cagr_api_d_finance_calc_cagr_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CagrIn-Input"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CagrOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Calc Cagr",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/calc/emi": {
+   "post": {
+    "operationId": "finance_calc_emi_api_d_finance_calc_emi_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EmiIn-Input"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EmiOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Calc Emi",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/calc/fd": {
+   "post": {
+    "operationId": "finance_calc_fd_api_d_finance_calc_fd_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FdIn-Input"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FdOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Calc Fd",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/calc/lumpsum": {
+   "post": {
+    "operationId": "finance_calc_lumpsum_api_d_finance_calc_lumpsum_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LumpsumIn-Input"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LumpsumOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Calc Lumpsum",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/calc/sip": {
+   "post": {
+    "operationId": "finance_calc_sip_api_d_finance_calc_sip_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SipIn-Input"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SipOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Calc Sip",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/explain": {
+   "post": {
+    "operationId": "finance_explain_api_d_finance_explain_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExplainIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExplainOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Explain",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/items": {
+   "get": {
+    "operationId": "finance_list_items_api_d_finance_items_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "kind",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ItemOut"
+         },
+         "title": "Response Finance List Items Api D Finance Items Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance List Items",
+    "tags": [
+     "finance"
+    ]
+   },
+   "post": {
+    "operationId": "finance_create_item_api_d_finance_items_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Create Item",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/items/{item_id}": {
+   "delete": {
+    "operationId": "finance_delete_item_api_d_finance_items__item_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Delete Item",
+    "tags": [
+     "finance"
+    ]
+   },
+   "get": {
+    "operationId": "finance_get_item_api_d_finance_items__item_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Get Item",
+    "tags": [
+     "finance"
+    ]
+   },
+   "patch": {
+    "operationId": "finance_update_item_api_d_finance_items__item_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Update Item",
+    "tags": [
+     "finance"
     ]
    }
   },

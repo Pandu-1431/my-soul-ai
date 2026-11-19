@@ -176,6 +176,199 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/creative/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Creative Generate */
+        post: operations["creative_generate_api_d_creative_generate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/creative/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Creative List Items */
+        get: operations["creative_list_items_api_d_creative_items_get"];
+        put?: never;
+        /** Creative Create Item */
+        post: operations["creative_create_item_api_d_creative_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/creative/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Creative Get Item */
+        get: operations["creative_get_item_api_d_creative_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Creative Delete Item */
+        delete: operations["creative_delete_item_api_d_creative_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Creative Update Item */
+        patch: operations["creative_update_item_api_d_creative_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/finance/calc/cagr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Calc Cagr */
+        post: operations["finance_calc_cagr_api_d_finance_calc_cagr_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/calc/emi": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Calc Emi */
+        post: operations["finance_calc_emi_api_d_finance_calc_emi_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/calc/fd": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Calc Fd */
+        post: operations["finance_calc_fd_api_d_finance_calc_fd_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/calc/lumpsum": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Calc Lumpsum */
+        post: operations["finance_calc_lumpsum_api_d_finance_calc_lumpsum_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/calc/sip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Calc Sip */
+        post: operations["finance_calc_sip_api_d_finance_calc_sip_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/explain": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Explain */
+        post: operations["finance_explain_api_d_finance_explain_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finance List Items */
+        get: operations["finance_list_items_api_d_finance_items_get"];
+        put?: never;
+        /** Finance Create Item */
+        post: operations["finance_create_item_api_d_finance_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finance Get Item */
+        get: operations["finance_get_item_api_d_finance_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Finance Delete Item */
+        delete: operations["finance_delete_item_api_d_finance_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Finance Update Item */
+        patch: operations["finance_update_item_api_d_finance_items__item_id__patch"];
+        trace?: never;
+    };
     "/api/departments": {
         parameters: {
             query?: never;
@@ -587,6 +780,34 @@ export interface components {
             /** Id */
             id: number;
         };
+        /** CagrIn */
+        "CagrIn-Input": {
+            /** End Value */
+            end_value: number | string;
+            /** Start Value */
+            start_value: number | string;
+            /** Years */
+            years: number | string;
+        };
+        /** CagrIn */
+        "CagrIn-Output": {
+            /** End Value */
+            end_value: string;
+            /** Start Value */
+            start_value: string;
+            /** Years */
+            years: string;
+        };
+        /** CagrOut */
+        CagrOut: {
+            /** Absolute Return Percent */
+            absolute_return_percent: string;
+            /** Cagr Percent */
+            cagr_percent: string;
+            /** Formula */
+            formula: string;
+            inputs: components["schemas"]["CagrIn-Output"];
+        };
         /** ChatMemoryOut */
         ChatMemoryOut: {
             /** Id */
@@ -686,10 +907,203 @@ export interface components {
             /** Question */
             question: string;
         };
+        /** EmiIn */
+        "EmiIn-Input": {
+            /** Annual Rate Percent */
+            annual_rate_percent: number | string;
+            /** Months */
+            months: number;
+            /** Principal */
+            principal: number | string;
+        };
+        /** EmiIn */
+        "EmiIn-Output": {
+            /** Annual Rate Percent */
+            annual_rate_percent: string;
+            /** Months */
+            months: number;
+            /** Principal */
+            principal: string;
+        };
+        /** EmiOut */
+        EmiOut: {
+            /** Emi */
+            emi: string;
+            /** Formula */
+            formula: string;
+            inputs: components["schemas"]["EmiIn-Output"];
+            /** Total Interest */
+            total_interest: string;
+            /** Total Payment */
+            total_payment: string;
+        };
+        /** ExplainIn */
+        ExplainIn: {
+            /** Topic */
+            topic: string;
+        };
+        /** ExplainOut */
+        ExplainOut: {
+            /** Connected */
+            connected: boolean;
+            /** Text */
+            text: string;
+        };
+        /** FdIn */
+        "FdIn-Input": {
+            /** Annual Rate Percent */
+            annual_rate_percent: number | string;
+            /**
+             * Compounding
+             * @default quarterly
+             * @enum {string}
+             */
+            compounding?: "yearly" | "half_yearly" | "quarterly" | "monthly";
+            /** Principal */
+            principal: number | string;
+            /** Years */
+            years: number;
+        };
+        /** FdIn */
+        "FdIn-Output": {
+            /** Annual Rate Percent */
+            annual_rate_percent: string;
+            /**
+             * Compounding
+             * @default quarterly
+             * @enum {string}
+             */
+            compounding?: "yearly" | "half_yearly" | "quarterly" | "monthly";
+            /** Principal */
+            principal: string;
+            /** Years */
+            years: number;
+        };
+        /** FdOut */
+        FdOut: {
+            /** Formula */
+            formula: string;
+            inputs: components["schemas"]["FdIn-Output"];
+            /** Maturity Value */
+            maturity_value: string;
+            /** Total Interest */
+            total_interest: string;
+            /** Total Invested */
+            total_invested: string;
+        };
+        /** GenerateIn */
+        GenerateIn: {
+            /** Brief */
+            brief: string;
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "caption" | "poster_text" | "certificate" | "presentation_outline" | "poem" | "email_copy";
+            /**
+             * Save
+             * @default false
+             */
+            save?: boolean;
+            /**
+             * Title
+             * @default
+             */
+            title?: string;
+            /**
+             * Tone
+             * @default friendly
+             * @enum {string}
+             */
+            tone?: "friendly" | "formal" | "inspiring" | "playful";
+        };
+        /** GenerateOut */
+        GenerateOut: {
+            /** Connected */
+            connected: boolean;
+            item?: components["schemas"]["ItemOut"] | null;
+            /**
+             * Note
+             * @description Why a template was used instead of AI
+             * @default
+             */
+            note?: string;
+            /** Text */
+            text: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** ItemCreate */
+        ItemCreate: {
+            /**
+             * Body
+             * @default
+             */
+            body?: string;
+            /** Data */
+            data?: {
+                [key: string]: unknown;
+            };
+            /** Due At */
+            due_at?: string | null;
+            /** Kind */
+            kind: string;
+            /** Status */
+            status?: string | null;
+            /** Title */
+            title: string;
+        };
+        /** ItemOut */
+        ItemOut: {
+            /** Body */
+            body: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Data */
+            data: {
+                [key: string]: unknown;
+            };
+            /** Department Id */
+            department_id: string;
+            /** Due At */
+            due_at: string | null;
+            /** Id */
+            id: number;
+            /** Kind */
+            kind: string;
+            /** Status */
+            status: string;
+            /** Title */
+            title: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /**
+         * ItemUpdate
+         * @description Partial edit; `kind` cannot change. Send due_at: null to clear it.
+         */
+        ItemUpdate: {
+            /** Body */
+            body?: string | null;
+            /** Data */
+            data?: {
+                [key: string]: unknown;
+            } | null;
+            /** Due At */
+            due_at?: string | null;
+            /** Status */
+            status?: string | null;
+            /** Title */
+            title?: string | null;
         };
         /** LoginIn */
         LoginIn: {
@@ -697,6 +1111,36 @@ export interface components {
             email: string;
             /** Password */
             password: string;
+        };
+        /** LumpsumIn */
+        "LumpsumIn-Input": {
+            /** Annual Return Percent */
+            annual_return_percent: number | string;
+            /** Principal */
+            principal: number | string;
+            /** Years */
+            years: number;
+        };
+        /** LumpsumIn */
+        "LumpsumIn-Output": {
+            /** Annual Return Percent */
+            annual_return_percent: string;
+            /** Principal */
+            principal: string;
+            /** Years */
+            years: number;
+        };
+        /** LumpsumOut */
+        LumpsumOut: {
+            /** Estimated Returns */
+            estimated_returns: string;
+            /** Formula */
+            formula: string;
+            /** Future Value */
+            future_value: string;
+            inputs: components["schemas"]["LumpsumIn-Output"];
+            /** Total Invested */
+            total_invested: string;
         };
         /** MemoryCreate */
         MemoryCreate: {
@@ -874,6 +1318,38 @@ export interface components {
             subject: string;
             /** Topic */
             topic: string;
+        };
+        /** SipIn */
+        "SipIn-Input": {
+            /** Annual Return Percent */
+            annual_return_percent: number | string;
+            /** Monthly Investment */
+            monthly_investment: number | string;
+            /** Years */
+            years: number;
+        };
+        /** SipIn */
+        "SipIn-Output": {
+            /** Annual Return Percent */
+            annual_return_percent: string;
+            /** Monthly Investment */
+            monthly_investment: string;
+            /** Years */
+            years: number;
+        };
+        /** SipOut */
+        SipOut: {
+            /** Estimated Returns */
+            estimated_returns: string;
+            /** Formula */
+            formula: string;
+            /** Future Value */
+            future_value: string;
+            inputs: components["schemas"]["SipIn-Output"];
+            /** Months */
+            months: number;
+            /** Total Invested */
+            total_invested: string;
         };
         /** SourceIn */
         SourceIn: {
@@ -1308,6 +1784,559 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MessageOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_generate_api_d_creative_generate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GenerateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GenerateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_list_items_api_d_creative_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_create_item_api_d_creative_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_get_item_api_d_creative_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_delete_item_api_d_creative_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_update_item_api_d_creative_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_calc_cagr_api_d_finance_calc_cagr_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CagrIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CagrOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_calc_emi_api_d_finance_calc_emi_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmiIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmiOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_calc_fd_api_d_finance_calc_fd_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FdIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FdOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_calc_lumpsum_api_d_finance_calc_lumpsum_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LumpsumIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LumpsumOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_calc_sip_api_d_finance_calc_sip_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SipIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SipOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_explain_api_d_finance_explain_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExplainIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExplainOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_list_items_api_d_finance_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_create_item_api_d_finance_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_get_item_api_d_finance_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_delete_item_api_d_finance_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_update_item_api_d_finance_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
                 };
             };
             /** @description Validation Error */
