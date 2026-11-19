@@ -5,6 +5,15 @@ os.environ["MYSOUL_DATABASE_URL"] = os.environ.get(
     "MYSOUL_TEST_DATABASE_URL", "postgresql+psycopg://localhost:5432/mysoul_test"
 )
 os.environ["MYSOUL_OWNER_EMAIL"] = "owner@example.com"
+# Environment variables beat apps/api/.env, so real AI keys there can never reach a test.
+os.environ.update(
+    MYSOUL_AI_PROVIDER="mock",
+    MYSOUL_AI_API_KEY="",
+    MYSOUL_AI_API_BASE="",
+    MYSOUL_AI_MODEL="gemini-3.5-flash-lite",
+    MYSOUL_AI_ENABLE_FALLBACK="false",
+    MYSOUL_AI_OPENROUTER_KEY="",
+)
 
 from collections.abc import Iterator  # noqa: E402
 from pathlib import Path  # noqa: E402
