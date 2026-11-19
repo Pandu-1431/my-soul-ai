@@ -1,0 +1,31 @@
+flowchart TD
+  A[User sends question or task] --> B[Identify user and session]
+  B --> C[Understand intent]
+  C --> D[Select relevant department]
+  D --> E[Retrieve authorised memory and documents]
+  E --> F[Build context]
+  F --> G[Plan task]
+  G --> H{Research required?}
+  H -->|Yes| I[Collect information]
+  I --> J[Verify sources and dates]
+  J --> K[Analyse evidence]
+  H -->|No| L[Use available context]
+  K --> M[Department processes task]
+  L --> M
+  M --> N{External action required?}
+  N -->|No| O[Generate response]
+  N -->|Yes| P[Prepare exact action preview]
+  P --> Q[Check permissions and safety]
+  Q --> R[Request user approval]
+  R --> S{Approved?}
+  S -->|No| T[Cancel and record decision]
+  S -->|Yes| U[Execute authorised action]
+  U --> V[Verify actual outcome]
+  V --> W[Write audit record]
+  T --> O
+  W --> O
+  O --> X[Return answer with sources and uncertainty]
+  X --> Y{Useful memory to retain?}
+  Y -->|Yes| Z[Apply memory policy and save]
+  Y -->|No| END[Finish]
+  Z --> END

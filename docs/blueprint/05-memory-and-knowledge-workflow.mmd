@@ -1,0 +1,22 @@
+flowchart TD
+  A[Conversation, document or activity] --> B[Extract candidate information]
+  B --> C[Classify information]
+  C --> D{Information type}
+  D -->|Preference| E[Preference Memory]
+  D -->|Goal| F[Goal Memory]
+  D -->|Project| G[Project Memory]
+  D -->|Learning| H[Learning Memory]
+  D -->|Research| I[Knowledge Library]
+  D -->|Temporary| J[Temporary Context]
+  E --> K[Check source and confidence]
+  F --> K
+  G --> K
+  H --> K
+  I --> K
+  J --> K
+  K --> L[Apply privacy and retention rules]
+  L --> M[Save with timestamp and provenance]
+  M --> N[Index for retrieval]
+  N --> O[Retrieve only when relevant and authorised]
+  O --> P[Provide context to Central Brain]
+  M --> Q[User can inspect, edit or delete]

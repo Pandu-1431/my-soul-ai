@@ -1,0 +1,17 @@
+flowchart TD
+  A[Scheduled research or user query] --> B[Define topic and freshness]
+  B --> C[Find relevant sources]
+  C --> D[Capture source metadata]
+  D --> E[Extract claims]
+  E --> F[Cross-check important claims]
+  F --> G{Evidence sufficient?}
+  G -->|Yes| H[Label confirmed]
+  G -->|Partly| I[Label developing or disputed]
+  G -->|No| J[Label unverified]
+  H --> K[Analyse background and impact]
+  I --> K
+  J --> K
+  K --> L[Department-specific analysis]
+  L --> M[Save source-linked research]
+  M --> N[Create report or digest]
+  N --> O[User reviews]

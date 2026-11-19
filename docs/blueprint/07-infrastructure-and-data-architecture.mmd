@@ -1,0 +1,37 @@
+flowchart TB
+  CLIENT[Android, Mac and Web] --> FRONT[Next.js PWA]
+  FRONT --> API[Backend API]
+  API --> AUTH[Authentication and Session Validation]
+  API --> ORCH[Central Orchestrator]
+  subgraph DATA[DATA SERVICES]
+    DB[(PostgreSQL)]
+    MEM[(Memory Records)]
+    FILES[(File Storage)]
+    VECTOR[(Optional Vector Index)]
+    AUDIT[(Audit Records)]
+  end
+  ORCH <--> DB
+  ORCH <--> MEM
+  ORCH <--> FILES
+  ORCH <--> VECTOR
+  API --> AUDIT
+  subgraph AI[INTELLIGENCE SERVICES]
+    MODEL[AI Provider Adapter]
+    RESEARCH[Research Adapters]
+    WORKER[Background Worker]
+    LOCAL[Optional Local Model]
+  end
+  ORCH --> MODEL
+  ORCH --> RESEARCH
+  WORKER --> RESEARCH
+  MODEL --> LOCAL
+  subgraph CONNECTORS[EXTERNAL CONNECTORS - APPROVAL REQUIRED]
+    EMAIL[Email]
+    CAL[Calendar]
+    SOCIAL[Social Publishing]
+    FILEAPP[Document Services]
+  end
+  API -->|Only after approval| EMAIL
+  API -->|Only after approval| CAL
+  API -->|Only after approval| SOCIAL
+  API -->|Only after approval| FILEAPP

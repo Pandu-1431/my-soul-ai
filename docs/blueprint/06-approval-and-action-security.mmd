@@ -1,0 +1,16 @@
+flowchart TD
+  A[Department proposes external action] --> B[Prepare exact action details]
+  B --> C[Validate destination and payload]
+  C --> D[Create payload fingerprint]
+  D --> E[Show exact preview to user]
+  E --> F{User explicitly approves?}
+  F -->|No| G[Cancel and record decision]
+  F -->|Yes| H[Issue one-time approval]
+  H --> I[Backend verifies identity and permissions]
+  I --> J[Check expiry and payload fingerprint]
+  J --> K{All checks pass?}
+  K -->|No| L[Block action]
+  K -->|Yes| M[Execute authorised connector]
+  M --> N[Verify actual outcome]
+  N --> O[Write audit record]
+  O --> P[Report result to user]

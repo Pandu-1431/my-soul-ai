@@ -1,0 +1,44 @@
+PG_BIN   := /opt/homebrew/opt/postgresql@17/bin
+API      := apps/api
+WEB      := apps/web
+PY       := $(API)/.venv/bin
+
+.PHONY: setup db dev migrate check check-fast check-api check-web
+
+## One-time setup: Python venv, npm packages, local databases.
+setup:
+	cd $(API) && python3.12 -m venv .venv && .venv/bin/pip install -q -r requirements-dev.txt
+	cd $(WEB) && npm install --no-fund --no-audit
+	$(MAKE) db
+
+## Create local dev/test databases (safe to re-run).
+db:
+	@for db in mysoul_dev mysoul_test; do \
+		$(PG_BIN)/psql -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='$$db'" | grep -q 1 \
+			|| $(PG_BIN)/createdb $$db; \
+		$(PG_BIN)/psql -d $$db -qc "CREATE EXTENSION IF NOT EXISTS vector"; \
+	done
+
+## Run API (port 8000) and web (port 3000) together; Ctrl+C stops both.
+dev:
+	@trap 'kill 0' INT TERM; \
+	(cd $(API) && .venv/bin/uvicorn app.main:app --reload --port 8000) & \
+	(cd $(WEB) && npm run dev) & \
+	wait
+
+migrate:
+	cd $(API) && .venv/bin/alembic upgrade head
+
+## Full gate: everything must pass before a commit or PR.
+check: check-api check-web
+	cd $(WEB) && npm run -s build
+
+## Fast gate used by the Claude Code Stop hook (no production build).
+check-fast: check-api check-web
+
+check-api:
+	cd $(API) && .venv/bin/ruff check . && .venv/bin/ruff format --check . \
+		&& .venv/bin/mypy && .venv/bin/pytest -q
+
+check-web:
+	cd $(WEB) && npm run -s lint && npm run -s typecheck
