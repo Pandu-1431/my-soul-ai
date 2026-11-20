@@ -176,61 +176,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/d/creative/generate": {
+    "/api/d/global_intelligence/items": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Global Intelligence List Items */
+        get: operations["global_intelligence_list_items_api_d_global_intelligence_items_get"];
         put?: never;
-        /** Creative Generate */
-        post: operations["creative_generate_api_d_creative_generate_post"];
+        /** Global Intelligence Create Item */
+        post: operations["global_intelligence_create_item_api_d_global_intelligence_items_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/d/creative/items": {
+    "/api/d/global_intelligence/items/{item_id}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Creative List Items */
-        get: operations["creative_list_items_api_d_creative_items_get"];
-        put?: never;
-        /** Creative Create Item */
-        post: operations["creative_create_item_api_d_creative_items_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/creative/items/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Creative Get Item */
-        get: operations["creative_get_item_api_d_creative_items__item_id__get"];
+        /** Global Intelligence Get Item */
+        get: operations["global_intelligence_get_item_api_d_global_intelligence_items__item_id__get"];
         put?: never;
         post?: never;
-        /** Creative Delete Item */
-        delete: operations["creative_delete_item_api_d_creative_items__item_id__delete"];
+        /** Global Intelligence Delete Item */
+        delete: operations["global_intelligence_delete_item_api_d_global_intelligence_items__item_id__delete"];
         options?: never;
         head?: never;
-        /** Creative Update Item */
-        patch: operations["creative_update_item_api_d_creative_items__item_id__patch"];
+        /** Global Intelligence Update Item */
+        patch: operations["global_intelligence_update_item_api_d_global_intelligence_items__item_id__patch"];
         trace?: never;
     };
-    "/api/d/finance/calc/cagr": {
+    "/api/d/global_intelligence/topics/{item_id}/scan": {
         parameters: {
             query?: never;
             header?: never;
@@ -239,15 +222,18 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Finance Calc Cagr */
-        post: operations["finance_calc_cagr_api_d_finance_calc_cagr_post"];
+        /**
+         * Scan
+         * @description Scan the topic's feeds and research sources, then save a cited brief.
+         */
+        post: operations["scan_api_d_global_intelligence_topics__item_id__scan_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/d/finance/calc/emi": {
+    "/api/d/newspaper/articles/{item_id}/analyse": {
         parameters: {
             query?: never;
             header?: never;
@@ -256,117 +242,92 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Finance Calc Emi */
-        post: operations["finance_calc_emi_api_d_finance_calc_emi_post"];
+        /**
+         * Analyse
+         * @description AI summary, GS paper mapping, a probable UPSC question and key terms.
+         */
+        post: operations["analyse_api_d_newspaper_articles__item_id__analyse_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/d/finance/calc/fd": {
+    "/api/d/newspaper/digest": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
-        put?: never;
-        /** Finance Calc Fd */
-        post: operations["finance_calc_fd_api_d_finance_calc_fd_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/finance/calc/lumpsum": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Finance Calc Lumpsum */
-        post: operations["finance_calc_lumpsum_api_d_finance_calc_lumpsum_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/finance/calc/sip": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Finance Calc Sip */
-        post: operations["finance_calc_sip_api_d_finance_calc_sip_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/finance/explain": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Finance Explain */
-        post: operations["finance_explain_api_d_finance_explain_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/finance/items": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Finance List Items */
-        get: operations["finance_list_items_api_d_finance_items_get"];
-        put?: never;
-        /** Finance Create Item */
-        post: operations["finance_create_item_api_d_finance_items_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/finance/items/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Finance Get Item */
-        get: operations["finance_get_item_api_d_finance_items__item_id__get"];
+        /**
+         * Digest
+         * @description Articles fetched on a day (India time; default today), grouped by source.
+         */
+        get: operations["digest_api_d_newspaper_digest_get"];
         put?: never;
         post?: never;
-        /** Finance Delete Item */
-        delete: operations["finance_delete_item_api_d_finance_items__item_id__delete"];
+        delete?: never;
         options?: never;
         head?: never;
-        /** Finance Update Item */
-        patch: operations["finance_update_item_api_d_finance_items__item_id__patch"];
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/newspaper/fetch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Fetch
+         * @description Pull the chosen feeds (default: all news feeds) and save articles not seen before.
+         */
+        post: operations["fetch_api_d_newspaper_fetch_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/newspaper/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Newspaper List Items */
+        get: operations["newspaper_list_items_api_d_newspaper_items_get"];
+        put?: never;
+        /** Newspaper Create Item */
+        post: operations["newspaper_create_item_api_d_newspaper_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/newspaper/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Newspaper Get Item */
+        get: operations["newspaper_get_item_api_d_newspaper_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Newspaper Delete Item */
+        delete: operations["newspaper_delete_item_api_d_newspaper_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Newspaper Update Item */
+        patch: operations["newspaper_update_item_api_d_newspaper_items__item_id__patch"];
         trace?: never;
     };
     "/api/departments": {
@@ -780,34 +741,6 @@ export interface components {
             /** Id */
             id: number;
         };
-        /** CagrIn */
-        "CagrIn-Input": {
-            /** End Value */
-            end_value: number | string;
-            /** Start Value */
-            start_value: number | string;
-            /** Years */
-            years: number | string;
-        };
-        /** CagrIn */
-        "CagrIn-Output": {
-            /** End Value */
-            end_value: string;
-            /** Start Value */
-            start_value: string;
-            /** Years */
-            years: string;
-        };
-        /** CagrOut */
-        CagrOut: {
-            /** Absolute Return Percent */
-            absolute_return_percent: string;
-            /** Cagr Percent */
-            cagr_percent: string;
-            /** Formula */
-            formula: string;
-            inputs: components["schemas"]["CagrIn-Output"];
-        };
         /** ChatMemoryOut */
         ChatMemoryOut: {
             /** Id */
@@ -907,130 +840,6 @@ export interface components {
             /** Question */
             question: string;
         };
-        /** EmiIn */
-        "EmiIn-Input": {
-            /** Annual Rate Percent */
-            annual_rate_percent: number | string;
-            /** Months */
-            months: number;
-            /** Principal */
-            principal: number | string;
-        };
-        /** EmiIn */
-        "EmiIn-Output": {
-            /** Annual Rate Percent */
-            annual_rate_percent: string;
-            /** Months */
-            months: number;
-            /** Principal */
-            principal: string;
-        };
-        /** EmiOut */
-        EmiOut: {
-            /** Emi */
-            emi: string;
-            /** Formula */
-            formula: string;
-            inputs: components["schemas"]["EmiIn-Output"];
-            /** Total Interest */
-            total_interest: string;
-            /** Total Payment */
-            total_payment: string;
-        };
-        /** ExplainIn */
-        ExplainIn: {
-            /** Topic */
-            topic: string;
-        };
-        /** ExplainOut */
-        ExplainOut: {
-            /** Connected */
-            connected: boolean;
-            /** Text */
-            text: string;
-        };
-        /** FdIn */
-        "FdIn-Input": {
-            /** Annual Rate Percent */
-            annual_rate_percent: number | string;
-            /**
-             * Compounding
-             * @default quarterly
-             * @enum {string}
-             */
-            compounding?: "yearly" | "half_yearly" | "quarterly" | "monthly";
-            /** Principal */
-            principal: number | string;
-            /** Years */
-            years: number;
-        };
-        /** FdIn */
-        "FdIn-Output": {
-            /** Annual Rate Percent */
-            annual_rate_percent: string;
-            /**
-             * Compounding
-             * @default quarterly
-             * @enum {string}
-             */
-            compounding?: "yearly" | "half_yearly" | "quarterly" | "monthly";
-            /** Principal */
-            principal: string;
-            /** Years */
-            years: number;
-        };
-        /** FdOut */
-        FdOut: {
-            /** Formula */
-            formula: string;
-            inputs: components["schemas"]["FdIn-Output"];
-            /** Maturity Value */
-            maturity_value: string;
-            /** Total Interest */
-            total_interest: string;
-            /** Total Invested */
-            total_invested: string;
-        };
-        /** GenerateIn */
-        GenerateIn: {
-            /** Brief */
-            brief: string;
-            /**
-             * Format
-             * @enum {string}
-             */
-            format: "caption" | "poster_text" | "certificate" | "presentation_outline" | "poem" | "email_copy";
-            /**
-             * Save
-             * @default false
-             */
-            save?: boolean;
-            /**
-             * Title
-             * @default
-             */
-            title?: string;
-            /**
-             * Tone
-             * @default friendly
-             * @enum {string}
-             */
-            tone?: "friendly" | "formal" | "inspiring" | "playful";
-        };
-        /** GenerateOut */
-        GenerateOut: {
-            /** Connected */
-            connected: boolean;
-            item?: components["schemas"]["ItemOut"] | null;
-            /**
-             * Note
-             * @description Why a template was used instead of AI
-             * @default
-             */
-            note?: string;
-            /** Text */
-            text: string;
-        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -1111,36 +920,6 @@ export interface components {
             email: string;
             /** Password */
             password: string;
-        };
-        /** LumpsumIn */
-        "LumpsumIn-Input": {
-            /** Annual Return Percent */
-            annual_return_percent: number | string;
-            /** Principal */
-            principal: number | string;
-            /** Years */
-            years: number;
-        };
-        /** LumpsumIn */
-        "LumpsumIn-Output": {
-            /** Annual Return Percent */
-            annual_return_percent: string;
-            /** Principal */
-            principal: string;
-            /** Years */
-            years: number;
-        };
-        /** LumpsumOut */
-        LumpsumOut: {
-            /** Estimated Returns */
-            estimated_returns: string;
-            /** Formula */
-            formula: string;
-            /** Future Value */
-            future_value: string;
-            inputs: components["schemas"]["LumpsumIn-Output"];
-            /** Total Invested */
-            total_invested: string;
         };
         /** MemoryCreate */
         MemoryCreate: {
@@ -1257,6 +1036,70 @@ export interface components {
             /** Role */
             role: string;
         };
+        /** NewsAnalyseResult */
+        NewsAnalyseResult: {
+            /** Ai Connected */
+            ai_connected: boolean;
+            article: components["schemas"]["ItemOut"];
+            /** Message */
+            message: string;
+        };
+        /** NewsDigestGroup */
+        NewsDigestGroup: {
+            /** Articles */
+            articles: components["schemas"]["ItemOut"][];
+            /** Label */
+            label: string;
+            /** Source */
+            source: string;
+        };
+        /** NewsDigestOut */
+        NewsDigestOut: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            digest: components["schemas"]["ItemOut"] | null;
+            /** Groups */
+            groups: components["schemas"]["NewsDigestGroup"][];
+            /** Total */
+            total: number;
+        };
+        /** NewsFeedResult */
+        NewsFeedResult: {
+            /** Error */
+            error: string | null;
+            /** Feed */
+            feed: string;
+            /** Found */
+            found: number;
+            /** Label */
+            label: string;
+            /** Saved */
+            saved: number;
+            /** Skipped */
+            skipped: number;
+        };
+        /** NewsFetchRequest */
+        NewsFetchRequest: {
+            /** Feeds */
+            feeds?: ("pib" | "the_hindu_national")[] | null;
+        };
+        /** NewsFetchResult */
+        NewsFetchResult: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Feeds */
+            feeds: components["schemas"]["NewsFeedResult"][];
+            /** Saved */
+            saved: number;
+            /** Skipped */
+            skipped: number;
+        };
         /** PracticeIn */
         PracticeIn: {
             /**
@@ -1289,6 +1132,20 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /** RadarScanResult */
+        RadarScanResult: {
+            /** Ai Connected */
+            ai_connected: boolean;
+            brief: components["schemas"]["ItemOut"] | null;
+            /** Errors */
+            errors: string[];
+            /** Matched Headlines */
+            matched_headlines: number;
+            /** Message */
+            message: string;
+            /** Research Sources */
+            research_sources: number;
+        };
         /** ReportSummary */
         ReportSummary: {
             /** Ai Connected */
@@ -1318,38 +1175,6 @@ export interface components {
             subject: string;
             /** Topic */
             topic: string;
-        };
-        /** SipIn */
-        "SipIn-Input": {
-            /** Annual Return Percent */
-            annual_return_percent: number | string;
-            /** Monthly Investment */
-            monthly_investment: number | string;
-            /** Years */
-            years: number;
-        };
-        /** SipIn */
-        "SipIn-Output": {
-            /** Annual Return Percent */
-            annual_return_percent: string;
-            /** Monthly Investment */
-            monthly_investment: string;
-            /** Years */
-            years: number;
-        };
-        /** SipOut */
-        SipOut: {
-            /** Estimated Returns */
-            estimated_returns: string;
-            /** Formula */
-            formula: string;
-            /** Future Value */
-            future_value: string;
-            inputs: components["schemas"]["SipIn-Output"];
-            /** Months */
-            months: number;
-            /** Total Invested */
-            total_invested: string;
         };
         /** SourceIn */
         SourceIn: {
@@ -1797,40 +1622,7 @@ export interface operations {
             };
         };
     };
-    creative_generate_api_d_creative_generate_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["GenerateIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GenerateOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    creative_list_items_api_d_creative_items_get: {
+    global_intelligence_list_items_api_d_global_intelligence_items_get: {
         parameters: {
             query?: {
                 kind?: string | null;
@@ -1863,7 +1655,7 @@ export interface operations {
             };
         };
     };
-    creative_create_item_api_d_creative_items_post: {
+    global_intelligence_create_item_api_d_global_intelligence_items_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -1896,7 +1688,7 @@ export interface operations {
             };
         };
     };
-    creative_get_item_api_d_creative_items__item_id__get: {
+    global_intelligence_get_item_api_d_global_intelligence_items__item_id__get: {
         parameters: {
             query?: never;
             header?: never;
@@ -1927,7 +1719,7 @@ export interface operations {
             };
         };
     };
-    creative_delete_item_api_d_creative_items__item_id__delete: {
+    global_intelligence_delete_item_api_d_global_intelligence_items__item_id__delete: {
         parameters: {
             query?: never;
             header?: never;
@@ -1956,7 +1748,7 @@ export interface operations {
             };
         };
     };
-    creative_update_item_api_d_creative_items__item_id__patch: {
+    global_intelligence_update_item_api_d_global_intelligence_items__item_id__patch: {
         parameters: {
             query?: never;
             header?: never;
@@ -1991,18 +1783,16 @@ export interface operations {
             };
         };
     };
-    finance_calc_cagr_api_d_finance_calc_cagr_post: {
+    scan_api_d_global_intelligence_topics__item_id__scan_post: {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
+            path: {
+                item_id: number;
+            };
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CagrIn-Input"];
-            };
-        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {
@@ -2010,7 +1800,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["CagrOut"];
+                    "application/json": components["schemas"]["RadarScanResult"];
                 };
             };
             /** @description Validation Error */
@@ -2024,18 +1814,16 @@ export interface operations {
             };
         };
     };
-    finance_calc_emi_api_d_finance_calc_emi_post: {
+    analyse_api_d_newspaper_articles__item_id__analyse_post: {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
+            path: {
+                item_id: number;
+            };
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EmiIn-Input"];
-            };
-        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {
@@ -2043,7 +1831,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["EmiOut"];
+                    "application/json": components["schemas"]["NewsAnalyseResult"];
                 };
             };
             /** @description Validation Error */
@@ -2057,18 +1845,16 @@ export interface operations {
             };
         };
     };
-    finance_calc_fd_api_d_finance_calc_fd_post: {
+    digest_api_d_newspaper_digest_get: {
         parameters: {
-            query?: never;
+            query?: {
+                date?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["FdIn-Input"];
-            };
-        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {
@@ -2076,7 +1862,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FdOut"];
+                    "application/json": components["schemas"]["NewsDigestOut"];
                 };
             };
             /** @description Validation Error */
@@ -2090,7 +1876,7 @@ export interface operations {
             };
         };
     };
-    finance_calc_lumpsum_api_d_finance_calc_lumpsum_post: {
+    fetch_api_d_newspaper_fetch_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -2099,7 +1885,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["LumpsumIn-Input"];
+                "application/json": components["schemas"]["NewsFetchRequest"];
             };
         };
         responses: {
@@ -2109,7 +1895,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LumpsumOut"];
+                    "application/json": components["schemas"]["NewsFetchResult"];
                 };
             };
             /** @description Validation Error */
@@ -2123,73 +1909,7 @@ export interface operations {
             };
         };
     };
-    finance_calc_sip_api_d_finance_calc_sip_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SipIn-Input"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SipOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    finance_explain_api_d_finance_explain_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ExplainIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ExplainOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    finance_list_items_api_d_finance_items_get: {
+    newspaper_list_items_api_d_newspaper_items_get: {
         parameters: {
             query?: {
                 kind?: string | null;
@@ -2222,7 +1942,7 @@ export interface operations {
             };
         };
     };
-    finance_create_item_api_d_finance_items_post: {
+    newspaper_create_item_api_d_newspaper_items_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -2255,7 +1975,7 @@ export interface operations {
             };
         };
     };
-    finance_get_item_api_d_finance_items__item_id__get: {
+    newspaper_get_item_api_d_newspaper_items__item_id__get: {
         parameters: {
             query?: never;
             header?: never;
@@ -2286,7 +2006,7 @@ export interface operations {
             };
         };
     };
-    finance_delete_item_api_d_finance_items__item_id__delete: {
+    newspaper_delete_item_api_d_newspaper_items__item_id__delete: {
         parameters: {
             query?: never;
             header?: never;
@@ -2315,7 +2035,7 @@ export interface operations {
             };
         };
     };
-    finance_update_item_api_d_finance_items__item_id__patch: {
+    newspaper_update_item_api_d_newspaper_items__item_id__patch: {
         parameters: {
             query?: never;
             header?: never;
