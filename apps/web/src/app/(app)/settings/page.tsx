@@ -17,6 +17,14 @@ export default function SettingsPage() {
       <div className="flex max-w-2xl flex-col gap-4 px-4 pb-8 md:px-8">
         <MemorySharingSwitch />
         <AiRoutingSwitch />
+        <Card title="Security & privacy">
+          <p className="text-sm text-muted">
+            Signed-in devices, download all your data, or delete everything.{" "}
+            <Link href="/d/security" className="text-accent">
+              Open the security workspace
+            </Link>
+          </p>
+        </Card>
         <Card title="Audit log">
           <p className="text-sm text-muted">
             Every approval and action is recorded and can never be edited.{" "}

@@ -335,6 +335,45 @@
     "title": "ConversationOut",
     "type": "object"
    },
+   "DeleteEverythingIn": {
+    "additionalProperties": false,
+    "properties": {
+     "confirm": {
+      "const": "DELETE MY DATA",
+      "title": "Confirm",
+      "type": "string"
+     }
+    },
+    "required": [
+     "confirm"
+    ],
+    "title": "DeleteEverythingIn",
+    "type": "object"
+   },
+   "DeleteEverythingOut": {
+    "properties": {
+     "deleted": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Deleted",
+      "type": "object"
+     },
+     "kept": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Kept",
+      "type": "array"
+     }
+    },
+    "required": [
+     "deleted",
+     "kept"
+    ],
+    "title": "DeleteEverythingOut",
+    "type": "object"
+   },
    "DepartmentOut": {
     "properties": {
      "description": {
@@ -625,6 +664,42 @@
      "password"
     ],
     "title": "LoginIn",
+    "type": "object"
+   },
+   "LoginSessionOut": {
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "current": {
+      "title": "Current",
+      "type": "boolean"
+     },
+     "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "last_seen_at": {
+      "format": "date-time",
+      "title": "Last Seen At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "created_at",
+     "last_seen_at",
+     "expires_at",
+     "current"
+    ],
+    "title": "LoginSessionOut",
     "type": "object"
    },
    "MemoryCreate": {
@@ -964,196 +1039,6 @@
     "title": "MessageOut",
     "type": "object"
    },
-   "NewsAnalyseResult": {
-    "properties": {
-     "ai_connected": {
-      "title": "Ai Connected",
-      "type": "boolean"
-     },
-     "article": {
-      "$ref": "#/components/schemas/ItemOut"
-     },
-     "message": {
-      "title": "Message",
-      "type": "string"
-     }
-    },
-    "required": [
-     "article",
-     "ai_connected",
-     "message"
-    ],
-    "title": "NewsAnalyseResult",
-    "type": "object"
-   },
-   "NewsDigestGroup": {
-    "properties": {
-     "articles": {
-      "items": {
-       "$ref": "#/components/schemas/ItemOut"
-      },
-      "title": "Articles",
-      "type": "array"
-     },
-     "label": {
-      "title": "Label",
-      "type": "string"
-     },
-     "source": {
-      "title": "Source",
-      "type": "string"
-     }
-    },
-    "required": [
-     "source",
-     "label",
-     "articles"
-    ],
-    "title": "NewsDigestGroup",
-    "type": "object"
-   },
-   "NewsDigestOut": {
-    "properties": {
-     "date": {
-      "format": "date",
-      "title": "Date",
-      "type": "string"
-     },
-     "digest": {
-      "anyOf": [
-       {
-        "$ref": "#/components/schemas/ItemOut"
-       },
-       {
-        "type": "null"
-       }
-      ]
-     },
-     "groups": {
-      "items": {
-       "$ref": "#/components/schemas/NewsDigestGroup"
-      },
-      "title": "Groups",
-      "type": "array"
-     },
-     "total": {
-      "title": "Total",
-      "type": "integer"
-     }
-    },
-    "required": [
-     "date",
-     "total",
-     "groups",
-     "digest"
-    ],
-    "title": "NewsDigestOut",
-    "type": "object"
-   },
-   "NewsFeedResult": {
-    "properties": {
-     "error": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Error"
-     },
-     "feed": {
-      "title": "Feed",
-      "type": "string"
-     },
-     "found": {
-      "title": "Found",
-      "type": "integer"
-     },
-     "label": {
-      "title": "Label",
-      "type": "string"
-     },
-     "saved": {
-      "title": "Saved",
-      "type": "integer"
-     },
-     "skipped": {
-      "title": "Skipped",
-      "type": "integer"
-     }
-    },
-    "required": [
-     "feed",
-     "label",
-     "found",
-     "saved",
-     "skipped",
-     "error"
-    ],
-    "title": "NewsFeedResult",
-    "type": "object"
-   },
-   "NewsFetchRequest": {
-    "additionalProperties": false,
-    "properties": {
-     "feeds": {
-      "anyOf": [
-       {
-        "items": {
-         "enum": [
-          "pib",
-          "the_hindu_national"
-         ],
-         "type": "string"
-        },
-        "maxItems": 2,
-        "minItems": 1,
-        "type": "array"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Feeds"
-     }
-    },
-    "title": "NewsFetchRequest",
-    "type": "object"
-   },
-   "NewsFetchResult": {
-    "properties": {
-     "date": {
-      "format": "date",
-      "title": "Date",
-      "type": "string"
-     },
-     "feeds": {
-      "items": {
-       "$ref": "#/components/schemas/NewsFeedResult"
-      },
-      "title": "Feeds",
-      "type": "array"
-     },
-     "saved": {
-      "title": "Saved",
-      "type": "integer"
-     },
-     "skipped": {
-      "title": "Skipped",
-      "type": "integer"
-     }
-    },
-    "required": [
-     "date",
-     "saved",
-     "skipped",
-     "feeds"
-    ],
-    "title": "NewsFetchResult",
-    "type": "object"
-   },
    "PracticeIn": {
     "properties": {
      "exam_type": {
@@ -1250,53 +1135,6 @@
     "title": "ProposeIn",
     "type": "object"
    },
-   "RadarScanResult": {
-    "properties": {
-     "ai_connected": {
-      "title": "Ai Connected",
-      "type": "boolean"
-     },
-     "brief": {
-      "anyOf": [
-       {
-        "$ref": "#/components/schemas/ItemOut"
-       },
-       {
-        "type": "null"
-       }
-      ]
-     },
-     "errors": {
-      "items": {
-       "type": "string"
-      },
-      "title": "Errors",
-      "type": "array"
-     },
-     "matched_headlines": {
-      "title": "Matched Headlines",
-      "type": "integer"
-     },
-     "message": {
-      "title": "Message",
-      "type": "string"
-     },
-     "research_sources": {
-      "title": "Research Sources",
-      "type": "integer"
-     }
-    },
-    "required": [
-     "brief",
-     "matched_headlines",
-     "research_sources",
-     "ai_connected",
-     "errors",
-     "message"
-    ],
-    "title": "RadarScanResult",
-    "type": "object"
-   },
    "ReportSummary": {
     "properties": {
      "ai_connected": {
@@ -1369,6 +1207,55 @@
      "due_date"
     ],
     "title": "RevisionIn",
+    "type": "object"
+   },
+   "SecurityOverviewOut": {
+    "properties": {
+     "active_sessions": {
+      "title": "Active Sessions",
+      "type": "integer"
+     },
+     "ai_routing": {
+      "title": "Ai Routing",
+      "type": "boolean"
+     },
+     "counts": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Counts",
+      "type": "object"
+     },
+     "pending_approvals": {
+      "title": "Pending Approvals",
+      "type": "integer"
+     },
+     "share_memories_with_ai": {
+      "title": "Share Memories With Ai",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "counts",
+     "share_memories_with_ai",
+     "ai_routing",
+     "pending_approvals",
+     "active_sessions"
+    ],
+    "title": "SecurityOverviewOut",
+    "type": "object"
+   },
+   "SessionsRevokedOut": {
+    "properties": {
+     "revoked": {
+      "title": "Revoked",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "revoked"
+    ],
+    "title": "SessionsRevokedOut",
     "type": "object"
    },
    "SourceIn": {
@@ -1546,6 +1433,83 @@
      "type"
     ],
     "title": "ValidationError",
+    "type": "object"
+   },
+   "VoicePref": {
+    "additionalProperties": false,
+    "properties": {
+     "rate": {
+      "default": 1.0,
+      "maximum": 2.0,
+      "minimum": 0.5,
+      "title": "Rate",
+      "type": "number"
+     },
+     "recognition_lang": {
+      "default": "en-IN",
+      "enum": [
+       "en-IN",
+       "hi-IN",
+       "en-US"
+      ],
+      "title": "Recognition Lang",
+      "type": "string"
+     },
+     "speak_replies": {
+      "default": false,
+      "title": "Speak Replies",
+      "type": "boolean"
+     }
+    },
+    "title": "VoicePref",
+    "type": "object"
+   },
+   "VoicePrefOut": {
+    "additionalProperties": false,
+    "properties": {
+     "item_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Item Id"
+     },
+     "rate": {
+      "default": 1.0,
+      "maximum": 2.0,
+      "minimum": 0.5,
+      "title": "Rate",
+      "type": "number"
+     },
+     "recognition_lang": {
+      "default": "en-IN",
+      "enum": [
+       "en-IN",
+       "hi-IN",
+       "en-US"
+      ],
+      "title": "Recognition Lang",
+      "type": "string"
+     },
+     "saved": {
+      "title": "Saved",
+      "type": "boolean"
+     },
+     "speak_replies": {
+      "default": false,
+      "title": "Speak Replies",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "saved",
+     "item_id"
+    ],
+    "title": "VoicePrefOut",
     "type": "object"
    },
    "WithSources": {
@@ -2101,9 +2065,174 @@
     ]
    }
   },
-  "/api/d/global_intelligence/items": {
+  "/api/d/security/delete-everything": {
+   "post": {
+    "operationId": "delete_everything_route_api_d_security_delete_everything_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DeleteEverythingIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DeleteEverythingOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Everything Route",
+    "tags": [
+     "security"
+    ]
+   }
+  },
+  "/api/d/security/export": {
    "get": {
-    "operationId": "global_intelligence_list_items_api_d_global_intelligence_items_get",
+    "operationId": "export_data_api_d_security_export_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "All of the owner's data as a JSON file download"
+     }
+    },
+    "summary": "Export Data",
+    "tags": [
+     "security"
+    ]
+   }
+  },
+  "/api/d/security/overview": {
+   "get": {
+    "operationId": "overview_api_d_security_overview_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SecurityOverviewOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Overview",
+    "tags": [
+     "security"
+    ]
+   }
+  },
+  "/api/d/security/sessions": {
+   "get": {
+    "description": "Signed-in devices. `current` marks the one making this request.",
+    "operationId": "list_sessions_api_d_security_sessions_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/LoginSessionOut"
+         },
+         "title": "Response List Sessions Api D Security Sessions Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Sessions",
+    "tags": [
+     "security"
+    ]
+   }
+  },
+  "/api/d/security/sessions/revoke-others": {
+   "post": {
+    "description": "Sign out every device except this one.",
+    "operationId": "revoke_other_sessions_api_d_security_sessions_revoke_others_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionsRevokedOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Revoke Other Sessions",
+    "tags": [
+     "security"
+    ]
+   }
+  },
+  "/api/d/security/sessions/{session_id}": {
+   "delete": {
+    "description": "Sign one device out (only the owner's own sessions).",
+    "operationId": "revoke_session_api_d_security_sessions__session_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Revoke Session",
+    "tags": [
+     "security"
+    ]
+   }
+  },
+  "/api/d/voice/items": {
+   "get": {
+    "operationId": "voice_list_items_api_d_voice_items_get",
     "parameters": [
      {
       "in": "query",
@@ -2158,7 +2287,7 @@
          "items": {
           "$ref": "#/components/schemas/ItemOut"
          },
-         "title": "Response Global Intelligence List Items Api D Global Intelligence Items Get",
+         "title": "Response Voice List Items Api D Voice Items Get",
          "type": "array"
         }
        }
@@ -2176,13 +2305,13 @@
       "description": "Validation Error"
      }
     },
-    "summary": "Global Intelligence List Items",
+    "summary": "Voice List Items",
     "tags": [
-     "global_intelligence"
+     "voice"
     ]
    },
    "post": {
-    "operationId": "global_intelligence_create_item_api_d_global_intelligence_items_post",
+    "operationId": "voice_create_item_api_d_voice_items_post",
     "requestBody": {
      "content": {
       "application/json": {
@@ -2215,15 +2344,15 @@
       "description": "Validation Error"
      }
     },
-    "summary": "Global Intelligence Create Item",
+    "summary": "Voice Create Item",
     "tags": [
-     "global_intelligence"
+     "voice"
     ]
    }
   },
-  "/api/d/global_intelligence/items/{item_id}": {
+  "/api/d/voice/items/{item_id}": {
    "delete": {
-    "operationId": "global_intelligence_delete_item_api_d_global_intelligence_items__item_id__delete",
+    "operationId": "voice_delete_item_api_d_voice_items__item_id__delete",
     "parameters": [
      {
       "in": "path",
@@ -2250,13 +2379,13 @@
       "description": "Validation Error"
      }
     },
-    "summary": "Global Intelligence Delete Item",
+    "summary": "Voice Delete Item",
     "tags": [
-     "global_intelligence"
+     "voice"
     ]
    },
    "get": {
-    "operationId": "global_intelligence_get_item_api_d_global_intelligence_items__item_id__get",
+    "operationId": "voice_get_item_api_d_voice_items__item_id__get",
     "parameters": [
      {
       "in": "path",
@@ -2290,13 +2419,13 @@
       "description": "Validation Error"
      }
     },
-    "summary": "Global Intelligence Get Item",
+    "summary": "Voice Get Item",
     "tags": [
-     "global_intelligence"
+     "voice"
     ]
    },
    "patch": {
-    "operationId": "global_intelligence_update_item_api_d_global_intelligence_items__item_id__patch",
+    "operationId": "voice_update_item_api_d_voice_items__item_id__patch",
     "parameters": [
      {
       "in": "path",
@@ -2340,158 +2469,41 @@
       "description": "Validation Error"
      }
     },
-    "summary": "Global Intelligence Update Item",
+    "summary": "Voice Update Item",
     "tags": [
-     "global_intelligence"
+     "voice"
     ]
    }
   },
-  "/api/d/global_intelligence/topics/{item_id}/scan": {
-   "post": {
-    "description": "Scan the topic's feeds and research sources, then save a cited brief.",
-    "operationId": "scan_api_d_global_intelligence_topics__item_id__scan_post",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/RadarScanResult"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Scan",
-    "tags": [
-     "global_intelligence"
-    ]
-   }
-  },
-  "/api/d/newspaper/articles/{item_id}/analyse": {
-   "post": {
-    "description": "AI summary, GS paper mapping, a probable UPSC question and key terms.",
-    "operationId": "analyse_api_d_newspaper_articles__item_id__analyse_post",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/NewsAnalyseResult"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Analyse",
-    "tags": [
-     "newspaper"
-    ]
-   }
-  },
-  "/api/d/newspaper/digest": {
+  "/api/d/voice/preferences": {
    "get": {
-    "description": "Articles fetched on a day (India time; default today), grouped by source.",
-    "operationId": "digest_api_d_newspaper_digest_get",
-    "parameters": [
-     {
-      "in": "query",
-      "name": "date",
-      "required": false,
-      "schema": {
-       "anyOf": [
-        {
-         "format": "date",
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "title": "Date"
-      }
-     }
-    ],
+    "description": "The stored voice preference, or the defaults when none is saved.",
+    "operationId": "get_preferences_api_d_voice_preferences_get",
     "responses": {
      "200": {
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/NewsDigestOut"
+         "$ref": "#/components/schemas/VoicePrefOut"
         }
        }
       },
       "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
      }
     },
-    "summary": "Digest",
+    "summary": "Get Preferences",
     "tags": [
-     "newspaper"
+     "voice"
     ]
-   }
-  },
-  "/api/d/newspaper/fetch": {
-   "post": {
-    "description": "Pull the chosen feeds (default: all news feeds) and save articles not seen before.",
-    "operationId": "fetch_api_d_newspaper_fetch_post",
+   },
+   "put": {
+    "description": "Create or replace the single voice preference record.",
+    "operationId": "save_preferences_api_d_voice_preferences_put",
     "requestBody": {
      "content": {
       "application/json": {
        "schema": {
-        "$ref": "#/components/schemas/NewsFetchRequest"
+        "$ref": "#/components/schemas/VoicePref"
        }
       }
      },
@@ -2502,7 +2514,7 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/NewsFetchResult"
+         "$ref": "#/components/schemas/VoicePrefOut"
         }
        }
       },
@@ -2519,254 +2531,9 @@
       "description": "Validation Error"
      }
     },
-    "summary": "Fetch",
+    "summary": "Save Preferences",
     "tags": [
-     "newspaper"
-    ]
-   }
-  },
-  "/api/d/newspaper/items": {
-   "get": {
-    "operationId": "newspaper_list_items_api_d_newspaper_items_get",
-    "parameters": [
-     {
-      "in": "query",
-      "name": "kind",
-      "required": false,
-      "schema": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "title": "Kind"
-      }
-     },
-     {
-      "in": "query",
-      "name": "status",
-      "required": false,
-      "schema": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "title": "Status"
-      }
-     },
-     {
-      "in": "query",
-      "name": "limit",
-      "required": false,
-      "schema": {
-       "default": 200,
-       "maximum": 500,
-       "minimum": 1,
-       "title": "Limit",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "items": {
-          "$ref": "#/components/schemas/ItemOut"
-         },
-         "title": "Response Newspaper List Items Api D Newspaper Items Get",
-         "type": "array"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Newspaper List Items",
-    "tags": [
-     "newspaper"
-    ]
-   },
-   "post": {
-    "operationId": "newspaper_create_item_api_d_newspaper_items_post",
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/ItemCreate"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "201": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/ItemOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Newspaper Create Item",
-    "tags": [
-     "newspaper"
-    ]
-   }
-  },
-  "/api/d/newspaper/items/{item_id}": {
-   "delete": {
-    "operationId": "newspaper_delete_item_api_d_newspaper_items__item_id__delete",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "204": {
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Newspaper Delete Item",
-    "tags": [
-     "newspaper"
-    ]
-   },
-   "get": {
-    "operationId": "newspaper_get_item_api_d_newspaper_items__item_id__get",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/ItemOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Newspaper Get Item",
-    "tags": [
-     "newspaper"
-    ]
-   },
-   "patch": {
-    "operationId": "newspaper_update_item_api_d_newspaper_items__item_id__patch",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/ItemUpdate"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/ItemOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Newspaper Update Item",
-    "tags": [
-     "newspaper"
+     "voice"
     ]
    }
   },

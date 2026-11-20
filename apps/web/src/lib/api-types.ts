@@ -176,44 +176,98 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/d/global_intelligence/items": {
+    "/api/d/security/delete-everything": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Global Intelligence List Items */
-        get: operations["global_intelligence_list_items_api_d_global_intelligence_items_get"];
+        get?: never;
         put?: never;
-        /** Global Intelligence Create Item */
-        post: operations["global_intelligence_create_item_api_d_global_intelligence_items_post"];
+        /** Delete Everything Route */
+        post: operations["delete_everything_route_api_d_security_delete_everything_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/d/global_intelligence/items/{item_id}": {
+    "/api/d/security/export": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Global Intelligence Get Item */
-        get: operations["global_intelligence_get_item_api_d_global_intelligence_items__item_id__get"];
+        /** Export Data */
+        get: operations["export_data_api_d_security_export_get"];
         put?: never;
         post?: never;
-        /** Global Intelligence Delete Item */
-        delete: operations["global_intelligence_delete_item_api_d_global_intelligence_items__item_id__delete"];
+        delete?: never;
         options?: never;
         head?: never;
-        /** Global Intelligence Update Item */
-        patch: operations["global_intelligence_update_item_api_d_global_intelligence_items__item_id__patch"];
+        patch?: never;
         trace?: never;
     };
-    "/api/d/global_intelligence/topics/{item_id}/scan": {
+    "/api/d/security/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Overview */
+        get: operations["overview_api_d_security_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/security/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Sessions
+         * @description Signed-in devices. `current` marks the one making this request.
+         */
+        get: operations["list_sessions_api_d_security_sessions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/security/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Revoke Session
+         * @description Sign one device out (only the owner's own sessions).
+         */
+        delete: operations["revoke_session_api_d_security_sessions__session_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/security/sessions/revoke-others": {
         parameters: {
             query?: never;
             header?: never;
@@ -223,37 +277,54 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Scan
-         * @description Scan the topic's feeds and research sources, then save a cited brief.
+         * Revoke Other Sessions
+         * @description Sign out every device except this one.
          */
-        post: operations["scan_api_d_global_intelligence_topics__item_id__scan_post"];
+        post: operations["revoke_other_sessions_api_d_security_sessions_revoke_others_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/d/newspaper/articles/{item_id}/analyse": {
+    "/api/d/voice/items": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Voice List Items */
+        get: operations["voice_list_items_api_d_voice_items_get"];
         put?: never;
-        /**
-         * Analyse
-         * @description AI summary, GS paper mapping, a probable UPSC question and key terms.
-         */
-        post: operations["analyse_api_d_newspaper_articles__item_id__analyse_post"];
+        /** Voice Create Item */
+        post: operations["voice_create_item_api_d_voice_items_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/d/newspaper/digest": {
+    "/api/d/voice/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Voice Get Item */
+        get: operations["voice_get_item_api_d_voice_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Voice Delete Item */
+        delete: operations["voice_delete_item_api_d_voice_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Voice Update Item */
+        patch: operations["voice_update_item_api_d_voice_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/voice/preferences": {
         parameters: {
             query?: never;
             header?: never;
@@ -261,73 +332,20 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Digest
-         * @description Articles fetched on a day (India time; default today), grouped by source.
+         * Get Preferences
+         * @description The stored voice preference, or the defaults when none is saved.
          */
-        get: operations["digest_api_d_newspaper_digest_get"];
-        put?: never;
+        get: operations["get_preferences_api_d_voice_preferences_get"];
+        /**
+         * Save Preferences
+         * @description Create or replace the single voice preference record.
+         */
+        put: operations["save_preferences_api_d_voice_preferences_put"];
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
-        trace?: never;
-    };
-    "/api/d/newspaper/fetch": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Fetch
-         * @description Pull the chosen feeds (default: all news feeds) and save articles not seen before.
-         */
-        post: operations["fetch_api_d_newspaper_fetch_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/newspaper/items": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Newspaper List Items */
-        get: operations["newspaper_list_items_api_d_newspaper_items_get"];
-        put?: never;
-        /** Newspaper Create Item */
-        post: operations["newspaper_create_item_api_d_newspaper_items_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/newspaper/items/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Newspaper Get Item */
-        get: operations["newspaper_get_item_api_d_newspaper_items__item_id__get"];
-        put?: never;
-        post?: never;
-        /** Newspaper Delete Item */
-        delete: operations["newspaper_delete_item_api_d_newspaper_items__item_id__delete"];
-        options?: never;
-        head?: never;
-        /** Newspaper Update Item */
-        patch: operations["newspaper_update_item_api_d_newspaper_items__item_id__patch"];
         trace?: never;
     };
     "/api/departments": {
@@ -814,6 +832,23 @@ export interface components {
              */
             updated_at: string;
         };
+        /** DeleteEverythingIn */
+        DeleteEverythingIn: {
+            /**
+             * Confirm
+             * @constant
+             */
+            confirm: "DELETE MY DATA";
+        };
+        /** DeleteEverythingOut */
+        DeleteEverythingOut: {
+            /** Deleted */
+            deleted: {
+                [key: string]: number;
+            };
+            /** Kept */
+            kept: string[];
+        };
         /** DepartmentOut */
         DepartmentOut: {
             /** Description */
@@ -920,6 +955,28 @@ export interface components {
             email: string;
             /** Password */
             password: string;
+        };
+        /** LoginSessionOut */
+        LoginSessionOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Current */
+            current: boolean;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Id */
+            id: number;
+            /**
+             * Last Seen At
+             * Format: date-time
+             */
+            last_seen_at: string;
         };
         /** MemoryCreate */
         MemoryCreate: {
@@ -1036,70 +1093,6 @@ export interface components {
             /** Role */
             role: string;
         };
-        /** NewsAnalyseResult */
-        NewsAnalyseResult: {
-            /** Ai Connected */
-            ai_connected: boolean;
-            article: components["schemas"]["ItemOut"];
-            /** Message */
-            message: string;
-        };
-        /** NewsDigestGroup */
-        NewsDigestGroup: {
-            /** Articles */
-            articles: components["schemas"]["ItemOut"][];
-            /** Label */
-            label: string;
-            /** Source */
-            source: string;
-        };
-        /** NewsDigestOut */
-        NewsDigestOut: {
-            /**
-             * Date
-             * Format: date
-             */
-            date: string;
-            digest: components["schemas"]["ItemOut"] | null;
-            /** Groups */
-            groups: components["schemas"]["NewsDigestGroup"][];
-            /** Total */
-            total: number;
-        };
-        /** NewsFeedResult */
-        NewsFeedResult: {
-            /** Error */
-            error: string | null;
-            /** Feed */
-            feed: string;
-            /** Found */
-            found: number;
-            /** Label */
-            label: string;
-            /** Saved */
-            saved: number;
-            /** Skipped */
-            skipped: number;
-        };
-        /** NewsFetchRequest */
-        NewsFetchRequest: {
-            /** Feeds */
-            feeds?: ("pib" | "the_hindu_national")[] | null;
-        };
-        /** NewsFetchResult */
-        NewsFetchResult: {
-            /**
-             * Date
-             * Format: date
-             */
-            date: string;
-            /** Feeds */
-            feeds: components["schemas"]["NewsFeedResult"][];
-            /** Saved */
-            saved: number;
-            /** Skipped */
-            skipped: number;
-        };
         /** PracticeIn */
         PracticeIn: {
             /**
@@ -1132,20 +1125,6 @@ export interface components {
                 [key: string]: unknown;
             };
         };
-        /** RadarScanResult */
-        RadarScanResult: {
-            /** Ai Connected */
-            ai_connected: boolean;
-            brief: components["schemas"]["ItemOut"] | null;
-            /** Errors */
-            errors: string[];
-            /** Matched Headlines */
-            matched_headlines: number;
-            /** Message */
-            message: string;
-            /** Research Sources */
-            research_sources: number;
-        };
         /** ReportSummary */
         ReportSummary: {
             /** Ai Connected */
@@ -1175,6 +1154,26 @@ export interface components {
             subject: string;
             /** Topic */
             topic: string;
+        };
+        /** SecurityOverviewOut */
+        SecurityOverviewOut: {
+            /** Active Sessions */
+            active_sessions: number;
+            /** Ai Routing */
+            ai_routing: boolean;
+            /** Counts */
+            counts: {
+                [key: string]: number;
+            };
+            /** Pending Approvals */
+            pending_approvals: number;
+            /** Share Memories With Ai */
+            share_memories_with_ai: boolean;
+        };
+        /** SessionsRevokedOut */
+        SessionsRevokedOut: {
+            /** Revoked */
+            revoked: number;
         };
         /** SourceIn */
         SourceIn: {
@@ -1240,6 +1239,48 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** VoicePref */
+        VoicePref: {
+            /**
+             * Rate
+             * @default 1
+             */
+            rate?: number;
+            /**
+             * Recognition Lang
+             * @default en-IN
+             * @enum {string}
+             */
+            recognition_lang?: "en-IN" | "hi-IN" | "en-US";
+            /**
+             * Speak Replies
+             * @default false
+             */
+            speak_replies?: boolean;
+        };
+        /** VoicePrefOut */
+        VoicePrefOut: {
+            /** Item Id */
+            item_id: number | null;
+            /**
+             * Rate
+             * @default 1
+             */
+            rate?: number;
+            /**
+             * Recognition Lang
+             * @default en-IN
+             * @enum {string}
+             */
+            recognition_lang?: "en-IN" | "hi-IN" | "en-US";
+            /** Saved */
+            saved: boolean;
+            /**
+             * Speak Replies
+             * @default false
+             */
+            speak_replies?: boolean;
         };
         /** WithSources */
         WithSources: {
@@ -1622,7 +1663,149 @@ export interface operations {
             };
         };
     };
-    global_intelligence_list_items_api_d_global_intelligence_items_get: {
+    delete_everything_route_api_d_security_delete_everything_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteEverythingIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteEverythingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_data_api_d_security_export_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description All of the owner's data as a JSON file download */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    overview_api_d_security_overview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SecurityOverviewOut"];
+                };
+            };
+        };
+    };
+    list_sessions_api_d_security_sessions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginSessionOut"][];
+                };
+            };
+        };
+    };
+    revoke_session_api_d_security_sessions__session_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_other_sessions_api_d_security_sessions_revoke_others_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionsRevokedOut"];
+                };
+            };
+        };
+    };
+    voice_list_items_api_d_voice_items_get: {
         parameters: {
             query?: {
                 kind?: string | null;
@@ -1655,7 +1838,7 @@ export interface operations {
             };
         };
     };
-    global_intelligence_create_item_api_d_global_intelligence_items_post: {
+    voice_create_item_api_d_voice_items_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -1688,7 +1871,7 @@ export interface operations {
             };
         };
     };
-    global_intelligence_get_item_api_d_global_intelligence_items__item_id__get: {
+    voice_get_item_api_d_voice_items__item_id__get: {
         parameters: {
             query?: never;
             header?: never;
@@ -1719,7 +1902,7 @@ export interface operations {
             };
         };
     };
-    global_intelligence_delete_item_api_d_global_intelligence_items__item_id__delete: {
+    voice_delete_item_api_d_voice_items__item_id__delete: {
         parameters: {
             query?: never;
             header?: never;
@@ -1748,7 +1931,7 @@ export interface operations {
             };
         };
     };
-    global_intelligence_update_item_api_d_global_intelligence_items__item_id__patch: {
+    voice_update_item_api_d_voice_items__item_id__patch: {
         parameters: {
             query?: never;
             header?: never;
@@ -1783,73 +1966,9 @@ export interface operations {
             };
         };
     };
-    scan_api_d_global_intelligence_topics__item_id__scan_post: {
+    get_preferences_api_d_voice_preferences_get: {
         parameters: {
             query?: never;
-            header?: never;
-            path: {
-                item_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RadarScanResult"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    analyse_api_d_newspaper_articles__item_id__analyse_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NewsAnalyseResult"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    digest_api_d_newspaper_digest_get: {
-        parameters: {
-            query?: {
-                date?: string | null;
-            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -1862,21 +1981,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["NewsDigestOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["VoicePrefOut"];
                 };
             };
         };
     };
-    fetch_api_d_newspaper_fetch_post: {
+    save_preferences_api_d_voice_preferences_put: {
         parameters: {
             query?: never;
             header?: never;
@@ -1885,7 +1995,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["NewsFetchRequest"];
+                "application/json": components["schemas"]["VoicePref"];
             };
         };
         responses: {
@@ -1895,168 +2005,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["NewsFetchResult"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    newspaper_list_items_api_d_newspaper_items_get: {
-        parameters: {
-            query?: {
-                kind?: string | null;
-                limit?: number;
-                status?: string | null;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ItemOut"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    newspaper_create_item_api_d_newspaper_items_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ItemCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ItemOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    newspaper_get_item_api_d_newspaper_items__item_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ItemOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    newspaper_delete_item_api_d_newspaper_items__item_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    newspaper_update_item_api_d_newspaper_items__item_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ItemUpdate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ItemOut"];
+                    "application/json": components["schemas"]["VoicePrefOut"];
                 };
             };
             /** @description Validation Error */
