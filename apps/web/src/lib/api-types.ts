@@ -176,95 +176,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/d/f9/invoices/{invoice_id}/totals": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** F9 Invoice Totals */
-        get: operations["f9_invoice_totals_api_d_f9_invoices__invoice_id__totals_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/f9/items": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** F9 List Items */
-        get: operations["f9_list_items_api_d_f9_items_get"];
-        put?: never;
-        /** F9 Create Item */
-        post: operations["f9_create_item_api_d_f9_items_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/f9/items/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** F9 Get Item */
-        get: operations["f9_get_item_api_d_f9_items__item_id__get"];
-        put?: never;
-        post?: never;
-        /** F9 Delete Item */
-        delete: operations["f9_delete_item_api_d_f9_items__item_id__delete"];
-        options?: never;
-        head?: never;
-        /** F9 Update Item */
-        patch: operations["f9_update_item_api_d_f9_items__item_id__patch"];
-        trace?: never;
-    };
-    "/api/d/f9/projects/{project_id}/board": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** F9 Project Board */
-        get: operations["f9_project_board_api_d_f9_projects__project_id__board_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/f9/summary": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** F9 Summary */
-        get: operations["f9_summary_api_d_f9_summary_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/ngo/csr/draft": {
+    "/api/d/creative/generate": {
         parameters: {
             query?: never;
             header?: never;
@@ -273,18 +185,52 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /**
-         * Ngo Csr Draft
-         * @description Draft a CSR proposal (Markdown) and save it as a csr_proposal draft.
-         */
-        post: operations["ngo_csr_draft_api_d_ngo_csr_draft_post"];
+        /** Creative Generate */
+        post: operations["creative_generate_api_d_creative_generate_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/d/ngo/events/{event_id}/assign": {
+    "/api/d/creative/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Creative List Items */
+        get: operations["creative_list_items_api_d_creative_items_get"];
+        put?: never;
+        /** Creative Create Item */
+        post: operations["creative_create_item_api_d_creative_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/creative/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Creative Get Item */
+        get: operations["creative_get_item_api_d_creative_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Creative Delete Item */
+        delete: operations["creative_delete_item_api_d_creative_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Creative Update Item */
+        patch: operations["creative_update_item_api_d_creative_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/finance/calc/cagr": {
         parameters: {
             query?: never;
             header?: never;
@@ -293,35 +239,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /**
-         * Ngo Event Assign
-         * @description Add volunteers to an event (they must be yours and not already assigned).
-         */
-        post: operations["ngo_event_assign_api_d_ngo_events__event_id__assign_post"];
+        /** Finance Calc Cagr */
+        post: operations["finance_calc_cagr_api_d_finance_calc_cagr_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/d/ngo/events/{event_id}/roster": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Ngo Event Roster */
-        get: operations["ngo_event_roster_api_d_ngo_events__event_id__roster_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/ngo/events/{event_id}/unassign": {
+    "/api/d/finance/calc/emi": {
         parameters: {
             query?: never;
             header?: never;
@@ -330,69 +256,117 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /**
-         * Ngo Event Unassign
-         * @description Remove volunteers from an event's roster (ids not on it are ignored).
-         */
-        post: operations["ngo_event_unassign_api_d_ngo_events__event_id__unassign_post"];
+        /** Finance Calc Emi */
+        post: operations["finance_calc_emi_api_d_finance_calc_emi_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/d/ngo/impact": {
+    "/api/d/finance/calc/fd": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Ngo Impact */
-        get: operations["ngo_impact_api_d_ngo_impact_get"];
+        get?: never;
+        put?: never;
+        /** Finance Calc Fd */
+        post: operations["finance_calc_fd_api_d_finance_calc_fd_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/calc/lumpsum": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Calc Lumpsum */
+        post: operations["finance_calc_lumpsum_api_d_finance_calc_lumpsum_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/calc/sip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Calc Sip */
+        post: operations["finance_calc_sip_api_d_finance_calc_sip_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/explain": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Explain */
+        post: operations["finance_explain_api_d_finance_explain_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finance List Items */
+        get: operations["finance_list_items_api_d_finance_items_get"];
+        put?: never;
+        /** Finance Create Item */
+        post: operations["finance_create_item_api_d_finance_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finance Get Item */
+        get: operations["finance_get_item_api_d_finance_items__item_id__get"];
         put?: never;
         post?: never;
-        delete?: never;
+        /** Finance Delete Item */
+        delete: operations["finance_delete_item_api_d_finance_items__item_id__delete"];
         options?: never;
         head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/ngo/items": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Ngo List Items */
-        get: operations["ngo_list_items_api_d_ngo_items_get"];
-        put?: never;
-        /** Ngo Create Item */
-        post: operations["ngo_create_item_api_d_ngo_items_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/ngo/items/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Ngo Get Item */
-        get: operations["ngo_get_item_api_d_ngo_items__item_id__get"];
-        put?: never;
-        post?: never;
-        /** Ngo Delete Item */
-        delete: operations["ngo_delete_item_api_d_ngo_items__item_id__delete"];
-        options?: never;
-        head?: never;
-        /** Ngo Update Item */
-        patch: operations["ngo_update_item_api_d_ngo_items__item_id__patch"];
+        /** Finance Update Item */
+        patch: operations["finance_update_item_api_d_finance_items__item_id__patch"];
         trace?: never;
     };
     "/api/departments": {
@@ -806,6 +780,34 @@ export interface components {
             /** Id */
             id: number;
         };
+        /** CagrIn */
+        "CagrIn-Input": {
+            /** End Value */
+            end_value: number | string;
+            /** Start Value */
+            start_value: number | string;
+            /** Years */
+            years: number | string;
+        };
+        /** CagrIn */
+        "CagrIn-Output": {
+            /** End Value */
+            end_value: string;
+            /** Start Value */
+            start_value: string;
+            /** Years */
+            years: string;
+        };
+        /** CagrOut */
+        CagrOut: {
+            /** Absolute Return Percent */
+            absolute_return_percent: string;
+            /** Cagr Percent */
+            cagr_percent: string;
+            /** Formula */
+            formula: string;
+            inputs: components["schemas"]["CagrIn-Output"];
+        };
         /** ChatMemoryOut */
         ChatMemoryOut: {
             /** Id */
@@ -905,73 +907,129 @@ export interface components {
             /** Question */
             question: string;
         };
-        /** F9Board */
-        F9Board: {
-            client: components["schemas"]["ItemOut"] | null;
-            /** Doing */
-            doing: components["schemas"]["ItemOut"][];
-            /** Done */
-            done: components["schemas"]["ItemOut"][];
-            project: components["schemas"]["ItemOut"];
-            /** Todo */
-            todo: components["schemas"]["ItemOut"][];
+        /** EmiIn */
+        "EmiIn-Input": {
+            /** Annual Rate Percent */
+            annual_rate_percent: number | string;
+            /** Months */
+            months: number;
+            /** Principal */
+            principal: number | string;
         };
-        /** F9InvoiceTotals */
-        F9InvoiceTotals: {
-            /** Invoice Id */
-            invoice_id: number;
+        /** EmiIn */
+        "EmiIn-Output": {
+            /** Annual Rate Percent */
+            annual_rate_percent: string;
+            /** Months */
+            months: number;
+            /** Principal */
+            principal: string;
+        };
+        /** EmiOut */
+        EmiOut: {
+            /** Emi */
+            emi: string;
+            /** Formula */
+            formula: string;
+            inputs: components["schemas"]["EmiIn-Output"];
+            /** Total Interest */
+            total_interest: string;
+            /** Total Payment */
+            total_payment: string;
+        };
+        /** ExplainIn */
+        ExplainIn: {
+            /** Topic */
+            topic: string;
+        };
+        /** ExplainOut */
+        ExplainOut: {
+            /** Connected */
+            connected: boolean;
+            /** Text */
+            text: string;
+        };
+        /** FdIn */
+        "FdIn-Input": {
+            /** Annual Rate Percent */
+            annual_rate_percent: number | string;
             /**
-             * Invoice Status
+             * Compounding
+             * @default quarterly
              * @enum {string}
              */
-            invoice_status: "draft" | "sent" | "paid";
-            /** Lines */
-            lines: components["schemas"]["F9LineTotal"][];
-            /** Number */
-            number: string;
-            /** Subtotal */
-            subtotal: string;
-            /** Tax */
-            tax: string;
-            /** Tax Percent */
-            tax_percent: string;
-            /** Total */
-            total: string;
+            compounding?: "yearly" | "half_yearly" | "quarterly" | "monthly";
+            /** Principal */
+            principal: number | string;
+            /** Years */
+            years: number;
         };
-        /** F9LineTotal */
-        F9LineTotal: {
-            /** Amount */
-            amount: string;
-            /** Description */
-            description: string;
-            /** Quantity */
-            quantity: string;
-            /** Rate */
-            rate: string;
+        /** FdIn */
+        "FdIn-Output": {
+            /** Annual Rate Percent */
+            annual_rate_percent: string;
+            /**
+             * Compounding
+             * @default quarterly
+             * @enum {string}
+             */
+            compounding?: "yearly" | "half_yearly" | "quarterly" | "monthly";
+            /** Principal */
+            principal: string;
+            /** Years */
+            years: number;
         };
-        /** F9Summary */
-        F9Summary: {
-            /** Active Projects */
-            active_projects: number;
+        /** FdOut */
+        FdOut: {
+            /** Formula */
+            formula: string;
+            inputs: components["schemas"]["FdIn-Output"];
+            /** Maturity Value */
+            maturity_value: string;
+            /** Total Interest */
+            total_interest: string;
+            /** Total Invested */
+            total_invested: string;
+        };
+        /** GenerateIn */
+        GenerateIn: {
+            /** Brief */
+            brief: string;
             /**
-             * Month
-             * @description The India-time month used, e.g. 2026-11
+             * Format
+             * @enum {string}
              */
-            month: string;
+            format: "caption" | "poster_text" | "certificate" | "presentation_outline" | "poem" | "email_copy";
             /**
-             * Outstanding
-             * @description Totals of invoices sent but not yet paid
+             * Save
+             * @default false
              */
-            outstanding: string;
-            /** Outstanding Invoices */
-            outstanding_invoices: number;
-            /** Paid Invoices This Month */
-            paid_invoices_this_month: number;
+            save?: boolean;
             /**
-             * Paid This Month
-             * @description Totals of invoices paid this month (India)
+             * Title
+             * @default
              */
-            paid_this_month: string;
+            title?: string;
+            /**
+             * Tone
+             * @default friendly
+             * @enum {string}
+             */
+            tone?: "friendly" | "formal" | "inspiring" | "playful";
+        };
+        /** GenerateOut */
+        GenerateOut: {
+            /** Connected */
+            connected: boolean;
+            item?: components["schemas"]["ItemOut"] | null;
+            /**
+             * Note
+             * @description Why a template was used instead of AI
+             * @default
+             */
+            note?: string;
+            /** Text */
+            text: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -1053,6 +1111,36 @@ export interface components {
             email: string;
             /** Password */
             password: string;
+        };
+        /** LumpsumIn */
+        "LumpsumIn-Input": {
+            /** Annual Return Percent */
+            annual_return_percent: number | string;
+            /** Principal */
+            principal: number | string;
+            /** Years */
+            years: number;
+        };
+        /** LumpsumIn */
+        "LumpsumIn-Output": {
+            /** Annual Return Percent */
+            annual_return_percent: string;
+            /** Principal */
+            principal: string;
+            /** Years */
+            years: number;
+        };
+        /** LumpsumOut */
+        LumpsumOut: {
+            /** Estimated Returns */
+            estimated_returns: string;
+            /** Formula */
+            formula: string;
+            /** Future Value */
+            future_value: string;
+            inputs: components["schemas"]["LumpsumIn-Output"];
+            /** Total Invested */
+            total_invested: string;
         };
         /** MemoryCreate */
         MemoryCreate: {
@@ -1169,104 +1257,6 @@ export interface components {
             /** Role */
             role: string;
         };
-        /** NgoAssignIn */
-        NgoAssignIn: {
-            /** Volunteer Ids */
-            volunteer_ids: number[];
-        };
-        /** NgoCsrDraftIn */
-        NgoCsrDraftIn: {
-            /** Ask Amount */
-            ask_amount: number | string;
-            /** Company */
-            company: string;
-            /** Purpose */
-            purpose: string;
-        };
-        /** NgoCsrDraftOut */
-        NgoCsrDraftOut: {
-            proposal: components["schemas"]["ItemOut"];
-            /**
-             * Source
-             * @description ai: written by the connected AI; template_*: fill-in-the-blanks template because the AI is the mock provider or was unavailable
-             * @enum {string}
-             */
-            source: "ai" | "template_mock" | "template_unavailable";
-        };
-        /** NgoEventGap */
-        NgoEventGap: {
-            /** Assigned */
-            assigned: number;
-            /** Event Id */
-            event_id: number;
-            /** Location */
-            location: string;
-            /** Needed */
-            needed: number;
-            /** Shortfall */
-            shortfall: number;
-            /**
-             * Starts At
-             * Format: date-time
-             */
-            starts_at: string;
-            /** Title */
-            title: string;
-            /**
-             * Type
-             * @enum {string}
-             */
-            type: "beach_cleanup" | "blood_camp" | "awareness" | "other";
-        };
-        /** NgoImpact */
-        NgoImpact: {
-            /**
-             * Events Held
-             * @description Events whose start time is in the past
-             */
-            events_held: number;
-            /** Held By Type */
-            held_by_type: {
-                [key: string]: number;
-            };
-            /** Upcoming Events */
-            upcoming_events: number;
-            /**
-             * Upcoming With Shortfall
-             * @description Soonest first
-             */
-            upcoming_with_shortfall: components["schemas"]["NgoEventGap"][];
-            /**
-             * Volunteer Hours
-             * @description Sum of hours x assigned volunteers, past events
-             */
-            volunteer_hours: string;
-            /** Volunteers */
-            volunteers: number;
-        };
-        /** NgoRoster */
-        NgoRoster: {
-            /** Assigned */
-            assigned: number;
-            event: components["schemas"]["ItemOut"];
-            /** Needed */
-            needed: number;
-            /**
-             * Shortfall
-             * @description needed - assigned, never below 0
-             */
-            shortfall: number;
-            /**
-             * Surplus
-             * @description assigned - needed, never below 0
-             */
-            surplus: number;
-            /**
-             * Volunteers
-             * @description Assigned volunteers, in assignment order
-             */
-            volunteers: components["schemas"]["ItemOut"][];
-        };
         /** PracticeIn */
         PracticeIn: {
             /**
@@ -1328,6 +1318,38 @@ export interface components {
             subject: string;
             /** Topic */
             topic: string;
+        };
+        /** SipIn */
+        "SipIn-Input": {
+            /** Annual Return Percent */
+            annual_return_percent: number | string;
+            /** Monthly Investment */
+            monthly_investment: number | string;
+            /** Years */
+            years: number;
+        };
+        /** SipIn */
+        "SipIn-Output": {
+            /** Annual Return Percent */
+            annual_return_percent: string;
+            /** Monthly Investment */
+            monthly_investment: string;
+            /** Years */
+            years: number;
+        };
+        /** SipOut */
+        SipOut: {
+            /** Estimated Returns */
+            estimated_returns: string;
+            /** Formula */
+            formula: string;
+            /** Future Value */
+            future_value: string;
+            inputs: components["schemas"]["SipIn-Output"];
+            /** Months */
+            months: number;
+            /** Total Invested */
+            total_invested: string;
         };
         /** SourceIn */
         SourceIn: {
@@ -1775,16 +1797,18 @@ export interface operations {
             };
         };
     };
-    f9_invoice_totals_api_d_f9_invoices__invoice_id__totals_get: {
+    creative_generate_api_d_creative_generate_post: {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                invoice_id: number;
-            };
+            path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GenerateIn"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
@@ -1792,7 +1816,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["F9InvoiceTotals"];
+                    "application/json": components["schemas"]["GenerateOut"];
                 };
             };
             /** @description Validation Error */
@@ -1806,7 +1830,7 @@ export interface operations {
             };
         };
     };
-    f9_list_items_api_d_f9_items_get: {
+    creative_list_items_api_d_creative_items_get: {
         parameters: {
             query?: {
                 kind?: string | null;
@@ -1839,7 +1863,7 @@ export interface operations {
             };
         };
     };
-    f9_create_item_api_d_f9_items_post: {
+    creative_create_item_api_d_creative_items_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -1872,7 +1896,7 @@ export interface operations {
             };
         };
     };
-    f9_get_item_api_d_f9_items__item_id__get: {
+    creative_get_item_api_d_creative_items__item_id__get: {
         parameters: {
             query?: never;
             header?: never;
@@ -1903,7 +1927,7 @@ export interface operations {
             };
         };
     };
-    f9_delete_item_api_d_f9_items__item_id__delete: {
+    creative_delete_item_api_d_creative_items__item_id__delete: {
         parameters: {
             query?: never;
             header?: never;
@@ -1932,7 +1956,7 @@ export interface operations {
             };
         };
     };
-    f9_update_item_api_d_f9_items__item_id__patch: {
+    creative_update_item_api_d_creative_items__item_id__patch: {
         parameters: {
             query?: never;
             header?: never;
@@ -1967,58 +1991,7 @@ export interface operations {
             };
         };
     };
-    f9_project_board_api_d_f9_projects__project_id__board_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                project_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["F9Board"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    f9_summary_api_d_f9_summary_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["F9Summary"];
-                };
-            };
-        };
-    };
-    ngo_csr_draft_api_d_ngo_csr_draft_post: {
+    finance_calc_cagr_api_d_finance_calc_cagr_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -2027,42 +2000,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["NgoCsrDraftIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NgoCsrDraftOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    ngo_event_assign_api_d_ngo_events__event_id__assign_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                event_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["NgoAssignIn"];
+                "application/json": components["schemas"]["CagrIn-Input"];
             };
         };
         responses: {
@@ -2072,7 +2010,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["NgoRoster"];
+                    "application/json": components["schemas"]["CagrOut"];
                 };
             };
             /** @description Validation Error */
@@ -2086,80 +2024,18 @@ export interface operations {
             };
         };
     };
-    ngo_event_roster_api_d_ngo_events__event_id__roster_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                event_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NgoRoster"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    ngo_event_unassign_api_d_ngo_events__event_id__unassign_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                event_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["NgoAssignIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NgoRoster"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    ngo_impact_api_d_ngo_impact_get: {
+    finance_calc_emi_api_d_finance_calc_emi_post: {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmiIn-Input"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
@@ -2167,12 +2043,153 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["NgoImpact"];
+                    "application/json": components["schemas"]["EmiOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
     };
-    ngo_list_items_api_d_ngo_items_get: {
+    finance_calc_fd_api_d_finance_calc_fd_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FdIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FdOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_calc_lumpsum_api_d_finance_calc_lumpsum_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LumpsumIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LumpsumOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_calc_sip_api_d_finance_calc_sip_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SipIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SipOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_explain_api_d_finance_explain_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExplainIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExplainOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_list_items_api_d_finance_items_get: {
         parameters: {
             query?: {
                 kind?: string | null;
@@ -2205,7 +2222,7 @@ export interface operations {
             };
         };
     };
-    ngo_create_item_api_d_ngo_items_post: {
+    finance_create_item_api_d_finance_items_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -2238,7 +2255,7 @@ export interface operations {
             };
         };
     };
-    ngo_get_item_api_d_ngo_items__item_id__get: {
+    finance_get_item_api_d_finance_items__item_id__get: {
         parameters: {
             query?: never;
             header?: never;
@@ -2269,7 +2286,7 @@ export interface operations {
             };
         };
     };
-    ngo_delete_item_api_d_ngo_items__item_id__delete: {
+    finance_delete_item_api_d_finance_items__item_id__delete: {
         parameters: {
             query?: never;
             header?: never;
@@ -2298,7 +2315,7 @@ export interface operations {
             };
         };
     };
-    ngo_update_item_api_d_ngo_items__item_id__patch: {
+    finance_update_item_api_d_finance_items__item_id__patch: {
         parameters: {
             query?: never;
             header?: never;
