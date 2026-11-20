@@ -6,7 +6,7 @@ from typing import Any
 import pytest
 from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy.orm import Session
 
 from app.ai.gateway import GatewayError, Reply
@@ -130,3 +130,27 @@ def test_propose_action_goes_to_the_approvals_inbox(db: Session, owner: User) ->
     stored = db.get(Approval, approval.id)
     assert stored is not None
     assert (stored.status, stored.department_id) == ("pending", "daily_life")
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    code: str
+
+    @field_validator("code")
+    @classmethod
+    def must_be_upper(cls, value: str) -> str:
+        if value != value.upper():
+            raise ValueError("code must be upper case")  # context holds an exception object
+        return value
+
+
+def test_custom_validator_errors_are_422_not_500(db: Session, owner: User) -> None:
+    test_app = FastAPI()
+    test_app.include_router(kit.items_router("creative", {"thing": Strict}))
+    test_app.dependency_overrides[get_session] = lambda: db
+    test_app.dependency_overrides[get_current_user] = lambda: owner
+    response = TestClient(test_app).post(
+        "/api/d/creative/items", json={"kind": "thing", "title": "x", "data": {"code": "abc"}}
+    )
+    assert response.status_code == 422
+    assert "upper case" in response.text

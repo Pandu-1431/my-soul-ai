@@ -12,7 +12,7 @@ from fastapi import APIRouter, HTTPException, Request, status
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict
-from sqlalchemy import Select, delete, func, select
+from sqlalchemy import Select, delete, func, select, update
 from sqlalchemy.orm import Session
 
 from app.deps import SESSION_COOKIE, CurrentUser, DbSession
@@ -300,6 +300,15 @@ def delete_everything(session: Session, user: User) -> dict[str, int]:
         approval.decided_at = _now()
         approval.payload = {}
     counts["pending_approvals"] = len(pending)
+    # Finished approvals must stay (audit entries reference them), but their contents are
+    # personal data: erase payload and result, keeping only type, status and timestamps.
+    erased = session.execute(
+        update(Approval)
+        .where(Approval.user_id == uid, Approval.status != "pending")
+        .values(payload={}, result=None)
+        .returning(Approval.id)
+    ).all()
+    counts["past_approvals_erased"] = len(erased)
     session.add(
         AuditLog(
             user_id=uid,
@@ -319,7 +328,8 @@ def delete_everything_route(
 ) -> DeleteEverythingOut:
     counts = delete_everything(session, user)
     return DeleteEverythingOut(
-        deleted=counts, kept=["account", "settings", "sessions", "past approvals", "audit log"]
+        deleted=counts,
+        kept=["account", "settings", "sessions", "approval records (contents erased)", "audit log"],
     )
 
 

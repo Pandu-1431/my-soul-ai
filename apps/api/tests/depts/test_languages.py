@@ -328,3 +328,10 @@ def test_correct_accepts_exactly_2000_chars(client: TestClient) -> None:
     response = client.post(f"{BASE}/correct", json={"text": "a" * 2000, "language": "en"})
     assert response.status_code == 200
     assert response.json()["item"]["title"] == "a" * 80 + "…"
+
+
+def test_archived_cards_cannot_be_graded(client: TestClient) -> None:
+    card_id = card(client)["id"]
+    client.patch(f"{BASE}/items/{card_id}", json={"status": "archived"})
+    response = client.post(f"{BASE}/flashcards/{card_id}/grade", json={"quality": 5})
+    assert response.status_code == 409

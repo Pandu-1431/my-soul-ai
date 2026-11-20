@@ -123,7 +123,8 @@ def items_router(
             validated: dict[str, Any] = model.model_validate(data).model_dump(mode="json")
         except ValidationError as error:
             raise HTTPException(
-                status.HTTP_422_UNPROCESSABLE_CONTENT, error.errors(include_url=False)
+                status.HTTP_422_UNPROCESSABLE_CONTENT,
+                error.errors(include_url=False, include_context=False),
             ) from error
         return validated
 

@@ -286,3 +286,11 @@ def test_brief_validation(client: TestClient) -> None:
     ):
         response = client.post(f"{BASE}/items", json={"kind": "brief", "title": "b", "data": bad})
         assert response.status_code == 422, bad
+
+
+def test_headlines_cannot_inject_markdown_into_briefs() -> None:
+    from app.depts.global_intelligence.logic import escape_markdown
+
+    assert escape_markdown("[win](https://evil.example) *now*") == (
+        "\\[win\\]\\(https://evil.example\\) \\*now\\*"
+    )

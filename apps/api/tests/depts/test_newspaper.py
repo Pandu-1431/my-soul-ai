@@ -405,3 +405,23 @@ def test_article_crud_and_validation(client: TestClient) -> None:
     assert client.patch(path, json={"status": "open"}).status_code == 422
     assert client.delete(path).status_code == 204
     assert client.get(path).status_code == 404
+
+
+def test_redirect_through_plain_http_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Every hop must be HTTPS, even when the chain ends on an HTTPS page."""
+    feed_url = feeds.FEEDS["pib"]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if str(request.url) == feed_url:
+            return httpx.Response(301, headers={"location": "http://pib.gov.in/hop"})
+        if request.url.scheme == "http":
+            return httpx.Response(301, headers={"location": "https://pib.gov.in/final"})
+        return httpx.Response(200, content=rss(rss_item("A", "https://pib.gov.in/a")))
+
+    monkeypatch.setattr(
+        feeds,
+        "http_client",
+        lambda: httpx.Client(transport=httpx.MockTransport(handler), follow_redirects=True),
+    )
+    with pytest.raises(feeds.FeedError, match="away from HTTPS"):
+        feeds.fetch_feed("pib")

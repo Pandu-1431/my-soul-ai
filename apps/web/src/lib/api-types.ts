@@ -176,6 +176,970 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/career/interview-practice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Interview Practice */
+        post: operations["interview_practice_api_d_career_interview_practice_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/career/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Career List Items */
+        get: operations["career_list_items_api_d_career_items_get"];
+        put?: never;
+        /** Career Create Item */
+        post: operations["career_create_item_api_d_career_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/career/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Career Get Item */
+        get: operations["career_get_item_api_d_career_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Career Delete Item */
+        delete: operations["career_delete_item_api_d_career_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Career Update Item */
+        patch: operations["career_update_item_api_d_career_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/career/pipeline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Pipeline */
+        get: operations["get_pipeline_api_d_career_pipeline_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/career/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Resume */
+        get: operations["get_resume_api_d_career_resume_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/creative/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Creative Generate */
+        post: operations["creative_generate_api_d_creative_generate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/creative/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Creative List Items */
+        get: operations["creative_list_items_api_d_creative_items_get"];
+        put?: never;
+        /** Creative Create Item */
+        post: operations["creative_create_item_api_d_creative_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/creative/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Creative Get Item */
+        get: operations["creative_get_item_api_d_creative_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Creative Delete Item */
+        delete: operations["creative_delete_item_api_d_creative_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Creative Update Item */
+        patch: operations["creative_update_item_api_d_creative_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/daily_life/habits/{item_id}/check-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check In
+         * @description Record today (India time). Checking in twice on the same day counts once.
+         */
+        post: operations["check_in_api_d_daily_life_habits__item_id__check_in_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/daily_life/habits/streaks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Habit Streaks */
+        get: operations["habit_streaks_api_d_daily_life_habits_streaks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/daily_life/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Daily Life List Items */
+        get: operations["daily_life_list_items_api_d_daily_life_items_get"];
+        put?: never;
+        /** Daily Life Create Item */
+        post: operations["daily_life_create_item_api_d_daily_life_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/daily_life/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Daily Life Get Item */
+        get: operations["daily_life_get_item_api_d_daily_life_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Daily Life Delete Item */
+        delete: operations["daily_life_delete_item_api_d_daily_life_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Daily Life Update Item */
+        patch: operations["daily_life_update_item_api_d_daily_life_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/daily_life/plan-day": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Plan Day
+         * @description Order today's open tasks (due today or overdue). Uses the AI when it is connected
+         *     and answers with a complete, valid order; otherwise a deterministic order.
+         */
+        post: operations["plan_day_api_d_daily_life_plan_day_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/daily_life/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Today Panel
+         * @description Open tasks due today or overdue, reminders due today, habits not checked in today.
+         */
+        get: operations["today_panel_api_d_daily_life_today_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/invoices/{invoice_id}/totals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 Invoice Totals */
+        get: operations["f9_invoice_totals_api_d_f9_invoices__invoice_id__totals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 List Items */
+        get: operations["f9_list_items_api_d_f9_items_get"];
+        put?: never;
+        /** F9 Create Item */
+        post: operations["f9_create_item_api_d_f9_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 Get Item */
+        get: operations["f9_get_item_api_d_f9_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** F9 Delete Item */
+        delete: operations["f9_delete_item_api_d_f9_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** F9 Update Item */
+        patch: operations["f9_update_item_api_d_f9_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/f9/projects/{project_id}/board": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 Project Board */
+        get: operations["f9_project_board_api_d_f9_projects__project_id__board_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 Summary */
+        get: operations["f9_summary_api_d_f9_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/calc/cagr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Calc Cagr */
+        post: operations["finance_calc_cagr_api_d_finance_calc_cagr_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/calc/emi": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Calc Emi */
+        post: operations["finance_calc_emi_api_d_finance_calc_emi_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/calc/fd": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Calc Fd */
+        post: operations["finance_calc_fd_api_d_finance_calc_fd_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/calc/lumpsum": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Calc Lumpsum */
+        post: operations["finance_calc_lumpsum_api_d_finance_calc_lumpsum_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/calc/sip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Calc Sip */
+        post: operations["finance_calc_sip_api_d_finance_calc_sip_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/explain": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Explain */
+        post: operations["finance_explain_api_d_finance_explain_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finance List Items */
+        get: operations["finance_list_items_api_d_finance_items_get"];
+        put?: never;
+        /** Finance Create Item */
+        post: operations["finance_create_item_api_d_finance_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finance Get Item */
+        get: operations["finance_get_item_api_d_finance_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Finance Delete Item */
+        delete: operations["finance_delete_item_api_d_finance_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Finance Update Item */
+        patch: operations["finance_update_item_api_d_finance_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/global_intelligence/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Global Intelligence List Items */
+        get: operations["global_intelligence_list_items_api_d_global_intelligence_items_get"];
+        put?: never;
+        /** Global Intelligence Create Item */
+        post: operations["global_intelligence_create_item_api_d_global_intelligence_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/global_intelligence/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Global Intelligence Get Item */
+        get: operations["global_intelligence_get_item_api_d_global_intelligence_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Global Intelligence Delete Item */
+        delete: operations["global_intelligence_delete_item_api_d_global_intelligence_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Global Intelligence Update Item */
+        patch: operations["global_intelligence_update_item_api_d_global_intelligence_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/global_intelligence/topics/{item_id}/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Scan
+         * @description Scan the topic's feeds and research sources, then save a cited brief.
+         */
+        post: operations["scan_api_d_global_intelligence_topics__item_id__scan_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/languages/correct": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Correct
+         * @description AI grammar correction, saved as a `practice` record either way.
+         */
+        post: operations["correct_api_d_languages_correct_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/languages/flashcards/{item_id}/grade": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Grade */
+        post: operations["grade_api_d_languages_flashcards__item_id__grade_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/languages/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Languages List Items */
+        get: operations["languages_list_items_api_d_languages_items_get"];
+        put?: never;
+        /** Languages Create Item */
+        post: operations["languages_create_item_api_d_languages_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/languages/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Languages Get Item */
+        get: operations["languages_get_item_api_d_languages_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Languages Delete Item */
+        delete: operations["languages_delete_item_api_d_languages_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Languages Update Item */
+        patch: operations["languages_update_item_api_d_languages_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/languages/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Review
+         * @description Flashcards due today (India) or earlier, oldest due first.
+         */
+        get: operations["review_api_d_languages_review_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/newspaper/articles/{item_id}/analyse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Analyse
+         * @description AI summary, GS paper mapping, a probable UPSC question and key terms.
+         */
+        post: operations["analyse_api_d_newspaper_articles__item_id__analyse_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/newspaper/digest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Digest
+         * @description Articles fetched on a day (India time; default today), grouped by source.
+         */
+        get: operations["digest_api_d_newspaper_digest_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/newspaper/fetch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Fetch
+         * @description Pull the chosen feeds (default: all news feeds) and save articles not seen before.
+         */
+        post: operations["fetch_api_d_newspaper_fetch_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/newspaper/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Newspaper List Items */
+        get: operations["newspaper_list_items_api_d_newspaper_items_get"];
+        put?: never;
+        /** Newspaper Create Item */
+        post: operations["newspaper_create_item_api_d_newspaper_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/newspaper/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Newspaper Get Item */
+        get: operations["newspaper_get_item_api_d_newspaper_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Newspaper Delete Item */
+        delete: operations["newspaper_delete_item_api_d_newspaper_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Newspaper Update Item */
+        patch: operations["newspaper_update_item_api_d_newspaper_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/ngo/csr/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ngo Csr Draft
+         * @description Draft a CSR proposal (Markdown) and save it as a csr_proposal draft.
+         */
+        post: operations["ngo_csr_draft_api_d_ngo_csr_draft_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/events/{event_id}/assign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ngo Event Assign
+         * @description Add volunteers to an event (they must be yours and not already assigned).
+         */
+        post: operations["ngo_event_assign_api_d_ngo_events__event_id__assign_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/events/{event_id}/roster": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ngo Event Roster */
+        get: operations["ngo_event_roster_api_d_ngo_events__event_id__roster_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/events/{event_id}/unassign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ngo Event Unassign
+         * @description Remove volunteers from an event's roster (ids not on it are ignored).
+         */
+        post: operations["ngo_event_unassign_api_d_ngo_events__event_id__unassign_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ngo Impact */
+        get: operations["ngo_impact_api_d_ngo_impact_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ngo List Items */
+        get: operations["ngo_list_items_api_d_ngo_items_get"];
+        put?: never;
+        /** Ngo Create Item */
+        post: operations["ngo_create_item_api_d_ngo_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ngo Get Item */
+        get: operations["ngo_get_item_api_d_ngo_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Ngo Delete Item */
+        delete: operations["ngo_delete_item_api_d_ngo_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Ngo Update Item */
+        patch: operations["ngo_update_item_api_d_ngo_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/progress/goals/{goal_id}/check-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Goal Check In
+         * @description Record progress on one of the owner's goals (date defaults to today, India time).
+         */
+        post: operations["goal_check_in_api_d_progress_goals__goal_id__check_in_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/progress/goals/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Goals Summary
+         * @description Every goal that is not archived, with progress and the pace needed to finish.
+         */
+        get: operations["goals_summary_api_d_progress_goals_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/progress/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Progress List Items */
+        get: operations["progress_list_items_api_d_progress_items_get"];
+        put?: never;
+        /** Progress Create Item */
+        post: operations["progress_create_item_api_d_progress_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/progress/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Progress Get Item */
+        get: operations["progress_get_item_api_d_progress_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Progress Delete Item
+         * @description Delete one record; deleting a goal also deletes the owner's check-ins for it.
+         */
+        delete: operations["progress_delete_item_api_d_progress_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Progress Update Item */
+        patch: operations["progress_update_item_api_d_progress_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/progress/study/weekly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Study Weekly
+         * @description Study minutes for the last 7 days (India time), plus the owner's UPSC practice
+         *     attempts in the same window (read-only).
+         */
+        get: operations["study_weekly_api_d_progress_study_weekly_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/security/delete-everything": {
         parameters: {
             query?: never;
@@ -759,6 +1723,34 @@ export interface components {
             /** Id */
             id: number;
         };
+        /** CagrIn */
+        "CagrIn-Input": {
+            /** End Value */
+            end_value: number | string;
+            /** Start Value */
+            start_value: number | string;
+            /** Years */
+            years: number | string;
+        };
+        /** CagrIn */
+        "CagrIn-Output": {
+            /** End Value */
+            end_value: string;
+            /** Start Value */
+            start_value: string;
+            /** Years */
+            years: string;
+        };
+        /** CagrOut */
+        CagrOut: {
+            /** Absolute Return Percent */
+            absolute_return_percent: string;
+            /** Cagr Percent */
+            cagr_percent: string;
+            /** Formula */
+            formula: string;
+            inputs: components["schemas"]["CagrIn-Output"];
+        };
         /** ChatMemoryOut */
         ChatMemoryOut: {
             /** Id */
@@ -832,6 +1824,136 @@ export interface components {
              */
             updated_at: string;
         };
+        /** CorrectReply */
+        CorrectReply: {
+            /** Ai Connected */
+            ai_connected: boolean;
+            /** Changed */
+            changed: boolean;
+            /** Corrected */
+            corrected: string;
+            /** Explanations */
+            explanations: string[];
+            item: components["schemas"]["ItemOut"];
+            /** Notice */
+            notice: string | null;
+        };
+        /** CorrectRequest */
+        CorrectRequest: {
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "en" | "hi";
+            /** Text */
+            text: string;
+        };
+        /** DailyHabitStreak */
+        DailyHabitStreak: {
+            /** Checked In Today */
+            checked_in_today: boolean;
+            /** Current Streak */
+            current_streak: number;
+            /** Id */
+            id: number;
+            /** Last Checkin */
+            last_checkin: string | null;
+            /** Target Met */
+            target_met: boolean;
+            /** Target Per Week */
+            target_per_week: number;
+            /** This Week */
+            this_week: number;
+            /** Title */
+            title: string;
+            /**
+             * Week End
+             * Format: date
+             */
+            week_end: string;
+            /**
+             * Week Start
+             * Format: date
+             */
+            week_start: string;
+        };
+        /** DailyPlanOut */
+        DailyPlanOut: {
+            /** Ai */
+            ai: boolean;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Steps */
+            steps: components["schemas"]["DailyPlanStep"][];
+            /** Summary */
+            summary: string;
+        };
+        /** DailyPlanStep */
+        DailyPlanStep: {
+            /** Due At */
+            due_at: string | null;
+            /**
+             * Priority
+             * @enum {string}
+             */
+            priority: "low" | "medium" | "high";
+            /** Task Id */
+            task_id: number;
+            /** Title */
+            title: string;
+        };
+        /** DailyTodayOut */
+        DailyTodayOut: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Habits */
+            habits: components["schemas"]["DailyHabitStreak"][];
+            /** Reminders */
+            reminders: components["schemas"]["DailyTodayReminder"][];
+            /** Tasks */
+            tasks: components["schemas"]["DailyTodayTask"][];
+        };
+        /** DailyTodayReminder */
+        DailyTodayReminder: {
+            /** Body */
+            body: string;
+            /**
+             * Due At
+             * Format: date-time
+             */
+            due_at: string;
+            /** Id */
+            id: number;
+            /** Title */
+            title: string;
+        };
+        /** DailyTodayTask */
+        DailyTodayTask: {
+            /**
+             * Due At
+             * Format: date-time
+             */
+            due_at: string;
+            /** Id */
+            id: number;
+            /** Overdue */
+            overdue: boolean;
+            /**
+             * Priority
+             * @enum {string}
+             */
+            priority: "low" | "medium" | "high";
+            /** Tags */
+            tags: string[];
+            /** Title */
+            title: string;
+        };
         /** DeleteEverythingIn */
         DeleteEverythingIn: {
             /**
@@ -874,6 +1996,203 @@ export interface components {
             limit?: number;
             /** Question */
             question: string;
+        };
+        /** EmiIn */
+        "EmiIn-Input": {
+            /** Annual Rate Percent */
+            annual_rate_percent: number | string;
+            /** Months */
+            months: number;
+            /** Principal */
+            principal: number | string;
+        };
+        /** EmiIn */
+        "EmiIn-Output": {
+            /** Annual Rate Percent */
+            annual_rate_percent: string;
+            /** Months */
+            months: number;
+            /** Principal */
+            principal: string;
+        };
+        /** EmiOut */
+        EmiOut: {
+            /** Emi */
+            emi: string;
+            /** Formula */
+            formula: string;
+            inputs: components["schemas"]["EmiIn-Output"];
+            /** Total Interest */
+            total_interest: string;
+            /** Total Payment */
+            total_payment: string;
+        };
+        /** ExplainIn */
+        ExplainIn: {
+            /** Topic */
+            topic: string;
+        };
+        /** ExplainOut */
+        ExplainOut: {
+            /** Connected */
+            connected: boolean;
+            /** Text */
+            text: string;
+        };
+        /** F9Board */
+        F9Board: {
+            client: components["schemas"]["ItemOut"] | null;
+            /** Doing */
+            doing: components["schemas"]["ItemOut"][];
+            /** Done */
+            done: components["schemas"]["ItemOut"][];
+            project: components["schemas"]["ItemOut"];
+            /** Todo */
+            todo: components["schemas"]["ItemOut"][];
+        };
+        /** F9InvoiceTotals */
+        F9InvoiceTotals: {
+            /** Invoice Id */
+            invoice_id: number;
+            /**
+             * Invoice Status
+             * @enum {string}
+             */
+            invoice_status: "draft" | "sent" | "paid";
+            /** Lines */
+            lines: components["schemas"]["F9LineTotal"][];
+            /** Number */
+            number: string;
+            /** Subtotal */
+            subtotal: string;
+            /** Tax */
+            tax: string;
+            /** Tax Percent */
+            tax_percent: string;
+            /** Total */
+            total: string;
+        };
+        /** F9LineTotal */
+        F9LineTotal: {
+            /** Amount */
+            amount: string;
+            /** Description */
+            description: string;
+            /** Quantity */
+            quantity: string;
+            /** Rate */
+            rate: string;
+        };
+        /** F9Summary */
+        F9Summary: {
+            /** Active Projects */
+            active_projects: number;
+            /**
+             * Month
+             * @description The India-time month used, e.g. 2026-11
+             */
+            month: string;
+            /**
+             * Outstanding
+             * @description Totals of invoices sent but not yet paid
+             */
+            outstanding: string;
+            /** Outstanding Invoices */
+            outstanding_invoices: number;
+            /** Paid Invoices This Month */
+            paid_invoices_this_month: number;
+            /**
+             * Paid This Month
+             * @description Totals of invoices paid this month (India)
+             */
+            paid_this_month: string;
+        };
+        /** FdIn */
+        "FdIn-Input": {
+            /** Annual Rate Percent */
+            annual_rate_percent: number | string;
+            /**
+             * Compounding
+             * @default quarterly
+             * @enum {string}
+             */
+            compounding?: "yearly" | "half_yearly" | "quarterly" | "monthly";
+            /** Principal */
+            principal: number | string;
+            /** Years */
+            years: number;
+        };
+        /** FdIn */
+        "FdIn-Output": {
+            /** Annual Rate Percent */
+            annual_rate_percent: string;
+            /**
+             * Compounding
+             * @default quarterly
+             * @enum {string}
+             */
+            compounding?: "yearly" | "half_yearly" | "quarterly" | "monthly";
+            /** Principal */
+            principal: string;
+            /** Years */
+            years: number;
+        };
+        /** FdOut */
+        FdOut: {
+            /** Formula */
+            formula: string;
+            inputs: components["schemas"]["FdIn-Output"];
+            /** Maturity Value */
+            maturity_value: string;
+            /** Total Interest */
+            total_interest: string;
+            /** Total Invested */
+            total_invested: string;
+        };
+        /** GenerateIn */
+        GenerateIn: {
+            /** Brief */
+            brief: string;
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "caption" | "poster_text" | "certificate" | "presentation_outline" | "poem" | "email_copy";
+            /**
+             * Save
+             * @default false
+             */
+            save?: boolean;
+            /**
+             * Title
+             * @default
+             */
+            title?: string;
+            /**
+             * Tone
+             * @default friendly
+             * @enum {string}
+             */
+            tone?: "friendly" | "formal" | "inspiring" | "playful";
+        };
+        /** GenerateOut */
+        GenerateOut: {
+            /** Connected */
+            connected: boolean;
+            item?: components["schemas"]["ItemOut"] | null;
+            /**
+             * Note
+             * @description Why a template was used instead of AI
+             * @default
+             */
+            note?: string;
+            /** Text */
+            text: string;
+        };
+        /** GradeRequest */
+        GradeRequest: {
+            /** Quality */
+            quality: number;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -977,6 +2296,36 @@ export interface components {
              * Format: date-time
              */
             last_seen_at: string;
+        };
+        /** LumpsumIn */
+        "LumpsumIn-Input": {
+            /** Annual Return Percent */
+            annual_return_percent: number | string;
+            /** Principal */
+            principal: number | string;
+            /** Years */
+            years: number;
+        };
+        /** LumpsumIn */
+        "LumpsumIn-Output": {
+            /** Annual Return Percent */
+            annual_return_percent: string;
+            /** Principal */
+            principal: string;
+            /** Years */
+            years: number;
+        };
+        /** LumpsumOut */
+        LumpsumOut: {
+            /** Estimated Returns */
+            estimated_returns: string;
+            /** Formula */
+            formula: string;
+            /** Future Value */
+            future_value: string;
+            inputs: components["schemas"]["LumpsumIn-Output"];
+            /** Total Invested */
+            total_invested: string;
         };
         /** MemoryCreate */
         MemoryCreate: {
@@ -1093,6 +2442,183 @@ export interface components {
             /** Role */
             role: string;
         };
+        /** NewsAnalyseResult */
+        NewsAnalyseResult: {
+            /** Ai Connected */
+            ai_connected: boolean;
+            article: components["schemas"]["ItemOut"];
+            /** Message */
+            message: string;
+        };
+        /** NewsDigestGroup */
+        NewsDigestGroup: {
+            /** Articles */
+            articles: components["schemas"]["ItemOut"][];
+            /** Label */
+            label: string;
+            /** Source */
+            source: string;
+        };
+        /** NewsDigestOut */
+        NewsDigestOut: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            digest: components["schemas"]["ItemOut"] | null;
+            /** Groups */
+            groups: components["schemas"]["NewsDigestGroup"][];
+            /** Total */
+            total: number;
+        };
+        /** NewsFeedResult */
+        NewsFeedResult: {
+            /** Error */
+            error: string | null;
+            /** Feed */
+            feed: string;
+            /** Found */
+            found: number;
+            /** Label */
+            label: string;
+            /** Saved */
+            saved: number;
+            /** Skipped */
+            skipped: number;
+        };
+        /** NewsFetchRequest */
+        NewsFetchRequest: {
+            /** Feeds */
+            feeds?: ("pib" | "the_hindu_national")[] | null;
+        };
+        /** NewsFetchResult */
+        NewsFetchResult: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Feeds */
+            feeds: components["schemas"]["NewsFeedResult"][];
+            /** Saved */
+            saved: number;
+            /** Skipped */
+            skipped: number;
+        };
+        /** NgoAssignIn */
+        NgoAssignIn: {
+            /** Volunteer Ids */
+            volunteer_ids: number[];
+        };
+        /** NgoCsrDraftIn */
+        NgoCsrDraftIn: {
+            /** Ask Amount */
+            ask_amount: number | string;
+            /** Company */
+            company: string;
+            /** Purpose */
+            purpose: string;
+        };
+        /** NgoCsrDraftOut */
+        NgoCsrDraftOut: {
+            proposal: components["schemas"]["ItemOut"];
+            /**
+             * Source
+             * @description ai: written by the connected AI; template_*: fill-in-the-blanks template because the AI is the mock provider or was unavailable
+             * @enum {string}
+             */
+            source: "ai" | "template_mock" | "template_unavailable";
+        };
+        /** NgoEventGap */
+        NgoEventGap: {
+            /** Assigned */
+            assigned: number;
+            /** Event Id */
+            event_id: number;
+            /** Location */
+            location: string;
+            /** Needed */
+            needed: number;
+            /** Shortfall */
+            shortfall: number;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /** Title */
+            title: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "beach_cleanup" | "blood_camp" | "awareness" | "other";
+        };
+        /** NgoImpact */
+        NgoImpact: {
+            /**
+             * Events Held
+             * @description Events whose start time is in the past
+             */
+            events_held: number;
+            /** Held By Type */
+            held_by_type: {
+                [key: string]: number;
+            };
+            /** Upcoming Events */
+            upcoming_events: number;
+            /**
+             * Upcoming With Shortfall
+             * @description Soonest first
+             */
+            upcoming_with_shortfall: components["schemas"]["NgoEventGap"][];
+            /**
+             * Volunteer Hours
+             * @description Sum of hours x assigned volunteers, past events
+             */
+            volunteer_hours: string;
+            /** Volunteers */
+            volunteers: number;
+        };
+        /** NgoRoster */
+        NgoRoster: {
+            /** Assigned */
+            assigned: number;
+            event: components["schemas"]["ItemOut"];
+            /** Needed */
+            needed: number;
+            /**
+             * Shortfall
+             * @description needed - assigned, never below 0
+             */
+            shortfall: number;
+            /**
+             * Surplus
+             * @description assigned - needed, never below 0
+             */
+            surplus: number;
+            /**
+             * Volunteers
+             * @description Assigned volunteers, in assignment order
+             */
+            volunteers: components["schemas"]["ItemOut"][];
+        };
+        /** Pipeline */
+        Pipeline: {
+            /** Applied Or Later */
+            applied_or_later: number;
+            /** Counts */
+            counts: {
+                [key: string]: number;
+            };
+            /** Response Rate */
+            response_rate: number | null;
+            /** Responses */
+            responses: number;
+            /** Total */
+            total: number;
+        };
         /** PracticeIn */
         PracticeIn: {
             /**
@@ -1114,6 +2640,143 @@ export interface components {
             /** Topic */
             topic: string;
         };
+        /** PracticeReply */
+        PracticeReply: {
+            /** Ai Connected */
+            ai_connected: boolean;
+            /** Feedback */
+            feedback: string | null;
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "question" | "feedback";
+            /** Notice */
+            notice: string | null;
+            /** Question */
+            question: string;
+        };
+        /** PracticeRequest */
+        PracticeRequest: {
+            /** Answer */
+            answer?: string | null;
+            /** Question */
+            question?: string | null;
+            /** Role */
+            role: string;
+        };
+        /** ProgressGoalCheckinIn */
+        ProgressGoalCheckinIn: {
+            /** Date */
+            date?: string | null;
+            /**
+             * Note
+             * @default
+             */
+            note?: string;
+            /** Value */
+            value: number;
+        };
+        /** ProgressGoalSummary */
+        ProgressGoalSummary: {
+            /** Checkins */
+            checkins: number;
+            /** Complete */
+            complete: boolean;
+            /** Days Left */
+            days_left: number | null;
+            /** Deadline */
+            deadline: string | null;
+            /** Display Percent */
+            display_percent: number;
+            /** Expected By Today */
+            expected_by_today: number | null;
+            /** Id */
+            id: number;
+            /** On Track */
+            on_track: boolean;
+            /** Percent */
+            percent: number;
+            /** Remaining */
+            remaining: number;
+            /** Required Per Day */
+            required_per_day: number | null;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /** Target */
+            target: number;
+            /** Title */
+            title: string;
+            /** Total */
+            total: number;
+            /** Unit */
+            unit: string;
+        };
+        /** ProgressStudyDay */
+        ProgressStudyDay: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Minutes */
+            minutes: number;
+            /** Upsc Attempts */
+            upsc_attempts: number;
+        };
+        /** ProgressSubjectMinutes */
+        ProgressSubjectMinutes: {
+            /** Minutes */
+            minutes: number;
+            /** Subject */
+            subject: string;
+        };
+        /** ProgressUpscSubject */
+        ProgressUpscSubject: {
+            /** Attempts */
+            attempts: number;
+            /** Subject */
+            subject: string;
+        };
+        /**
+         * ProgressUpscWindow
+         * @description The owner's UPSC practice attempts in the window, read-only from upsc_practice.
+         */
+        ProgressUpscWindow: {
+            /** Accuracy Percent */
+            accuracy_percent: number | null;
+            /** Attempts */
+            attempts: number;
+            /** Subjects */
+            subjects: components["schemas"]["ProgressUpscSubject"][];
+            /** Total Max Score */
+            total_max_score: number;
+            /** Total Score */
+            total_score: number;
+        };
+        /** ProgressWeeklyStudy */
+        ProgressWeeklyStudy: {
+            /** Days */
+            days: components["schemas"]["ProgressStudyDay"][];
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /** Subjects */
+            subjects: components["schemas"]["ProgressSubjectMinutes"][];
+            /** Total Minutes */
+            total_minutes: number;
+            upsc: components["schemas"]["ProgressUpscWindow"];
+        };
         /** ProposeIn */
         ProposeIn: {
             /** Action Type */
@@ -1124,6 +2787,20 @@ export interface components {
             payload: {
                 [key: string]: unknown;
             };
+        };
+        /** RadarScanResult */
+        RadarScanResult: {
+            /** Ai Connected */
+            ai_connected: boolean;
+            brief: components["schemas"]["ItemOut"] | null;
+            /** Errors */
+            errors: string[];
+            /** Matched Headlines */
+            matched_headlines: number;
+            /** Message */
+            message: string;
+            /** Research Sources */
+            research_sources: number;
         };
         /** ReportSummary */
         ReportSummary: {
@@ -1142,6 +2819,27 @@ export interface components {
             method: string;
             /** Question */
             question: string;
+        };
+        /** Resume */
+        Resume: {
+            /** Markdown */
+            markdown: string;
+            /** Section Count */
+            section_count: number;
+        };
+        /** ReviewQueue */
+        ReviewQueue: {
+            /** Cards */
+            cards: components["schemas"]["ItemOut"][];
+            /** Due Count */
+            due_count: number;
+            /**
+             * Today
+             * Format: date
+             */
+            today: string;
+            /** Total Cards */
+            total_cards: number;
         };
         /** RevisionIn */
         RevisionIn: {
@@ -1174,6 +2872,38 @@ export interface components {
         SessionsRevokedOut: {
             /** Revoked */
             revoked: number;
+        };
+        /** SipIn */
+        "SipIn-Input": {
+            /** Annual Return Percent */
+            annual_return_percent: number | string;
+            /** Monthly Investment */
+            monthly_investment: number | string;
+            /** Years */
+            years: number;
+        };
+        /** SipIn */
+        "SipIn-Output": {
+            /** Annual Return Percent */
+            annual_return_percent: string;
+            /** Monthly Investment */
+            monthly_investment: string;
+            /** Years */
+            years: number;
+        };
+        /** SipOut */
+        SipOut: {
+            /** Estimated Returns */
+            estimated_returns: string;
+            /** Formula */
+            formula: string;
+            /** Future Value */
+            future_value: string;
+            inputs: components["schemas"]["SipIn-Output"];
+            /** Months */
+            months: number;
+            /** Total Invested */
+            total_invested: string;
         };
         /** SourceIn */
         SourceIn: {
@@ -1659,6 +3389,2547 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    interview_practice_api_d_career_interview_practice_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PracticeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeReply"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    career_list_items_api_d_career_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    career_create_item_api_d_career_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    career_get_item_api_d_career_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    career_delete_item_api_d_career_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    career_update_item_api_d_career_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_pipeline_api_d_career_pipeline_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Pipeline"];
+                };
+            };
+        };
+    };
+    get_resume_api_d_career_resume_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Resume"];
+                };
+            };
+        };
+    };
+    creative_generate_api_d_creative_generate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GenerateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GenerateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_list_items_api_d_creative_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_create_item_api_d_creative_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_get_item_api_d_creative_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_delete_item_api_d_creative_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_update_item_api_d_creative_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_in_api_d_daily_life_habits__item_id__check_in_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyHabitStreak"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    habit_streaks_api_d_daily_life_habits_streaks_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyHabitStreak"][];
+                };
+            };
+        };
+    };
+    daily_life_list_items_api_d_daily_life_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    daily_life_create_item_api_d_daily_life_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    daily_life_get_item_api_d_daily_life_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    daily_life_delete_item_api_d_daily_life_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    daily_life_update_item_api_d_daily_life_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    plan_day_api_d_daily_life_plan_day_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyPlanOut"];
+                };
+            };
+        };
+    };
+    today_panel_api_d_daily_life_today_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyTodayOut"];
+                };
+            };
+        };
+    };
+    f9_invoice_totals_api_d_f9_invoices__invoice_id__totals_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoice_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9InvoiceTotals"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_list_items_api_d_f9_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_create_item_api_d_f9_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_get_item_api_d_f9_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_delete_item_api_d_f9_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_update_item_api_d_f9_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_project_board_api_d_f9_projects__project_id__board_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9Board"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_summary_api_d_f9_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9Summary"];
+                };
+            };
+        };
+    };
+    finance_calc_cagr_api_d_finance_calc_cagr_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CagrIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CagrOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_calc_emi_api_d_finance_calc_emi_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmiIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmiOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_calc_fd_api_d_finance_calc_fd_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FdIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FdOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_calc_lumpsum_api_d_finance_calc_lumpsum_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LumpsumIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LumpsumOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_calc_sip_api_d_finance_calc_sip_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SipIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SipOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_explain_api_d_finance_explain_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExplainIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExplainOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_list_items_api_d_finance_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_create_item_api_d_finance_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_get_item_api_d_finance_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_delete_item_api_d_finance_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_update_item_api_d_finance_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    global_intelligence_list_items_api_d_global_intelligence_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    global_intelligence_create_item_api_d_global_intelligence_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    global_intelligence_get_item_api_d_global_intelligence_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    global_intelligence_delete_item_api_d_global_intelligence_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    global_intelligence_update_item_api_d_global_intelligence_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    scan_api_d_global_intelligence_topics__item_id__scan_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RadarScanResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    correct_api_d_languages_correct_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrectRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CorrectReply"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    grade_api_d_languages_flashcards__item_id__grade_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GradeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    languages_list_items_api_d_languages_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    languages_create_item_api_d_languages_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    languages_get_item_api_d_languages_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    languages_delete_item_api_d_languages_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    languages_update_item_api_d_languages_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_api_d_languages_review_get: {
+        parameters: {
+            query?: {
+                language?: ("en" | "hi") | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewQueue"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    analyse_api_d_newspaper_articles__item_id__analyse_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewsAnalyseResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    digest_api_d_newspaper_digest_get: {
+        parameters: {
+            query?: {
+                date?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewsDigestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    fetch_api_d_newspaper_fetch_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewsFetchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewsFetchResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    newspaper_list_items_api_d_newspaper_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    newspaper_create_item_api_d_newspaper_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    newspaper_get_item_api_d_newspaper_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    newspaper_delete_item_api_d_newspaper_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    newspaper_update_item_api_d_newspaper_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_csr_draft_api_d_ngo_csr_draft_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NgoCsrDraftIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoCsrDraftOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_event_assign_api_d_ngo_events__event_id__assign_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NgoAssignIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoRoster"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_event_roster_api_d_ngo_events__event_id__roster_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoRoster"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_event_unassign_api_d_ngo_events__event_id__unassign_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NgoAssignIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoRoster"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_impact_api_d_ngo_impact_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoImpact"];
+                };
+            };
+        };
+    };
+    ngo_list_items_api_d_ngo_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_create_item_api_d_ngo_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_get_item_api_d_ngo_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_delete_item_api_d_ngo_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_update_item_api_d_ngo_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    goal_check_in_api_d_progress_goals__goal_id__check_in_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                goal_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProgressGoalCheckinIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    goals_summary_api_d_progress_goals_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgressGoalSummary"][];
+                };
+            };
+        };
+    };
+    progress_list_items_api_d_progress_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    progress_create_item_api_d_progress_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    progress_get_item_api_d_progress_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    progress_delete_item_api_d_progress_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    progress_update_item_api_d_progress_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    study_weekly_api_d_progress_study_weekly_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgressWeeklyStudy"];
                 };
             };
         };

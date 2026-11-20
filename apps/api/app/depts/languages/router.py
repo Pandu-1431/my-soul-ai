@@ -80,6 +80,8 @@ def grade(item_id: int, body: GradeRequest, session: DbSession, user: CurrentUse
     card = kit.get_item(session, user, DEPARTMENT, item_id)
     if card.kind != "flashcard":
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Flashcard not found")
+    if card.status == "archived":
+        raise HTTPException(status.HTTP_409_CONFLICT, "Archived cards cannot be reviewed")
     current = Flashcard.model_validate(card.data)
     step = logic.sm2(body.quality, current.repetitions, current.interval_days, current.ease)
     due = logic.next_due(logic.today_india(), step.interval_days)

@@ -130,7 +130,9 @@ def _download(url: str) -> bytes:
             with http.stream("GET", url, timeout=TIMEOUT_SECONDS) as response:
                 if response.status_code != 200:
                     raise FeedError(f"feed returned HTTP {response.status_code}")
-                if urlsplit(str(response.url)).scheme != "https":
+                # Every hop of a redirect chain must stay on HTTPS, not just the last one.
+                hops = [*response.history, response]
+                if any(urlsplit(str(hop.url)).scheme != "https" for hop in hops):
                     raise FeedError("feed redirected away from HTTPS")
                 body = bytearray()
                 for chunk in response.iter_bytes():

@@ -9,6 +9,14 @@ from app.depts.newspaper.feeds import FEED_LABELS, FeedItem
 MAX_MATCHED = 12
 
 
+_MARKDOWN_SPECIAL = re.compile(r"([\\`*_{}\[\]()<>#+!|~])")
+
+
+def escape_markdown(text: str) -> str:
+    """Show untrusted headline text literally (no links, images or formatting)."""
+    return _MARKDOWN_SPECIAL.sub(r"\\\1", text)
+
+
 def keyword_pattern(keywords: Sequence[str]) -> re.Pattern[str]:
     """Case-insensitive whole-word match for any keyword. Multi-word keywords match
     any run of whitespace between their words; 'AI' does not match 'said' or 'AIs'."""
@@ -41,10 +49,10 @@ def fallback_brief(sources: Sequence[BriefSource], matched: int, reason: str) ->
         lines.append("- No feed headline matched the keywords.")
     for index, source in enumerate(sources[:matched], 1):
         label = FEED_LABELS.get(source.origin, source.origin)
-        lines.append(f"- [S{index}] {source.title} ({label})")
+        lines.append(f"- [S{index}] {escape_markdown(source.title)} ({label})")
     background = sources[matched:]
     if background:
         lines += ["", "Background reading:"]
         for index, source in enumerate(background, matched + 1):
-            lines.append(f"- [S{index}] {source.title} ({source.origin})")
+            lines.append(f"- [S{index}] {escape_markdown(source.title)} ({source.origin})")
     return "\n".join(lines)

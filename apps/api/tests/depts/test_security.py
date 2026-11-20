@@ -281,6 +281,7 @@ def test_delete_everything(client: TestClient, db: Session, owner: User, strange
         "research_sources": 1,
         "department_items": 1,
         "pending_approvals": 1,
+        "past_approvals_erased": 2,  # the finished one and the just-cancelled one
     }
     assert response.json()["deleted"] == expected
 
@@ -314,9 +315,11 @@ def test_delete_everything(client: TestClient, db: Session, owner: User, strange
     cancelled = db.get(Approval, ids["approval"])
     assert cancelled is not None
     assert (cancelled.status, cancelled.payload) == ("rejected", {})
-    assert db.get(Approval, finished.id) is not None and finished.status == "executed"
+    db.refresh(finished)
+    # Finished approvals stay (audit entries reference them) but their contents are erased.
+    assert (finished.status, finished.payload, finished.result) == ("executed", {}, None)
     theirs_pending = db.scalars(select(Approval).where(Approval.user_id == stranger.id)).one()
-    assert theirs_pending.status == "pending"
+    assert theirs_pending.status == "pending" and theirs_pending.payload != {}
 
     # The audit log is kept and records the deletion with its counts.
     events = list(
