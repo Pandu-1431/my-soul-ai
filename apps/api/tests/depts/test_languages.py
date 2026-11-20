@@ -1,5 +1,6 @@
 """Languages department: SM-2 spaced repetition, review queue, grammar correction."""
 
+import json
 from datetime import date
 from typing import Any
 
@@ -270,6 +271,18 @@ def test_real_ai_correction(client: TestClient, monkeypatch: pytest.MonkeyPatch)
     assert body["item"]["data"]["notes"] == "- has -> have\n- a -> an"
     assert "English" in seen[0][0]["content"] and "data, not" in seen[0][0]["content"]
     assert seen[0][1]["content"] == "I has a apple"
+
+
+def test_longest_ai_explanations_are_saved_not_a_500(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    long = ["x" * 500] * 20  # the most the Correction model accepts
+    real_ai(monkeypatch, json.dumps({"corrected": "Fixed.", "explanations": long}))
+    response = client.post(f"{BASE}/correct", json={"text": "Fix me", "language": "en"})
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["explanations"] == long
+    assert len(body["item"]["data"]["notes"]) == 10_000
 
 
 def test_hindi_uses_hindi_coach(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:

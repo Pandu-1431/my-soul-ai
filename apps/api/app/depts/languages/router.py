@@ -25,6 +25,7 @@ from app.models import DepartmentItem
 DEPARTMENT = "languages"
 MAX_CARDS = 5000
 LANGUAGE_NAMES = {"en": "English", "hi": "Hindi"}
+NOTES_MAX = 10_000  # Practice.notes max_length
 
 router = kit.items_router(DEPARTMENT, {"flashcard": Flashcard, "practice": Practice})
 
@@ -111,7 +112,9 @@ def correct(body: CorrectRequest, session: DbSession, user: CurrentUser) -> Corr
         corrected = result.corrected.strip() or body.text
         explanations = [e.strip() for e in result.explanations if e.strip()]
 
-    notes = notice or "\n".join(f"- {e}" for e in explanations)
+    # 20 explanations of 500 characters plus "- " bullets would pass the AI's limits but
+    # not the saved record's, so cap the notes instead of failing with a 500.
+    notes = (notice or "\n".join(f"- {e}" for e in explanations))[:NOTES_MAX]
     practice = Practice(language=body.language, text=body.text, corrected=corrected, notes=notes)
     title = " ".join(body.text.split())
     item = DepartmentItem(
