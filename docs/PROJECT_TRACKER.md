@@ -57,7 +57,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 Node 26.13.1 · npm 11.20 · Python 3.12.16 (`python3.12`) · PostgreSQL 17.12 running as a Homebrew service on localhost:5432 · pgvector 0.8.7 · gh 2.105.0 (logged in as Pandu-1431; repo is private)
 
 ## Current step
-Local-only mode (owner: no push until "now we go push"). M7 + M9 on local branch `m9-departments`. Real AI on (owner's free Gemini key in apps/api/.env). Next: M9b — professional depth per department (research how each professional works, then build), all free.
+Local-only mode (owner: no push until "now we go push"). Branch `m9b-professional` (from `m9-departments`): M9b — building the P1 features of the six professional specs in `docs/professional/` with 7 parallel agents (worktrees `.worktrees/b1..b7`, test DBs `mysoul_test_b1..b7`). Then merge, `make check`, live check. After that: UPSC expert mentor (levelled path, knowledge base with pgvector + free embeddings, learner model).
 
 ## Session log
 - 2026-11-19: Studied prototype and blueprint. Agreed stack, hosting and working agreement. Created this tracker.
@@ -84,3 +84,4 @@ Local-only mode (owner: no push until "now we go push"). M7 + M9 on local branch
 - 2026-11-19: PR #8 (M6) merged. M7 — approval engine (`app/approvals/`): propose (validate, SHA-256 fingerprint of canonical action, 30-min expiry), approve-and-execute (ownership, status, expiry, shown-fingerprint and stored-payload checks; conditional single-use claim; execute once; verify; audit every step incl. blocked/failed/expired), reject; actions `memory.create`, `upsc.revision.schedule`; `/api/approvals`, `/api/audit`; Approvals inbox + Audit log screens. Race test made to truly collide (barrier) and proven to fail without the single-use guard. Walk-through found and fixed: approved temporary memories skipped the 7-day retention rule. 250 API tests.
 - 2026-11-20: M9 — department kit (department_items table, migration 0007, auto-discovered routers, AI helpers, propose_action) + 12 workspaces built by parallel agents in worktrees (round 1 wasted: agents misread "dont again bash" as "no Bash"; round 2 succeeded), reviewed, merged, post-merge fixes (kit 422s, archived cards, HTTPS redirect hops, Markdown escaping, deletion erases approval contents, PIB English feed). 655 API + 145 web tests. Live: 80 real PIB/The Hindu articles fetched.
 - 2026-11-20: Owner added a free Gemini key locally; real AI verified. Routing with AI fallback: 91/94 = 97% (keywords alone 79/94 = 84%).
+- 2026-11-20: Professional specs committed (0099266) on `m9b-professional`; 7 build agents started for the P1 features.
