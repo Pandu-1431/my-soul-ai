@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.depts.kit import ItemOut
 
-NewsFeed = Literal["pib", "the_hindu_national"]
+NewsFeed = Literal["pib", "the_hindu_national", "pib_hindi"]
 GsPaper = Literal["GS1", "GS2", "GS3", "GS4", "Essay", "Prelims"]
 Relevance = Literal["high", "medium", "low"]
 AnalysisStatus = Literal["none", "done", "needs_ai"]

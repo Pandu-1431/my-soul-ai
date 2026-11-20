@@ -35,7 +35,8 @@ function errorText(err: unknown, fallback: string): string {
 }
 
 function FetchPanel({ onFetched }: { onFetched: () => void }) {
-  const [chosen, setChosen] = useState<NewsFeedId[]>(NEWS_FEEDS.map((f) => f.id));
+  // Hindi PIB is opt-in; English PIB and The Hindu are fetched by default.
+  const [chosen, setChosen] = useState<NewsFeedId[]>(["pib", "the_hindu_national"]);
   const [busy, setBusy] = useState(false);
   const [lines, setLines] = useState<string[]>([]);
   const [error, setError] = useState("");

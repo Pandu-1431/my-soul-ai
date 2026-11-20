@@ -258,7 +258,7 @@ def test_digest_groups_by_source_newest_first(
     assert digest["total"] == 4
     assert [g["source"] for g in digest["groups"]] == ["pib", "the_hindu_national"]
     assert [g["label"] for g in digest["groups"]] == [
-        "Press Information Bureau",
+        "Press Information Bureau (English)",
         "The Hindu: National",
     ]
     assert [a["title"] for a in digest["groups"][0]["articles"]] == ["Newer", "Older", "Undated"]
@@ -425,3 +425,14 @@ def test_redirect_through_plain_http_is_refused(monkeypatch: pytest.MonkeyPatch)
     )
     with pytest.raises(feeds.FeedError, match="away from HTTPS"):
         feeds.fetch_feed("pib")
+
+
+def test_default_fetch_is_english_pib_and_the_hindu_hindi_is_opt_in(
+    client: TestClient, net: Network
+) -> None:
+    client.post("/api/d/newspaper/fetch", json={})
+    assert net.keys_requested() == ["pib", "the_hindu_national"]
+    assert "reg=3" in feeds.FEEDS["pib"]  # PIB serves Hindi unless reg is given
+    net.requests.clear()
+    client.post("/api/d/newspaper/fetch", json={"feeds": ["pib_hindi"]})
+    assert net.keys_requested() == ["pib_hindi"]

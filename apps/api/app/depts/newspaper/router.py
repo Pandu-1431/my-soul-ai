@@ -30,6 +30,8 @@ from app.models import DepartmentItem, User
 
 DEPARTMENT = "newspaper"
 NEWS_FEEDS: tuple[str, ...] = get_args(NewsFeed)
+# Fetched when no feeds are chosen; PIB Hindi is opt-in (useful for Hindi practice).
+DEFAULT_FEEDS: tuple[str, ...] = ("pib", "the_hindu_national")
 
 ANALYSE_SYSTEM = (
     "You are MY SOUL AI's UPSC current-affairs analyst. "
@@ -71,8 +73,8 @@ def _digest_item(session: DbSession, user: User, day: dt.date) -> DepartmentItem
 
 @router.post("/fetch")
 def fetch(body: NewsFetchRequest, session: DbSession, user: CurrentUser) -> NewsFetchResult:
-    """Pull the chosen feeds (default: all news feeds) and save articles not seen before."""
-    keys = list(dict.fromkeys(body.feeds or NEWS_FEEDS))
+    """Pull the chosen feeds (default: PIB English + The Hindu) and save new articles."""
+    keys = list(dict.fromkeys(body.feeds or DEFAULT_FEEDS))
     session.commit()  # never hold a transaction across the network
     pulled: dict[str, list[feeds.FeedItem]] = {}
     errors: dict[str, str] = {}

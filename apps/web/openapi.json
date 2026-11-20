@@ -2243,7 +2243,8 @@
         "items": {
          "enum": [
           "pib",
-          "the_hindu_national"
+          "the_hindu_national",
+          "pib_hindi"
          ],
          "type": "string"
         },
@@ -6771,7 +6772,7 @@
   },
   "/api/d/newspaper/fetch": {
    "post": {
-    "description": "Pull the chosen feeds (default: all news feeds) and save articles not seen before.",
+    "description": "Pull the chosen feeds (default: PIB English + The Hindu) and save new articles.",
     "operationId": "fetch_api_d_newspaper_fetch_post",
     "requestBody": {
      "content": {

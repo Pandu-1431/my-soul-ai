@@ -18,13 +18,16 @@ from urllib.parse import urlsplit
 import httpx
 
 FEEDS: dict[str, str] = {
-    "pib": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+    # PIB serves Hindi unless "reg" is given; reg=3 is the English national feed.
+    "pib": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=3",
+    "pib_hindi": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3&reg=48",
     "the_hindu_national": "https://www.thehindu.com/news/national/feeder/default.rss",
     "bbc_world": "https://feeds.bbci.co.uk/news/world/rss.xml",
     "arxiv_ai": "https://rss.arxiv.org/rss/cs.AI",
 }
 FEED_LABELS: dict[str, str] = {
-    "pib": "Press Information Bureau",
+    "pib": "Press Information Bureau (English)",
+    "pib_hindi": "Press Information Bureau (Hindi)",
     "the_hindu_national": "The Hindu: National",
     "bbc_world": "BBC World",
     "arxiv_ai": "arXiv cs.AI",

@@ -862,7 +862,7 @@ export interface paths {
         put?: never;
         /**
          * Fetch
-         * @description Pull the chosen feeds (default: all news feeds) and save articles not seen before.
+         * @description Pull the chosen feeds (default: PIB English + The Hindu) and save new articles.
          */
         post: operations["fetch_api_d_newspaper_fetch_post"];
         delete?: never;
@@ -2490,7 +2490,7 @@ export interface components {
         /** NewsFetchRequest */
         NewsFetchRequest: {
             /** Feeds */
-            feeds?: ("pib" | "the_hindu_national")[] | null;
+            feeds?: ("pib" | "the_hindu_national" | "pib_hindi")[] | null;
         };
         /** NewsFetchResult */
         NewsFetchResult: {

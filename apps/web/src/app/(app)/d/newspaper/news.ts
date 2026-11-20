@@ -1,8 +1,9 @@
 /** Pure helpers for the Newspaper screen (no React, no network). */
 
 export const NEWS_FEEDS = [
-  { id: "pib", label: "Press Information Bureau" },
+  { id: "pib", label: "Press Information Bureau (English)" },
   { id: "the_hindu_national", label: "The Hindu: National" },
+  { id: "pib_hindi", label: "Press Information Bureau (Hindi)" },
 ] as const;
 export type NewsFeedId = (typeof NEWS_FEEDS)[number]["id"];
 
