@@ -3,9 +3,27 @@
 export const NEWS_FEEDS = [
   { id: "pib", label: "Press Information Bureau (English)" },
   { id: "the_hindu_national", label: "The Hindu: National" },
+  { id: "pib_features", label: "PIB Features (explainers)" },
+  { id: "the_hindu_editorial", label: "The Hindu: Editorial" },
+  { id: "the_hindu_lead", label: "The Hindu: Lead (op-ed)" },
+  { id: "ie_explained", label: "Indian Express: Explained" },
+  { id: "the_hindu_ap", label: "The Hindu: Andhra Pradesh" },
+  { id: "rbi", label: "RBI press releases" },
   { id: "pib_hindi", label: "Press Information Bureau (Hindi)" },
 ] as const;
 export type NewsFeedId = (typeof NEWS_FEEDS)[number]["id"];
+/** The API accepts at most this many feeds per fetch. */
+export const MAX_FEEDS = 8;
+
+/** Toggle a feed, refusing to add a ninth one. */
+export function toggleFeed(chosen: NewsFeedId[], id: NewsFeedId): NewsFeedId[] {
+  if (chosen.includes(id)) return chosen.filter((f) => f !== id);
+  return chosen.length >= MAX_FEEDS ? chosen : [...chosen, id];
+}
+
+export function feedLabel(id: string): string {
+  return NEWS_FEEDS.find((f) => f.id === id)?.label ?? id;
+}
 
 export const GS_PAPERS = ["GS1", "GS2", "GS3", "GS4", "Essay", "Prelims"] as const;
 export type GsPaper = (typeof GS_PAPERS)[number];
@@ -100,5 +118,79 @@ export function publishedLabel(iso: string | null): string {
     hour: "numeric",
     minute: "2-digit",
     timeZone: "Asia/Kolkata",
+  });
+}
+
+// Current-affairs notes (ca_note) and the monthly compilation
+
+export type NoteData = {
+  article_id: number | null;
+  date: string;
+  source: string;
+  source_url: string | null;
+  node_codes: string[];
+  gs_papers: GsPaper[];
+  points: string[];
+  data_point: string;
+  probable_question: string;
+  include_in_monthly: boolean;
+  made_by: "ai" | "rule_based";
+};
+
+/** Read a note's data defensively (records can be edited through the generic API). */
+export function noteData(data: Record<string, unknown>): NoteData {
+  const text = (v: unknown) => (typeof v === "string" ? v : "");
+  return {
+    article_id: typeof data.article_id === "number" ? data.article_id : null,
+    date: text(data.date),
+    source: text(data.source),
+    source_url: typeof data.source_url === "string" ? safeUrl(data.source_url) : null,
+    node_codes: strings(data.node_codes),
+    gs_papers: strings(data.gs_papers).filter((p): p is GsPaper => (GS_PAPERS as readonly string[]).includes(p)),
+    points: strings(data.points),
+    data_point: text(data.data_point),
+    probable_question: text(data.probable_question),
+    include_in_monthly: data.include_in_monthly !== false,
+    made_by: data.made_by === "ai" ? "ai" : "rule_based",
+  };
+}
+
+/** "2026-11" for a date in India time. */
+export function monthOf(now: Date): string {
+  const parts = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", timeZone: "Asia/Kolkata" })
+    .formatToParts(now)
+    .reduce<Record<string, string>>((acc, p) => ({ ...acc, [p.type]: p.value }), {});
+  return `${parts.year}-${parts.month}`;
+}
+
+/** "2026-11" -> "November 2026"; anything else is returned unchanged. */
+export function monthLabel(month: string): string {
+  const match = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(month);
+  if (!match) return month;
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, 1));
+  return date.toLocaleString("en-IN", { month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+/** 0.333 -> "33%". */
+export function percent(share: number): string {
+  return `${Math.round(share * 100)}%`;
+}
+
+/** "2.33 notes per news day", or a hint when nothing was fetched. */
+export function coverageLabel(coverage: number | null): string {
+  if (coverage === null) return "No news fetched this month";
+  return `${coverage} ${coverage === 1 ? "note" : "notes"} per news day`;
+}
+
+export function nodeLabel(code: string): string {
+  return code || "Not tagged to a syllabus node";
+}
+
+/** Notes newest first (date, then id). */
+export function sortNotes<A extends Item>(notes: A[]): A[] {
+  return [...notes].sort((a, b) => {
+    const da = noteData(a.data).date;
+    const db = noteData(b.data).date;
+    return da === db ? b.id - a.id : da < db ? 1 : -1;
   });
 }

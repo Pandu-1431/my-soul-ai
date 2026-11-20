@@ -831,6 +831,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/newspaper/articles/{item_id}/to-note": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * To Note
+         * @description Turn an article into a short syllabus-tagged note (one note per article).
+         *
+         *     With AI: points, a data point, a probable question, GS papers and node codes
+         *     picked from the owner's syllabus. Without AI: the first 3 sentences, nodes by
+         *     keyword overlap and GS papers from the article's earlier analysis.
+         */
+        post: operations["to_note_api_d_newspaper_articles__item_id__to_note_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/newspaper/digest": {
         parameters: {
             query?: never;
@@ -906,6 +930,27 @@ export interface paths {
         head?: never;
         /** Newspaper Update Item */
         patch: operations["newspaper_update_item_api_d_newspaper_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/newspaper/monthly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Monthly
+         * @description The month's notes (include_in_monthly) grouped by GS paper, then syllabus node,
+         *     with ca_coverage = notes / distinct days on which news was fetched.
+         */
+        get: operations["monthly_api_d_newspaper_monthly_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/d/ngo/csr/draft": {
@@ -2442,6 +2487,24 @@ export interface components {
             /** Role */
             role: string;
         };
+        /** MonthlyNode */
+        MonthlyNode: {
+            /** Node Code */
+            node_code: string;
+            /** Notes */
+            notes: components["schemas"]["ItemOut"][];
+        };
+        /** MonthlyPaper */
+        MonthlyPaper: {
+            /** Count */
+            count: number;
+            /** Nodes */
+            nodes: components["schemas"]["MonthlyNode"][];
+            /** Paper */
+            paper: string;
+            /** Share */
+            share: number;
+        };
         /** NewsAnalyseResult */
         NewsAnalyseResult: {
             /** Ai Connected */
@@ -2490,7 +2553,7 @@ export interface components {
         /** NewsFetchRequest */
         NewsFetchRequest: {
             /** Feeds */
-            feeds?: ("pib" | "the_hindu_national" | "pib_hindi")[] | null;
+            feeds?: ("pib" | "the_hindu_national" | "pib_hindi" | "pib_features" | "the_hindu_editorial" | "the_hindu_lead" | "the_hindu_ap" | "ie_explained" | "rbi")[] | null;
         };
         /** NewsFetchResult */
         NewsFetchResult: {
@@ -2505,6 +2568,31 @@ export interface components {
             saved: number;
             /** Skipped */
             skipped: number;
+        };
+        /** NewsMonthlyOut */
+        NewsMonthlyOut: {
+            /** Ca Coverage */
+            ca_coverage: number | null;
+            /** Days Fetched */
+            days_fetched: number;
+            /** Month */
+            month: string;
+            /** Papers */
+            papers: components["schemas"]["MonthlyPaper"][];
+            /** Total Notes */
+            total_notes: number;
+            /** Warnings */
+            warnings: string[];
+        };
+        /** NewsNoteResult */
+        NewsNoteResult: {
+            /** Ai Connected */
+            ai_connected: boolean;
+            /** Created */
+            created: boolean;
+            /** Message */
+            message: string;
+            note: components["schemas"]["ItemOut"];
         };
         /** NgoAssignIn */
         NgoAssignIn: {
@@ -5158,6 +5246,37 @@ export interface operations {
             };
         };
     };
+    to_note_api_d_newspaper_articles__item_id__to_note_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewsNoteResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     digest_api_d_newspaper_digest_get: {
         parameters: {
             query?: {
@@ -5370,6 +5489,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    monthly_api_d_newspaper_monthly_get: {
+        parameters: {
+            query?: {
+                month?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewsMonthlyOut"];
                 };
             };
             /** @description Validation Error */

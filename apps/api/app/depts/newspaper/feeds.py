@@ -22,6 +22,13 @@ FEEDS: dict[str, str] = {
     "pib": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=3",
     "pib_hindi": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3&reg=48",
     "the_hindu_national": "https://www.thehindu.com/news/national/feeder/default.rss",
+    # UPSC current-affairs sources (docs/professional/ias-officer.md, section 6, sources 2-7).
+    "pib_features": "https://pib.gov.in/RssMain.aspx?ModId=18&Lang=1&Regid=3&reg=3",
+    "the_hindu_editorial": "https://www.thehindu.com/opinion/editorial/feeder/default.rss",
+    "the_hindu_lead": "https://www.thehindu.com/opinion/lead/feeder/default.rss",
+    "the_hindu_ap": "https://www.thehindu.com/news/national/andhra-pradesh/feeder/default.rss",
+    "ie_explained": "https://indianexpress.com/section/explained/feed/",
+    "rbi": "https://www.rbi.org.in/pressreleases_rss.xml",
     "bbc_world": "https://feeds.bbci.co.uk/news/world/rss.xml",
     "arxiv_ai": "https://rss.arxiv.org/rss/cs.AI",
 }
@@ -29,6 +36,12 @@ FEED_LABELS: dict[str, str] = {
     "pib": "Press Information Bureau (English)",
     "pib_hindi": "Press Information Bureau (Hindi)",
     "the_hindu_national": "The Hindu: National",
+    "pib_features": "PIB Features (explainers)",
+    "the_hindu_editorial": "The Hindu: Editorial",
+    "the_hindu_lead": "The Hindu: Lead (op-ed)",
+    "the_hindu_ap": "The Hindu: Andhra Pradesh",
+    "ie_explained": "Indian Express: Explained",
+    "rbi": "RBI press releases",
     "bbc_world": "BBC World",
     "arxiv_ai": "arXiv cs.AI",
 }

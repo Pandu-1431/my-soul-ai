@@ -2103,6 +2103,58 @@
     "title": "MessageOut",
     "type": "object"
    },
+   "MonthlyNode": {
+    "properties": {
+     "node_code": {
+      "title": "Node Code",
+      "type": "string"
+     },
+     "notes": {
+      "items": {
+       "$ref": "#/components/schemas/ItemOut"
+      },
+      "title": "Notes",
+      "type": "array"
+     }
+    },
+    "required": [
+     "node_code",
+     "notes"
+    ],
+    "title": "MonthlyNode",
+    "type": "object"
+   },
+   "MonthlyPaper": {
+    "properties": {
+     "count": {
+      "title": "Count",
+      "type": "integer"
+     },
+     "nodes": {
+      "items": {
+       "$ref": "#/components/schemas/MonthlyNode"
+      },
+      "title": "Nodes",
+      "type": "array"
+     },
+     "paper": {
+      "title": "Paper",
+      "type": "string"
+     },
+     "share": {
+      "title": "Share",
+      "type": "number"
+     }
+    },
+    "required": [
+     "paper",
+     "count",
+     "share",
+     "nodes"
+    ],
+    "title": "MonthlyPaper",
+    "type": "object"
+   },
    "NewsAnalyseResult": {
     "properties": {
      "ai_connected": {
@@ -2244,11 +2296,17 @@
          "enum": [
           "pib",
           "the_hindu_national",
-          "pib_hindi"
+          "pib_hindi",
+          "pib_features",
+          "the_hindu_editorial",
+          "the_hindu_lead",
+          "the_hindu_ap",
+          "ie_explained",
+          "rbi"
          ],
          "type": "string"
         },
-        "maxItems": 2,
+        "maxItems": 8,
         "minItems": 1,
         "type": "array"
        },
@@ -2292,6 +2350,84 @@
      "feeds"
     ],
     "title": "NewsFetchResult",
+    "type": "object"
+   },
+   "NewsMonthlyOut": {
+    "properties": {
+     "ca_coverage": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ca Coverage"
+     },
+     "days_fetched": {
+      "title": "Days Fetched",
+      "type": "integer"
+     },
+     "month": {
+      "title": "Month",
+      "type": "string"
+     },
+     "papers": {
+      "items": {
+       "$ref": "#/components/schemas/MonthlyPaper"
+      },
+      "title": "Papers",
+      "type": "array"
+     },
+     "total_notes": {
+      "title": "Total Notes",
+      "type": "integer"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "month",
+     "total_notes",
+     "days_fetched",
+     "ca_coverage",
+     "papers",
+     "warnings"
+    ],
+    "title": "NewsMonthlyOut",
+    "type": "object"
+   },
+   "NewsNoteResult": {
+    "properties": {
+     "ai_connected": {
+      "title": "Ai Connected",
+      "type": "boolean"
+     },
+     "created": {
+      "title": "Created",
+      "type": "boolean"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     },
+     "note": {
+      "$ref": "#/components/schemas/ItemOut"
+     }
+    },
+    "required": [
+     "note",
+     "created",
+     "ai_connected",
+     "message"
+    ],
+    "title": "NewsNoteResult",
     "type": "object"
    },
    "NgoAssignIn": {
@@ -6719,6 +6855,49 @@
     ]
    }
   },
+  "/api/d/newspaper/articles/{item_id}/to-note": {
+   "post": {
+    "description": "Turn an article into a short syllabus-tagged note (one note per article).\n\nWith AI: points, a data point, a probable question, GS papers and node codes\npicked from the owner's syllabus. Without AI: the first 3 sentences, nodes by\nkeyword overlap and GS papers from the article's earlier analysis.",
+    "operationId": "to_note_api_d_newspaper_articles__item_id__to_note_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NewsNoteResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "To Note",
+    "tags": [
+     "newspaper"
+    ]
+   }
+  },
   "/api/d/newspaper/digest": {
    "get": {
     "description": "Articles fetched on a day (India time; default today), grouped by source.",
@@ -7052,6 +7231,57 @@
      }
     },
     "summary": "Newspaper Update Item",
+    "tags": [
+     "newspaper"
+    ]
+   }
+  },
+  "/api/d/newspaper/monthly": {
+   "get": {
+    "description": "The month's notes (include_in_monthly) grouped by GS paper, then syllabus node,\nwith ca_coverage = notes / distinct days on which news was fetched.",
+    "operationId": "monthly_api_d_newspaper_monthly_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "month",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Month"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NewsMonthlyOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Monthly",
     "tags": [
      "newspaper"
     ]
