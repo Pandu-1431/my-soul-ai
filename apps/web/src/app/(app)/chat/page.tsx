@@ -10,6 +10,9 @@ import { api, ApiError, type Schemas, unwrap } from "@/lib/api";
 import { shortTime } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
 
+import { appendTranscript, type VoiceLang } from "../d/voice/speech-text";
+import { useReadAloud, useSpeechSupport, useSpeechToText, useVoicePrefs } from "../d/voice/use-speech";
+
 type Message = Schemas["MessageOut"] & { pending?: boolean };
 type ChatMeta = Pick<
   Schemas["ChatResponse"],
@@ -47,6 +50,16 @@ function ChatScreen() {
   const [research, setResearch] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
 
+  // Voice (Web Speech API in the browser; buttons are hidden where unsupported).
+  const speech = useSpeechSupport();
+  const voice = useVoicePrefs();
+  const mic = useSpeechToText(voice.pref.recognition_lang as VoiceLang, (text) =>
+    setDraft((d) => appendTranscript(d, text)),
+  );
+  const reader = useReadAloud();
+  const readAloud = (m: Message) =>
+    reader.speak(String(m.id), m.content, { rate: voice.pref.rate, lang: voice.pref.recognition_lang });
+
   const messages: Message[] = [...(history.data ?? []), ...sent];
   // Scroll only the message list (scrollIntoView would also scroll the page itself).
   useEffect(() => {
@@ -55,6 +68,7 @@ function ChatScreen() {
   }, [messages.length]);
 
   function openConversation(id: number | null) {
+    reader.stop();
     setSent([]);
     setMeta(null);
     setError("");
@@ -65,6 +79,7 @@ function ChatScreen() {
     event?.preventDefault();
     const text = draft.trim();
     if (!text || busy) return;
+    if (mic.listening) mic.stop();
     setBusy(true);
     setError("");
     setDraft("");
@@ -90,6 +105,7 @@ function ChatScreen() {
         }),
       );
       setMeta(reply);
+      if (voice.pref.speak_replies && speech.canSpeak) readAloud(reply.assistant_message);
       setSent((s) => [...s.filter((m) => m !== optimistic), reply.user_message, reply.assistant_message]);
       if (reply.conversation_id !== conversationId) {
         router.replace(`/chat?c=${reply.conversation_id}`);
@@ -204,6 +220,15 @@ function ChatScreen() {
                       <Markdown>{m.content}</Markdown>
                       <div className="mt-1 flex flex-wrap gap-x-3 text-[11px] text-muted">
                         {m.department_id && <span>{departmentName(m.department_id)}</span>}
+                        {speech.canSpeak && (
+                          <button
+                            type="button"
+                            className="text-accent hover:underline"
+                            onClick={() => (reader.speakingId === String(m.id) ? reader.stop() : readAloud(m))}
+                          >
+                            {reader.speakingId === String(m.id) ? "■ Stop reading" : "🔊 Read aloud"}
+                          </button>
+                        )}
                         {m.research_report_id && (
                           <Link href={`/research?r=${m.research_report_id}`} className="text-accent hover:underline">
                             Sources &amp; claims →
@@ -231,12 +256,27 @@ function ChatScreen() {
               aria-label="Message"
               rows={1}
               maxLength={10000}
-              placeholder="Message MY SOUL AI…"
+              placeholder={mic.listening ? mic.interim || "Listening…" : "Message MY SOUL AI…"}
               className={cx(inputClass, "max-h-40 min-h-10 resize-none")}
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={onKeyDown}
             />
+            {speech.canListen && (
+              <button
+                type="button"
+                aria-pressed={mic.listening}
+                aria-label={mic.listening ? "Stop voice input" : "Speak your message"}
+                title={mic.listening ? "Stop listening" : "Speak your message"}
+                onClick={mic.listening ? mic.stop : mic.start}
+                className={cx(
+                  "shrink-0 rounded-lg border px-2.5 py-2 text-sm",
+                  mic.listening ? "animate-pulse border-accent bg-accent-soft text-accent" : "border-border text-muted",
+                )}
+              >
+                {mic.listening ? "■" : "🎤"}
+              </button>
+            )}
             <button
               type="button"
               aria-pressed={research}
@@ -254,7 +294,7 @@ function ChatScreen() {
             </Button>
           </div>
           <div className="mx-auto max-w-3xl">
-            <ErrorText>{error || history.error}</ErrorText>
+            <ErrorText>{error || history.error || mic.error}</ErrorText>
           </div>
         </form>
       </section>

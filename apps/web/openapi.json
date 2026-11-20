@@ -335,6 +335,45 @@
     "title": "ConversationOut",
     "type": "object"
    },
+   "DeleteEverythingIn": {
+    "additionalProperties": false,
+    "properties": {
+     "confirm": {
+      "const": "DELETE MY DATA",
+      "title": "Confirm",
+      "type": "string"
+     }
+    },
+    "required": [
+     "confirm"
+    ],
+    "title": "DeleteEverythingIn",
+    "type": "object"
+   },
+   "DeleteEverythingOut": {
+    "properties": {
+     "deleted": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Deleted",
+      "type": "object"
+     },
+     "kept": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Kept",
+      "type": "array"
+     }
+    },
+    "required": [
+     "deleted",
+     "kept"
+    ],
+    "title": "DeleteEverythingOut",
+    "type": "object"
+   },
    "DepartmentOut": {
     "properties": {
      "description": {
@@ -410,6 +449,201 @@
     "title": "HTTPValidationError",
     "type": "object"
    },
+   "ItemCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "body": {
+      "default": "",
+      "maxLength": 20000,
+      "title": "Body",
+      "type": "string"
+     },
+     "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+     },
+     "due_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due At"
+     },
+     "kind": {
+      "maxLength": 40,
+      "title": "Kind",
+      "type": "string"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "maxLength": 30,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status"
+     },
+     "title": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "title"
+    ],
+    "title": "ItemCreate",
+    "type": "object"
+   },
+   "ItemOut": {
+    "properties": {
+     "body": {
+      "title": "Body",
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+     },
+     "department_id": {
+      "title": "Department Id",
+      "type": "string"
+     },
+     "due_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due At"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "department_id",
+     "kind",
+     "title",
+     "body",
+     "data",
+     "status",
+     "due_at",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "ItemOut",
+    "type": "object"
+   },
+   "ItemUpdate": {
+    "additionalProperties": false,
+    "description": "Partial edit; `kind` cannot change. Send due_at: null to clear it.",
+    "properties": {
+     "body": {
+      "anyOf": [
+       {
+        "maxLength": 20000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Body"
+     },
+     "data": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Data"
+     },
+     "due_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due At"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "maxLength": 30,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status"
+     },
+     "title": {
+      "anyOf": [
+       {
+        "maxLength": 300,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     }
+    },
+    "title": "ItemUpdate",
+    "type": "object"
+   },
    "LoginIn": {
     "properties": {
      "email": {
@@ -430,6 +664,42 @@
      "password"
     ],
     "title": "LoginIn",
+    "type": "object"
+   },
+   "LoginSessionOut": {
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "current": {
+      "title": "Current",
+      "type": "boolean"
+     },
+     "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "last_seen_at": {
+      "format": "date-time",
+      "title": "Last Seen At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "created_at",
+     "last_seen_at",
+     "expires_at",
+     "current"
+    ],
+    "title": "LoginSessionOut",
     "type": "object"
    },
    "MemoryCreate": {
@@ -939,6 +1209,55 @@
     "title": "RevisionIn",
     "type": "object"
    },
+   "SecurityOverviewOut": {
+    "properties": {
+     "active_sessions": {
+      "title": "Active Sessions",
+      "type": "integer"
+     },
+     "ai_routing": {
+      "title": "Ai Routing",
+      "type": "boolean"
+     },
+     "counts": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Counts",
+      "type": "object"
+     },
+     "pending_approvals": {
+      "title": "Pending Approvals",
+      "type": "integer"
+     },
+     "share_memories_with_ai": {
+      "title": "Share Memories With Ai",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "counts",
+     "share_memories_with_ai",
+     "ai_routing",
+     "pending_approvals",
+     "active_sessions"
+    ],
+    "title": "SecurityOverviewOut",
+    "type": "object"
+   },
+   "SessionsRevokedOut": {
+    "properties": {
+     "revoked": {
+      "title": "Revoked",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "revoked"
+    ],
+    "title": "SessionsRevokedOut",
+    "type": "object"
+   },
    "SourceIn": {
     "properties": {
      "content": {
@@ -1114,6 +1433,83 @@
      "type"
     ],
     "title": "ValidationError",
+    "type": "object"
+   },
+   "VoicePref": {
+    "additionalProperties": false,
+    "properties": {
+     "rate": {
+      "default": 1.0,
+      "maximum": 2.0,
+      "minimum": 0.5,
+      "title": "Rate",
+      "type": "number"
+     },
+     "recognition_lang": {
+      "default": "en-IN",
+      "enum": [
+       "en-IN",
+       "hi-IN",
+       "en-US"
+      ],
+      "title": "Recognition Lang",
+      "type": "string"
+     },
+     "speak_replies": {
+      "default": false,
+      "title": "Speak Replies",
+      "type": "boolean"
+     }
+    },
+    "title": "VoicePref",
+    "type": "object"
+   },
+   "VoicePrefOut": {
+    "additionalProperties": false,
+    "properties": {
+     "item_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Item Id"
+     },
+     "rate": {
+      "default": 1.0,
+      "maximum": 2.0,
+      "minimum": 0.5,
+      "title": "Rate",
+      "type": "number"
+     },
+     "recognition_lang": {
+      "default": "en-IN",
+      "enum": [
+       "en-IN",
+       "hi-IN",
+       "en-US"
+      ],
+      "title": "Recognition Lang",
+      "type": "string"
+     },
+     "saved": {
+      "title": "Saved",
+      "type": "boolean"
+     },
+     "speak_replies": {
+      "default": false,
+      "title": "Speak Replies",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "saved",
+     "item_id"
+    ],
+    "title": "VoicePrefOut",
     "type": "object"
    },
    "WithSources": {
@@ -1666,6 +2062,478 @@
     "summary": "List Messages",
     "tags": [
      "conversations"
+    ]
+   }
+  },
+  "/api/d/security/delete-everything": {
+   "post": {
+    "operationId": "delete_everything_route_api_d_security_delete_everything_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DeleteEverythingIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DeleteEverythingOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Everything Route",
+    "tags": [
+     "security"
+    ]
+   }
+  },
+  "/api/d/security/export": {
+   "get": {
+    "operationId": "export_data_api_d_security_export_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "All of the owner's data as a JSON file download"
+     }
+    },
+    "summary": "Export Data",
+    "tags": [
+     "security"
+    ]
+   }
+  },
+  "/api/d/security/overview": {
+   "get": {
+    "operationId": "overview_api_d_security_overview_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SecurityOverviewOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Overview",
+    "tags": [
+     "security"
+    ]
+   }
+  },
+  "/api/d/security/sessions": {
+   "get": {
+    "description": "Signed-in devices. `current` marks the one making this request.",
+    "operationId": "list_sessions_api_d_security_sessions_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/LoginSessionOut"
+         },
+         "title": "Response List Sessions Api D Security Sessions Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Sessions",
+    "tags": [
+     "security"
+    ]
+   }
+  },
+  "/api/d/security/sessions/revoke-others": {
+   "post": {
+    "description": "Sign out every device except this one.",
+    "operationId": "revoke_other_sessions_api_d_security_sessions_revoke_others_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionsRevokedOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Revoke Other Sessions",
+    "tags": [
+     "security"
+    ]
+   }
+  },
+  "/api/d/security/sessions/{session_id}": {
+   "delete": {
+    "description": "Sign one device out (only the owner's own sessions).",
+    "operationId": "revoke_session_api_d_security_sessions__session_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Revoke Session",
+    "tags": [
+     "security"
+    ]
+   }
+  },
+  "/api/d/voice/items": {
+   "get": {
+    "operationId": "voice_list_items_api_d_voice_items_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "kind",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ItemOut"
+         },
+         "title": "Response Voice List Items Api D Voice Items Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Voice List Items",
+    "tags": [
+     "voice"
+    ]
+   },
+   "post": {
+    "operationId": "voice_create_item_api_d_voice_items_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Voice Create Item",
+    "tags": [
+     "voice"
+    ]
+   }
+  },
+  "/api/d/voice/items/{item_id}": {
+   "delete": {
+    "operationId": "voice_delete_item_api_d_voice_items__item_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Voice Delete Item",
+    "tags": [
+     "voice"
+    ]
+   },
+   "get": {
+    "operationId": "voice_get_item_api_d_voice_items__item_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Voice Get Item",
+    "tags": [
+     "voice"
+    ]
+   },
+   "patch": {
+    "operationId": "voice_update_item_api_d_voice_items__item_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Voice Update Item",
+    "tags": [
+     "voice"
+    ]
+   }
+  },
+  "/api/d/voice/preferences": {
+   "get": {
+    "description": "The stored voice preference, or the defaults when none is saved.",
+    "operationId": "get_preferences_api_d_voice_preferences_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VoicePrefOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Preferences",
+    "tags": [
+     "voice"
+    ]
+   },
+   "put": {
+    "description": "Create or replace the single voice preference record.",
+    "operationId": "save_preferences_api_d_voice_preferences_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VoicePref"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VoicePrefOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Save Preferences",
+    "tags": [
+     "voice"
     ]
    }
   },
