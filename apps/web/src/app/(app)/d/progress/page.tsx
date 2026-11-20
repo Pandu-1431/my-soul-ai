@@ -30,14 +30,16 @@ function GoalRow({ goal, onChanged }: { goal: GoalSummary; onChanged: () => void
   const [busy, setBusy] = useState(false);
   const unit = goal.unit ? ` ${goal.unit}` : "";
 
-  async function run(action: () => Promise<unknown>, fallback: string) {
+  async function run(action: () => Promise<unknown>, fallback: string): Promise<boolean> {
     setBusy(true);
     setError("");
     try {
       await action();
       onChanged();
+      return true;
     } catch (err) {
       setError(message(err, fallback));
+      return false;
     } finally {
       setBusy(false);
     }
@@ -50,8 +52,11 @@ function GoalRow({ goal, onChanged }: { goal: GoalSummary; onChanged: () => void
       setError("Enter a number of 0 or more");
       return;
     }
-    await run(() => progress.call("POST", `/goals/${goal.id}/check-in`, { value: amount, date: day || indiaToday() }), "Could not save");
-    setValue("");
+    const saved = await run(
+      () => progress.call("POST", `/goals/${goal.id}/check-in`, { value: amount, date: day || indiaToday() }),
+      "Could not save",
+    );
+    if (saved) setValue("");
   }
 
   return (

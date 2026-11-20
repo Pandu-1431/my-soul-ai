@@ -44,13 +44,16 @@ function PriorityBadge({ priority }: { priority: Priority }) {
 function useAction(reload: () => void) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  async function run(action: () => Promise<unknown>, fallback: string) {
+  /** True when the action succeeded (forms keep what was typed when it fails). */
+  async function run(action: () => Promise<unknown>, fallback: string): Promise<boolean> {
     setBusy(true);
     setError("");
     try {
       await action();
+      return true;
     } catch (err) {
       setError(message(err, fallback));
+      return false;
     } finally {
       setBusy(false);
       reload();
@@ -166,7 +169,7 @@ function PlanCard() {
   );
 }
 
-function TaskForm({ onAdd }: { onAdd: (title: string, data: TaskData, due: string | null) => Promise<void> }) {
+function TaskForm({ onAdd }: { onAdd: (title: string, data: TaskData, due: string | null) => Promise<boolean> }) {
   const [title, setTitle] = useState("");
   const [priority, setPriority] = useState<Priority>("medium");
   const [day, setDay] = useState("");
@@ -175,7 +178,7 @@ function TaskForm({ onAdd }: { onAdd: (title: string, data: TaskData, due: strin
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    await onAdd(title, { priority, tags: parseTags(tags) }, indiaIso(day, time));
+    if (!(await onAdd(title, { priority, tags: parseTags(tags) }, indiaIso(day, time)))) return;
     setTitle("");
     setTags("");
     setDay("");
@@ -288,11 +291,11 @@ function HabitsCard({
 
   async function add(event: FormEvent) {
     event.preventDefault();
-    await action.run(
+    const added = await action.run(
       () => daily.create<HabitData>({ kind: "habit", title, data: { target_per_week: target, checkins: [] } }),
       "Could not add the habit",
     );
-    setTitle("");
+    if (added) setTitle("");
   }
 
   return (
@@ -368,11 +371,11 @@ function RemindersCard({ items, reload }: { items: DeptItem[]; reload: () => voi
 
   async function add(event: FormEvent) {
     event.preventDefault();
-    await action.run(
+    const added = await action.run(
       () => daily.create({ kind: "reminder", title, data: {}, due_at: indiaIso(day, time) }),
       "Could not add the reminder",
     );
-    setTitle("");
+    if (added) setTitle("");
   }
 
   return (

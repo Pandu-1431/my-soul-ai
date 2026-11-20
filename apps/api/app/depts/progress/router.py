@@ -2,10 +2,13 @@
 
 from collections import defaultdict
 from datetime import date
+from typing import Annotated, Any
 
-from fastapi import HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.routing import APIRoute
+from pydantic import ValidationError
 from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 from app.deps import CurrentUser, DbSession
 from app.depts import kit
@@ -22,22 +25,84 @@ from app.depts.progress.schemas import (
     ProgressWeeklyStudy,
     StudyLog,
 )
-from app.models import DepartmentItem, UpscPractice
+from app.models import DepartmentItem, UpscPractice, User
 
 DEPARTMENT = "progress"
+PREFIX = f"/api/d/{DEPARTMENT}"
 SCAN_LIMIT = 5000
 
-router = kit.items_router(DEPARTMENT, {"goal": Goal, "checkin": Checkin, "study_log": StudyLog})
+items = kit.items_router(DEPARTMENT, {"goal": Goal, "checkin": Checkin, "study_log": StudyLog})
 
 # Replace the kit's generic delete with one that also removes a goal's check-ins, so
 # deleting a goal never leaves orphaned check-ins behind (same path, name and status).
 DELETE_NAME = f"{DEPARTMENT}_delete_item"
-router.routes[:] = [
-    r for r in router.routes if not (isinstance(r, APIRoute) and r.name == DELETE_NAME)
+items.routes[:] = [
+    r for r in items.routes if not (isinstance(r, APIRoute) and r.name == DELETE_NAME)
 ]
 
 
-@router.delete("/items/{item_id}", status_code=status.HTTP_204_NO_CONTENT, name=DELETE_NAME)
+def _own_goal(session: Session, user: User, goal_id: int) -> bool:
+    goal = session.scalar(
+        select(DepartmentItem.id).where(
+            DepartmentItem.id == goal_id,
+            DepartmentItem.user_id == user.id,
+            DepartmentItem.department_id == DEPARTMENT,
+            DepartmentItem.kind == "goal",
+        )
+    )
+    return goal is not None
+
+
+def _check_checkin(session: Session, user: User, data: Any, previous: Any) -> None:
+    """A check-in's goal_id must be one of this user's goals. Invalid data is left for
+    the kit's own 422; an unchanged goal_id on an edit is not checked again."""
+    if not isinstance(data, dict):
+        return
+    try:
+        parsed = Checkin.model_validate(data)
+    except ValidationError:
+        return
+    if isinstance(previous, dict) and parsed.goal_id == previous.get("goal_id"):
+        return
+    if not _own_goal(session, user, parsed.goal_id):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "goal_id: no such goal")
+
+
+async def _json_body(request: Request) -> Any:
+    if request.method not in {"POST", "PATCH"}:
+        return None
+    try:
+        return await request.json()  # cached by Starlette; the endpoint parses it again
+    except ValueError:
+        return None
+
+
+def _guard(
+    request: Request,
+    body: Annotated[Any, Depends(_json_body)],
+    session: DbSession,
+    user: CurrentUser,
+) -> None:
+    """Runs before the kit's item endpoints: check-ins may only point at own goals."""
+    if not isinstance(body, dict):
+        return
+    path = getattr(request.scope.get("route"), "path", "")
+    if path == f"{PREFIX}/items" and request.method == "POST":
+        if body.get("kind") == "checkin":
+            _check_checkin(session, user, body.get("data"), None)
+    elif path == f"{PREFIX}/items/{{item_id}}" and request.method == "PATCH":
+        if not isinstance(body.get("data"), dict):
+            return
+        try:
+            item_id = int(request.path_params["item_id"])
+        except (KeyError, ValueError):
+            return
+        item = kit.get_item(session, user, DEPARTMENT, item_id)
+        if item.kind == "checkin":
+            _check_checkin(session, user, {**item.data, **body["data"]}, item.data)
+
+
+@items.delete("/items/{item_id}", status_code=status.HTTP_204_NO_CONTENT, name=DELETE_NAME)
 def delete_item(item_id: int, session: DbSession, user: CurrentUser) -> None:
     """Delete one record; deleting a goal also deletes the owner's check-ins for it."""
     item = kit.get_item(session, user, DEPARTMENT, item_id)
@@ -65,7 +130,7 @@ def _day(value: object) -> date | None:
     return None
 
 
-@router.post("/goals/{goal_id}/check-in", status_code=status.HTTP_201_CREATED)
+@items.post("/goals/{goal_id}/check-in", status_code=status.HTTP_201_CREATED)
 def goal_check_in(
     goal_id: int, body: ProgressGoalCheckinIn, session: DbSession, user: CurrentUser
 ) -> kit.ItemOut:
@@ -92,7 +157,7 @@ def goal_check_in(
     return kit.ItemOut.model_validate(item)
 
 
-@router.get("/goals/summary")
+@items.get("/goals/summary")
 def goals_summary(session: DbSession, user: CurrentUser) -> list[ProgressGoalSummary]:
     """Every goal that is not archived, with progress and the pace needed to finish."""
     on = logic.today()
@@ -136,7 +201,7 @@ def goals_summary(session: DbSession, user: CurrentUser) -> list[ProgressGoalSum
     return summaries
 
 
-@router.get("/study/weekly")
+@items.get("/study/weekly")
 def study_weekly(session: DbSession, user: CurrentUser) -> ProgressWeeklyStudy:
     """Study minutes for the last 7 days (India time), plus the owner's UPSC practice
     attempts in the same window (read-only)."""
@@ -184,3 +249,7 @@ def study_weekly(session: DbSession, user: CurrentUser) -> ProgressWeeklyStudy:
         subjects=[ProgressSubjectMinutes(subject=s, minutes=m) for s, m in subjects],
         upsc=upsc,
     )
+
+
+router = APIRouter(dependencies=[Depends(_guard)])
+router.include_router(items)

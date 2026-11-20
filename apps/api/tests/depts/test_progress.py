@@ -203,7 +203,9 @@ def check_in(client: TestClient, goal_id: int, **body: Any) -> dict[str, Any]:
     return result
 
 
-def test_goals_summary(client: TestClient, db: Session, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_goals_summary(
+    client: TestClient, db: Session, owner: User, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setattr(logic, "today", lambda: date(2026, 11, 14))
     pages = make_goal(client, db, "Pages", {"target": 100, "unit": "pages", "deadline": DAY})
     km = make_goal(client, db, "Run", {"target": 10, "unit": "km"})
@@ -218,7 +220,13 @@ def test_goals_summary(client: TestClient, db: Session, monkeypatch: pytest.Monk
     # Ignored: an archived check-in, and one pointing at a goal that does not exist.
     data = {"goal_id": pages, "value": 100, "date": "2026-11-12"}
     create(client, kind="checkin", title="mistake", data=data, status="archived")
-    create(client, kind="checkin", title="orphan", data={**data, "goal_id": 99_999_999})
+    orphan = {**data, "goal_id": 99_999_999}  # the API refuses these; older rows may exist
+    db.add(
+        DepartmentItem(
+            user_id=owner.id, department_id="progress", kind="checkin", title="o", data=orphan
+        )
+    )
+    db.flush()
 
     rows = client.get(f"{BASE}/goals/summary").json()
     assert [r["title"] for r in rows] == ["Pages", "Run"]
@@ -262,6 +270,38 @@ def test_goal_check_in_only_for_own_goals(client: TestClient, db: Session) -> No
     assert status_of(goal["id"], {"value": 1, "extra": True}) == 422
     assert status_of(goal["id"], {"value": 1, "date": "2026-02-30"}) == 422
     assert status_of(goal["id"], {"value": 0}) == 201  # zero progress is allowed
+
+
+def test_generic_checkins_must_point_at_own_goals(client: TestClient, db: Session) -> None:
+    theirs = DepartmentItem(
+        user_id=stranger(db).id,
+        department_id="progress",
+        kind="goal",
+        title="Theirs",
+        data={"target": 5, "unit": "", "deadline": None},
+    )
+    db.add(theirs)
+    db.flush()
+    mine = create(client, kind="goal", title="Mine", data={"target": 5})
+    other = create(client, kind="goal", title="Other", data={"target": 5})
+    log = create(
+        client, kind="study_log", title="x", data={"minutes": 5, "subject": "a", "date": DAY}
+    )
+
+    def post(goal_id: Any) -> int:
+        data = {"goal_id": goal_id, "value": 1, "date": DAY}
+        body = {"kind": "checkin", "title": "c", "data": data}
+        return client.post(f"{BASE}/items", json=body).status_code
+
+    assert [post(theirs.id), post(99_999_999), post(log["id"]), post(str(theirs.id))] == [422] * 4
+    assert post(mine["id"]) == 201
+
+    [checkin] = client.get(f"{BASE}/items", params={"kind": "checkin"}).json()
+    path = f"{BASE}/items/{checkin['id']}"
+    assert client.patch(path, json={"data": {"goal_id": theirs.id}}).status_code == 422
+    assert client.patch(path, json={"data": {"value": 3}}).status_code == 200
+    assert client.patch(path, json={"data": {"goal_id": other["id"]}}).status_code == 200
+    assert client.get(path).json()["data"]["goal_id"] == other["id"]
 
 
 def test_goal_created_today_without_check_ins_is_on_track(
