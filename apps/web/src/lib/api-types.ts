@@ -176,6 +176,222 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/daily_life/habits/{item_id}/check-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check In
+         * @description Record today (India time). Checking in twice on the same day counts once.
+         */
+        post: operations["check_in_api_d_daily_life_habits__item_id__check_in_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/daily_life/habits/streaks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Habit Streaks */
+        get: operations["habit_streaks_api_d_daily_life_habits_streaks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/daily_life/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Daily Life List Items */
+        get: operations["daily_life_list_items_api_d_daily_life_items_get"];
+        put?: never;
+        /** Daily Life Create Item */
+        post: operations["daily_life_create_item_api_d_daily_life_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/daily_life/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Daily Life Get Item */
+        get: operations["daily_life_get_item_api_d_daily_life_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Daily Life Delete Item */
+        delete: operations["daily_life_delete_item_api_d_daily_life_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Daily Life Update Item */
+        patch: operations["daily_life_update_item_api_d_daily_life_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/daily_life/plan-day": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Plan Day
+         * @description Order today's open tasks (due today or overdue). Uses the AI when it is connected
+         *     and answers with a complete, valid order; otherwise a deterministic order.
+         */
+        post: operations["plan_day_api_d_daily_life_plan_day_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/daily_life/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Today Panel
+         * @description Open tasks due today or overdue, reminders due today, habits not checked in today.
+         */
+        get: operations["today_panel_api_d_daily_life_today_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/progress/goals/{goal_id}/check-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Goal Check In
+         * @description Record progress on one of the owner's goals (date defaults to today, India time).
+         */
+        post: operations["goal_check_in_api_d_progress_goals__goal_id__check_in_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/progress/goals/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Goals Summary
+         * @description Every goal that is not archived, with progress and the pace needed to finish.
+         */
+        get: operations["goals_summary_api_d_progress_goals_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/progress/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Progress List Items */
+        get: operations["progress_list_items_api_d_progress_items_get"];
+        put?: never;
+        /** Progress Create Item */
+        post: operations["progress_create_item_api_d_progress_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/progress/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Progress Get Item */
+        get: operations["progress_get_item_api_d_progress_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Progress Delete Item
+         * @description Delete one record; deleting a goal also deletes the owner's check-ins for it.
+         */
+        delete: operations["progress_delete_item_api_d_progress_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Progress Update Item */
+        patch: operations["progress_update_item_api_d_progress_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/progress/study/weekly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Study Weekly
+         * @description Study minutes for the last 7 days (India time), plus the owner's UPSC practice
+         *     attempts in the same window (read-only).
+         */
+        get: operations["study_weekly_api_d_progress_study_weekly_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/departments": {
         parameters: {
             query?: never;
@@ -660,6 +876,112 @@ export interface components {
              */
             updated_at: string;
         };
+        /** DailyHabitStreak */
+        DailyHabitStreak: {
+            /** Checked In Today */
+            checked_in_today: boolean;
+            /** Current Streak */
+            current_streak: number;
+            /** Id */
+            id: number;
+            /** Last Checkin */
+            last_checkin: string | null;
+            /** Target Met */
+            target_met: boolean;
+            /** Target Per Week */
+            target_per_week: number;
+            /** This Week */
+            this_week: number;
+            /** Title */
+            title: string;
+            /**
+             * Week End
+             * Format: date
+             */
+            week_end: string;
+            /**
+             * Week Start
+             * Format: date
+             */
+            week_start: string;
+        };
+        /** DailyPlanOut */
+        DailyPlanOut: {
+            /** Ai */
+            ai: boolean;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Steps */
+            steps: components["schemas"]["DailyPlanStep"][];
+            /** Summary */
+            summary: string;
+        };
+        /** DailyPlanStep */
+        DailyPlanStep: {
+            /** Due At */
+            due_at: string | null;
+            /**
+             * Priority
+             * @enum {string}
+             */
+            priority: "low" | "medium" | "high";
+            /** Task Id */
+            task_id: number;
+            /** Title */
+            title: string;
+        };
+        /** DailyTodayOut */
+        DailyTodayOut: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Habits */
+            habits: components["schemas"]["DailyHabitStreak"][];
+            /** Reminders */
+            reminders: components["schemas"]["DailyTodayReminder"][];
+            /** Tasks */
+            tasks: components["schemas"]["DailyTodayTask"][];
+        };
+        /** DailyTodayReminder */
+        DailyTodayReminder: {
+            /** Body */
+            body: string;
+            /**
+             * Due At
+             * Format: date-time
+             */
+            due_at: string;
+            /** Id */
+            id: number;
+            /** Title */
+            title: string;
+        };
+        /** DailyTodayTask */
+        DailyTodayTask: {
+            /**
+             * Due At
+             * Format: date-time
+             */
+            due_at: string;
+            /** Id */
+            id: number;
+            /** Overdue */
+            overdue: boolean;
+            /**
+             * Priority
+             * @enum {string}
+             */
+            priority: "low" | "medium" | "high";
+            /** Tags */
+            tags: string[];
+            /** Title */
+            title: string;
+        };
         /** DepartmentOut */
         DepartmentOut: {
             /** Description */
@@ -690,6 +1012,75 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** ItemCreate */
+        ItemCreate: {
+            /**
+             * Body
+             * @default
+             */
+            body?: string;
+            /** Data */
+            data?: {
+                [key: string]: unknown;
+            };
+            /** Due At */
+            due_at?: string | null;
+            /** Kind */
+            kind: string;
+            /** Status */
+            status?: string | null;
+            /** Title */
+            title: string;
+        };
+        /** ItemOut */
+        ItemOut: {
+            /** Body */
+            body: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Data */
+            data: {
+                [key: string]: unknown;
+            };
+            /** Department Id */
+            department_id: string;
+            /** Due At */
+            due_at: string | null;
+            /** Id */
+            id: number;
+            /** Kind */
+            kind: string;
+            /** Status */
+            status: string;
+            /** Title */
+            title: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /**
+         * ItemUpdate
+         * @description Partial edit; `kind` cannot change. Send due_at: null to clear it.
+         */
+        ItemUpdate: {
+            /** Body */
+            body?: string | null;
+            /** Data */
+            data?: {
+                [key: string]: unknown;
+            } | null;
+            /** Due At */
+            due_at?: string | null;
+            /** Status */
+            status?: string | null;
+            /** Title */
+            title?: string | null;
         };
         /** LoginIn */
         LoginIn: {
@@ -833,6 +1224,118 @@ export interface components {
             subject: string;
             /** Topic */
             topic: string;
+        };
+        /** ProgressGoalCheckinIn */
+        ProgressGoalCheckinIn: {
+            /** Date */
+            date?: string | null;
+            /**
+             * Note
+             * @default
+             */
+            note?: string;
+            /** Value */
+            value: number;
+        };
+        /** ProgressGoalSummary */
+        ProgressGoalSummary: {
+            /** Checkins */
+            checkins: number;
+            /** Complete */
+            complete: boolean;
+            /** Days Left */
+            days_left: number | null;
+            /** Deadline */
+            deadline: string | null;
+            /** Display Percent */
+            display_percent: number;
+            /** Expected By Today */
+            expected_by_today: number | null;
+            /** Id */
+            id: number;
+            /** On Track */
+            on_track: boolean;
+            /** Percent */
+            percent: number;
+            /** Remaining */
+            remaining: number;
+            /** Required Per Day */
+            required_per_day: number | null;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /** Target */
+            target: number;
+            /** Title */
+            title: string;
+            /** Total */
+            total: number;
+            /** Unit */
+            unit: string;
+        };
+        /** ProgressStudyDay */
+        ProgressStudyDay: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Minutes */
+            minutes: number;
+            /** Upsc Attempts */
+            upsc_attempts: number;
+        };
+        /** ProgressSubjectMinutes */
+        ProgressSubjectMinutes: {
+            /** Minutes */
+            minutes: number;
+            /** Subject */
+            subject: string;
+        };
+        /** ProgressUpscSubject */
+        ProgressUpscSubject: {
+            /** Attempts */
+            attempts: number;
+            /** Subject */
+            subject: string;
+        };
+        /**
+         * ProgressUpscWindow
+         * @description The owner's UPSC practice attempts in the window, read-only from upsc_practice.
+         */
+        ProgressUpscWindow: {
+            /** Accuracy Percent */
+            accuracy_percent: number | null;
+            /** Attempts */
+            attempts: number;
+            /** Subjects */
+            subjects: components["schemas"]["ProgressUpscSubject"][];
+            /** Total Max Score */
+            total_max_score: number;
+            /** Total Score */
+            total_score: number;
+        };
+        /** ProgressWeeklyStudy */
+        ProgressWeeklyStudy: {
+            /** Days */
+            days: components["schemas"]["ProgressStudyDay"][];
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /** Subjects */
+            subjects: components["schemas"]["ProgressSubjectMinutes"][];
+            /** Total Minutes */
+            total_minutes: number;
+            upsc: components["schemas"]["ProgressUpscWindow"];
         };
         /** ProposeIn */
         ProposeIn: {
@@ -1317,6 +1820,494 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_in_api_d_daily_life_habits__item_id__check_in_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyHabitStreak"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    habit_streaks_api_d_daily_life_habits_streaks_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyHabitStreak"][];
+                };
+            };
+        };
+    };
+    daily_life_list_items_api_d_daily_life_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    daily_life_create_item_api_d_daily_life_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    daily_life_get_item_api_d_daily_life_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    daily_life_delete_item_api_d_daily_life_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    daily_life_update_item_api_d_daily_life_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    plan_day_api_d_daily_life_plan_day_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyPlanOut"];
+                };
+            };
+        };
+    };
+    today_panel_api_d_daily_life_today_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyTodayOut"];
+                };
+            };
+        };
+    };
+    goal_check_in_api_d_progress_goals__goal_id__check_in_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                goal_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProgressGoalCheckinIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    goals_summary_api_d_progress_goals_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgressGoalSummary"][];
+                };
+            };
+        };
+    };
+    progress_list_items_api_d_progress_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    progress_create_item_api_d_progress_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    progress_get_item_api_d_progress_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    progress_delete_item_api_d_progress_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    progress_update_item_api_d_progress_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    study_weekly_api_d_progress_study_weekly_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgressWeeklyStudy"];
                 };
             };
         };
