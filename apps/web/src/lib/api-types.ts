@@ -176,6 +176,225 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/f9/invoices/{invoice_id}/totals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 Invoice Totals */
+        get: operations["f9_invoice_totals_api_d_f9_invoices__invoice_id__totals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 List Items */
+        get: operations["f9_list_items_api_d_f9_items_get"];
+        put?: never;
+        /** F9 Create Item */
+        post: operations["f9_create_item_api_d_f9_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 Get Item */
+        get: operations["f9_get_item_api_d_f9_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** F9 Delete Item */
+        delete: operations["f9_delete_item_api_d_f9_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** F9 Update Item */
+        patch: operations["f9_update_item_api_d_f9_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/f9/projects/{project_id}/board": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 Project Board */
+        get: operations["f9_project_board_api_d_f9_projects__project_id__board_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 Summary */
+        get: operations["f9_summary_api_d_f9_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/csr/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ngo Csr Draft
+         * @description Draft a CSR proposal (Markdown) and save it as a csr_proposal draft.
+         */
+        post: operations["ngo_csr_draft_api_d_ngo_csr_draft_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/events/{event_id}/assign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ngo Event Assign
+         * @description Add volunteers to an event (they must be yours and not already assigned).
+         */
+        post: operations["ngo_event_assign_api_d_ngo_events__event_id__assign_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/events/{event_id}/roster": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ngo Event Roster */
+        get: operations["ngo_event_roster_api_d_ngo_events__event_id__roster_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/events/{event_id}/unassign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ngo Event Unassign
+         * @description Remove volunteers from an event's roster (ids not on it are ignored).
+         */
+        post: operations["ngo_event_unassign_api_d_ngo_events__event_id__unassign_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ngo Impact */
+        get: operations["ngo_impact_api_d_ngo_impact_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ngo List Items */
+        get: operations["ngo_list_items_api_d_ngo_items_get"];
+        put?: never;
+        /** Ngo Create Item */
+        post: operations["ngo_create_item_api_d_ngo_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ngo Get Item */
+        get: operations["ngo_get_item_api_d_ngo_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /** Ngo Delete Item */
+        delete: operations["ngo_delete_item_api_d_ngo_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Ngo Update Item */
+        patch: operations["ngo_update_item_api_d_ngo_items__item_id__patch"];
+        trace?: never;
+    };
     "/api/departments": {
         parameters: {
             query?: never;
@@ -686,10 +905,147 @@ export interface components {
             /** Question */
             question: string;
         };
+        /** F9Board */
+        F9Board: {
+            client: components["schemas"]["ItemOut"] | null;
+            /** Doing */
+            doing: components["schemas"]["ItemOut"][];
+            /** Done */
+            done: components["schemas"]["ItemOut"][];
+            project: components["schemas"]["ItemOut"];
+            /** Todo */
+            todo: components["schemas"]["ItemOut"][];
+        };
+        /** F9InvoiceTotals */
+        F9InvoiceTotals: {
+            /** Invoice Id */
+            invoice_id: number;
+            /**
+             * Invoice Status
+             * @enum {string}
+             */
+            invoice_status: "draft" | "sent" | "paid";
+            /** Lines */
+            lines: components["schemas"]["F9LineTotal"][];
+            /** Number */
+            number: string;
+            /** Subtotal */
+            subtotal: string;
+            /** Tax */
+            tax: string;
+            /** Tax Percent */
+            tax_percent: string;
+            /** Total */
+            total: string;
+        };
+        /** F9LineTotal */
+        F9LineTotal: {
+            /** Amount */
+            amount: string;
+            /** Description */
+            description: string;
+            /** Quantity */
+            quantity: string;
+            /** Rate */
+            rate: string;
+        };
+        /** F9Summary */
+        F9Summary: {
+            /** Active Projects */
+            active_projects: number;
+            /**
+             * Month
+             * @description The India-time month used, e.g. 2026-11
+             */
+            month: string;
+            /**
+             * Outstanding
+             * @description Totals of invoices sent but not yet paid
+             */
+            outstanding: string;
+            /** Outstanding Invoices */
+            outstanding_invoices: number;
+            /** Paid Invoices This Month */
+            paid_invoices_this_month: number;
+            /**
+             * Paid This Month
+             * @description Totals of invoices paid this month (India)
+             */
+            paid_this_month: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** ItemCreate */
+        ItemCreate: {
+            /**
+             * Body
+             * @default
+             */
+            body?: string;
+            /** Data */
+            data?: {
+                [key: string]: unknown;
+            };
+            /** Due At */
+            due_at?: string | null;
+            /** Kind */
+            kind: string;
+            /** Status */
+            status?: string | null;
+            /** Title */
+            title: string;
+        };
+        /** ItemOut */
+        ItemOut: {
+            /** Body */
+            body: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Data */
+            data: {
+                [key: string]: unknown;
+            };
+            /** Department Id */
+            department_id: string;
+            /** Due At */
+            due_at: string | null;
+            /** Id */
+            id: number;
+            /** Kind */
+            kind: string;
+            /** Status */
+            status: string;
+            /** Title */
+            title: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /**
+         * ItemUpdate
+         * @description Partial edit; `kind` cannot change. Send due_at: null to clear it.
+         */
+        ItemUpdate: {
+            /** Body */
+            body?: string | null;
+            /** Data */
+            data?: {
+                [key: string]: unknown;
+            } | null;
+            /** Due At */
+            due_at?: string | null;
+            /** Status */
+            status?: string | null;
+            /** Title */
+            title?: string | null;
         };
         /** LoginIn */
         LoginIn: {
@@ -812,6 +1168,104 @@ export interface components {
             research_report_id?: number | null;
             /** Role */
             role: string;
+        };
+        /** NgoAssignIn */
+        NgoAssignIn: {
+            /** Volunteer Ids */
+            volunteer_ids: number[];
+        };
+        /** NgoCsrDraftIn */
+        NgoCsrDraftIn: {
+            /** Ask Amount */
+            ask_amount: number | string;
+            /** Company */
+            company: string;
+            /** Purpose */
+            purpose: string;
+        };
+        /** NgoCsrDraftOut */
+        NgoCsrDraftOut: {
+            proposal: components["schemas"]["ItemOut"];
+            /**
+             * Source
+             * @description ai: written by the connected AI; template_*: fill-in-the-blanks template because the AI is the mock provider or was unavailable
+             * @enum {string}
+             */
+            source: "ai" | "template_mock" | "template_unavailable";
+        };
+        /** NgoEventGap */
+        NgoEventGap: {
+            /** Assigned */
+            assigned: number;
+            /** Event Id */
+            event_id: number;
+            /** Location */
+            location: string;
+            /** Needed */
+            needed: number;
+            /** Shortfall */
+            shortfall: number;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /** Title */
+            title: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "beach_cleanup" | "blood_camp" | "awareness" | "other";
+        };
+        /** NgoImpact */
+        NgoImpact: {
+            /**
+             * Events Held
+             * @description Events whose start time is in the past
+             */
+            events_held: number;
+            /** Held By Type */
+            held_by_type: {
+                [key: string]: number;
+            };
+            /** Upcoming Events */
+            upcoming_events: number;
+            /**
+             * Upcoming With Shortfall
+             * @description Soonest first
+             */
+            upcoming_with_shortfall: components["schemas"]["NgoEventGap"][];
+            /**
+             * Volunteer Hours
+             * @description Sum of hours x assigned volunteers, past events
+             */
+            volunteer_hours: string;
+            /** Volunteers */
+            volunteers: number;
+        };
+        /** NgoRoster */
+        NgoRoster: {
+            /** Assigned */
+            assigned: number;
+            event: components["schemas"]["ItemOut"];
+            /** Needed */
+            needed: number;
+            /**
+             * Shortfall
+             * @description needed - assigned, never below 0
+             */
+            shortfall: number;
+            /**
+             * Surplus
+             * @description assigned - needed, never below 0
+             */
+            surplus: number;
+            /**
+             * Volunteers
+             * @description Assigned volunteers, in assignment order
+             */
+            volunteers: components["schemas"]["ItemOut"][];
         };
         /** PracticeIn */
         PracticeIn: {
@@ -1308,6 +1762,564 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MessageOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_invoice_totals_api_d_f9_invoices__invoice_id__totals_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoice_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9InvoiceTotals"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_list_items_api_d_f9_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_create_item_api_d_f9_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_get_item_api_d_f9_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_delete_item_api_d_f9_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_update_item_api_d_f9_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_project_board_api_d_f9_projects__project_id__board_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9Board"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_summary_api_d_f9_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9Summary"];
+                };
+            };
+        };
+    };
+    ngo_csr_draft_api_d_ngo_csr_draft_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NgoCsrDraftIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoCsrDraftOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_event_assign_api_d_ngo_events__event_id__assign_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NgoAssignIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoRoster"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_event_roster_api_d_ngo_events__event_id__roster_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoRoster"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_event_unassign_api_d_ngo_events__event_id__unassign_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NgoAssignIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoRoster"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_impact_api_d_ngo_impact_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoImpact"];
+                };
+            };
+        };
+    };
+    ngo_list_items_api_d_ngo_items_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_create_item_api_d_ngo_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_get_item_api_d_ngo_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_delete_item_api_d_ngo_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_update_item_api_d_ngo_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
                 };
             };
             /** @description Validation Error */

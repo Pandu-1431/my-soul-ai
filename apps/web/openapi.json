@@ -397,6 +397,178 @@
     "title": "Discovery",
     "type": "object"
    },
+   "F9Board": {
+    "properties": {
+     "client": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ItemOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "doing": {
+      "items": {
+       "$ref": "#/components/schemas/ItemOut"
+      },
+      "title": "Doing",
+      "type": "array"
+     },
+     "done": {
+      "items": {
+       "$ref": "#/components/schemas/ItemOut"
+      },
+      "title": "Done",
+      "type": "array"
+     },
+     "project": {
+      "$ref": "#/components/schemas/ItemOut"
+     },
+     "todo": {
+      "items": {
+       "$ref": "#/components/schemas/ItemOut"
+      },
+      "title": "Todo",
+      "type": "array"
+     }
+    },
+    "required": [
+     "project",
+     "client",
+     "todo",
+     "doing",
+     "done"
+    ],
+    "title": "F9Board",
+    "type": "object"
+   },
+   "F9InvoiceTotals": {
+    "properties": {
+     "invoice_id": {
+      "title": "Invoice Id",
+      "type": "integer"
+     },
+     "invoice_status": {
+      "enum": [
+       "draft",
+       "sent",
+       "paid"
+      ],
+      "title": "Invoice Status",
+      "type": "string"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/F9LineTotal"
+      },
+      "title": "Lines",
+      "type": "array"
+     },
+     "number": {
+      "title": "Number",
+      "type": "string"
+     },
+     "subtotal": {
+      "title": "Subtotal",
+      "type": "string"
+     },
+     "tax": {
+      "title": "Tax",
+      "type": "string"
+     },
+     "tax_percent": {
+      "title": "Tax Percent",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "string"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "number",
+     "invoice_status",
+     "lines",
+     "subtotal",
+     "tax_percent",
+     "tax",
+     "total"
+    ],
+    "title": "F9InvoiceTotals",
+    "type": "object"
+   },
+   "F9LineTotal": {
+    "properties": {
+     "amount": {
+      "title": "Amount",
+      "type": "string"
+     },
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "quantity": {
+      "title": "Quantity",
+      "type": "string"
+     },
+     "rate": {
+      "title": "Rate",
+      "type": "string"
+     }
+    },
+    "required": [
+     "description",
+     "quantity",
+     "rate",
+     "amount"
+    ],
+    "title": "F9LineTotal",
+    "type": "object"
+   },
+   "F9Summary": {
+    "properties": {
+     "active_projects": {
+      "title": "Active Projects",
+      "type": "integer"
+     },
+     "month": {
+      "description": "The India-time month used, e.g. 2026-11",
+      "title": "Month",
+      "type": "string"
+     },
+     "outstanding": {
+      "description": "Totals of invoices sent but not yet paid",
+      "title": "Outstanding",
+      "type": "string"
+     },
+     "outstanding_invoices": {
+      "title": "Outstanding Invoices",
+      "type": "integer"
+     },
+     "paid_invoices_this_month": {
+      "title": "Paid Invoices This Month",
+      "type": "integer"
+     },
+     "paid_this_month": {
+      "description": "Totals of invoices paid this month (India)",
+      "title": "Paid This Month",
+      "type": "string"
+     }
+    },
+    "required": [
+     "active_projects",
+     "outstanding",
+     "outstanding_invoices",
+     "paid_this_month",
+     "paid_invoices_this_month",
+     "month"
+    ],
+    "title": "F9Summary",
+    "type": "object"
+   },
    "HTTPValidationError": {
     "properties": {
      "detail": {
@@ -408,6 +580,201 @@
      }
     },
     "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "ItemCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "body": {
+      "default": "",
+      "maxLength": 20000,
+      "title": "Body",
+      "type": "string"
+     },
+     "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+     },
+     "due_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due At"
+     },
+     "kind": {
+      "maxLength": 40,
+      "title": "Kind",
+      "type": "string"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "maxLength": 30,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status"
+     },
+     "title": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "title"
+    ],
+    "title": "ItemCreate",
+    "type": "object"
+   },
+   "ItemOut": {
+    "properties": {
+     "body": {
+      "title": "Body",
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+     },
+     "department_id": {
+      "title": "Department Id",
+      "type": "string"
+     },
+     "due_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due At"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "department_id",
+     "kind",
+     "title",
+     "body",
+     "data",
+     "status",
+     "due_at",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "ItemOut",
+    "type": "object"
+   },
+   "ItemUpdate": {
+    "additionalProperties": false,
+    "description": "Partial edit; `kind` cannot change. Send due_at: null to clear it.",
+    "properties": {
+     "body": {
+      "anyOf": [
+       {
+        "maxLength": 20000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Body"
+     },
+     "data": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Data"
+     },
+     "due_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due At"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "maxLength": 30,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status"
+     },
+     "title": {
+      "anyOf": [
+       {
+        "maxLength": 300,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     }
+    },
+    "title": "ItemUpdate",
     "type": "object"
    },
    "LoginIn": {
@@ -767,6 +1134,230 @@
      "created_at"
     ],
     "title": "MessageOut",
+    "type": "object"
+   },
+   "NgoAssignIn": {
+    "additionalProperties": false,
+    "properties": {
+     "volunteer_ids": {
+      "items": {
+       "minimum": 1.0,
+       "type": "integer"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Volunteer Ids",
+      "type": "array"
+     }
+    },
+    "required": [
+     "volunteer_ids"
+    ],
+    "title": "NgoAssignIn",
+    "type": "object"
+   },
+   "NgoCsrDraftIn": {
+    "additionalProperties": false,
+    "properties": {
+     "ask_amount": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Ask Amount"
+     },
+     "company": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Company",
+      "type": "string"
+     },
+     "purpose": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Purpose",
+      "type": "string"
+     }
+    },
+    "required": [
+     "company",
+     "ask_amount",
+     "purpose"
+    ],
+    "title": "NgoCsrDraftIn",
+    "type": "object"
+   },
+   "NgoCsrDraftOut": {
+    "properties": {
+     "proposal": {
+      "$ref": "#/components/schemas/ItemOut"
+     },
+     "source": {
+      "description": "ai: written by the connected AI; template_*: fill-in-the-blanks template because the AI is the mock provider or was unavailable",
+      "enum": [
+       "ai",
+       "template_mock",
+       "template_unavailable"
+      ],
+      "title": "Source",
+      "type": "string"
+     }
+    },
+    "required": [
+     "proposal",
+     "source"
+    ],
+    "title": "NgoCsrDraftOut",
+    "type": "object"
+   },
+   "NgoEventGap": {
+    "properties": {
+     "assigned": {
+      "title": "Assigned",
+      "type": "integer"
+     },
+     "event_id": {
+      "title": "Event Id",
+      "type": "integer"
+     },
+     "location": {
+      "title": "Location",
+      "type": "string"
+     },
+     "needed": {
+      "title": "Needed",
+      "type": "integer"
+     },
+     "shortfall": {
+      "title": "Shortfall",
+      "type": "integer"
+     },
+     "starts_at": {
+      "format": "date-time",
+      "title": "Starts At",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "beach_cleanup",
+       "blood_camp",
+       "awareness",
+       "other"
+      ],
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "event_id",
+     "title",
+     "type",
+     "location",
+     "starts_at",
+     "needed",
+     "assigned",
+     "shortfall"
+    ],
+    "title": "NgoEventGap",
+    "type": "object"
+   },
+   "NgoImpact": {
+    "properties": {
+     "events_held": {
+      "description": "Events whose start time is in the past",
+      "title": "Events Held",
+      "type": "integer"
+     },
+     "held_by_type": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Held By Type",
+      "type": "object"
+     },
+     "upcoming_events": {
+      "title": "Upcoming Events",
+      "type": "integer"
+     },
+     "upcoming_with_shortfall": {
+      "description": "Soonest first",
+      "items": {
+       "$ref": "#/components/schemas/NgoEventGap"
+      },
+      "title": "Upcoming With Shortfall",
+      "type": "array"
+     },
+     "volunteer_hours": {
+      "description": "Sum of hours x assigned volunteers, past events",
+      "title": "Volunteer Hours",
+      "type": "string"
+     },
+     "volunteers": {
+      "title": "Volunteers",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "events_held",
+     "volunteer_hours",
+     "held_by_type",
+     "volunteers",
+     "upcoming_events",
+     "upcoming_with_shortfall"
+    ],
+    "title": "NgoImpact",
+    "type": "object"
+   },
+   "NgoRoster": {
+    "properties": {
+     "assigned": {
+      "title": "Assigned",
+      "type": "integer"
+     },
+     "event": {
+      "$ref": "#/components/schemas/ItemOut"
+     },
+     "needed": {
+      "title": "Needed",
+      "type": "integer"
+     },
+     "shortfall": {
+      "description": "needed - assigned, never below 0",
+      "title": "Shortfall",
+      "type": "integer"
+     },
+     "surplus": {
+      "description": "assigned - needed, never below 0",
+      "title": "Surplus",
+      "type": "integer"
+     },
+     "volunteers": {
+      "description": "Assigned volunteers, in assignment order",
+      "items": {
+       "$ref": "#/components/schemas/ItemOut"
+      },
+      "title": "Volunteers",
+      "type": "array"
+     }
+    },
+    "required": [
+     "event",
+     "volunteers",
+     "needed",
+     "assigned",
+     "shortfall",
+     "surplus"
+    ],
+    "title": "NgoRoster",
     "type": "object"
    },
    "PracticeIn": {
@@ -1666,6 +2257,812 @@
     "summary": "List Messages",
     "tags": [
      "conversations"
+    ]
+   }
+  },
+  "/api/d/f9/invoices/{invoice_id}/totals": {
+   "get": {
+    "operationId": "f9_invoice_totals_api_d_f9_invoices__invoice_id__totals_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "invoice_id",
+      "required": true,
+      "schema": {
+       "title": "Invoice Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9InvoiceTotals"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Invoice Totals",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/items": {
+   "get": {
+    "operationId": "f9_list_items_api_d_f9_items_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "kind",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ItemOut"
+         },
+         "title": "Response F9 List Items Api D F9 Items Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 List Items",
+    "tags": [
+     "f9"
+    ]
+   },
+   "post": {
+    "operationId": "f9_create_item_api_d_f9_items_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Create Item",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/items/{item_id}": {
+   "delete": {
+    "operationId": "f9_delete_item_api_d_f9_items__item_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Delete Item",
+    "tags": [
+     "f9"
+    ]
+   },
+   "get": {
+    "operationId": "f9_get_item_api_d_f9_items__item_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Get Item",
+    "tags": [
+     "f9"
+    ]
+   },
+   "patch": {
+    "operationId": "f9_update_item_api_d_f9_items__item_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Update Item",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/projects/{project_id}/board": {
+   "get": {
+    "operationId": "f9_project_board_api_d_f9_projects__project_id__board_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "title": "Project Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9Board"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Project Board",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/summary": {
+   "get": {
+    "operationId": "f9_summary_api_d_f9_summary_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9Summary"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "F9 Summary",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/ngo/csr/draft": {
+   "post": {
+    "description": "Draft a CSR proposal (Markdown) and save it as a csr_proposal draft.",
+    "operationId": "ngo_csr_draft_api_d_ngo_csr_draft_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NgoCsrDraftIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoCsrDraftOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Csr Draft",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/events/{event_id}/assign": {
+   "post": {
+    "description": "Add volunteers to an event (they must be yours and not already assigned).",
+    "operationId": "ngo_event_assign_api_d_ngo_events__event_id__assign_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_id",
+      "required": true,
+      "schema": {
+       "title": "Event Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NgoAssignIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoRoster"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Event Assign",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/events/{event_id}/roster": {
+   "get": {
+    "operationId": "ngo_event_roster_api_d_ngo_events__event_id__roster_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_id",
+      "required": true,
+      "schema": {
+       "title": "Event Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoRoster"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Event Roster",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/events/{event_id}/unassign": {
+   "post": {
+    "description": "Remove volunteers from an event's roster (ids not on it are ignored).",
+    "operationId": "ngo_event_unassign_api_d_ngo_events__event_id__unassign_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_id",
+      "required": true,
+      "schema": {
+       "title": "Event Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NgoAssignIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoRoster"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Event Unassign",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/impact": {
+   "get": {
+    "operationId": "ngo_impact_api_d_ngo_impact_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoImpact"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Ngo Impact",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/items": {
+   "get": {
+    "operationId": "ngo_list_items_api_d_ngo_items_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "kind",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ItemOut"
+         },
+         "title": "Response Ngo List Items Api D Ngo Items Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo List Items",
+    "tags": [
+     "ngo"
+    ]
+   },
+   "post": {
+    "operationId": "ngo_create_item_api_d_ngo_items_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Create Item",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/items/{item_id}": {
+   "delete": {
+    "operationId": "ngo_delete_item_api_d_ngo_items__item_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Delete Item",
+    "tags": [
+     "ngo"
+    ]
+   },
+   "get": {
+    "operationId": "ngo_get_item_api_d_ngo_items__item_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Get Item",
+    "tags": [
+     "ngo"
+    ]
+   },
+   "patch": {
+    "operationId": "ngo_update_item_api_d_ngo_items__item_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Update Item",
+    "tags": [
+     "ngo"
     ]
    }
   },
