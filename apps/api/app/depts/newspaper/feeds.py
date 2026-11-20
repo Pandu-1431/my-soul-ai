@@ -85,13 +85,20 @@ def _text(node: ET.Element, tag: str) -> str:
 
 
 def _is_web_link(link: str) -> bool:
-    parts = urlsplit(link)
-    return parts.scheme in ("http", "https") and bool(parts.hostname)
+    """An absolute http(s) URL without whitespace (as Article.url requires); a link like
+    'HTTPS://x' or 'https://x/a b' is skipped instead of failing the whole fetch."""
+    if not link.startswith(("http://", "https://")) or any(c.isspace() for c in link):
+        return False
+    try:
+        return bool(urlsplit(link).hostname)
+    except ValueError:  # e.g. an invalid IPv6 host
+        return False
 
 
 def parse_feed(content: bytes) -> list[FeedItem]:
     """RSS 2.0 <item>s with a title and an http(s) link; others are skipped."""
-    upper = content.upper()
+    # NUL bytes removed so a UTF-16 document cannot hide its declarations from this check.
+    upper = content.replace(b"\x00", b"").upper()
     if b"<!DOCTYPE" in upper or b"<!ENTITY" in upper:
         raise FeedError("feed refused: it declares a DOCTYPE or entities")
     try:

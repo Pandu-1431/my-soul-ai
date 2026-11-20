@@ -81,6 +81,31 @@ def test_doctype_and_entities_refused(content: bytes) -> None:
         feeds.parse_feed(content)
 
 
+def test_utf16_doctype_is_refused() -> None:
+    content = '<?xml version="1.0" encoding="UTF-16"?><!DOCTYPE r [<!ENTITY a "b">]><rss/>'
+    with pytest.raises(feeds.FeedError, match="DOCTYPE or entities"):
+        feeds.parse_feed(content.encode("utf-16"))
+
+
+def test_links_the_article_model_would_reject_are_skipped() -> None:
+    content = rss(
+        rss_item("Spaces", "https://x.test/a b"),
+        rss_item("Upper", "HTTPS://x.test/upper"),
+        rss_item("Bad host", "https://[::1/"),
+        rss_item("Good", "https://x.test/good"),
+    )
+    assert [i.title for i in feeds.parse_feed(content)] == ["Good"]
+
+
+def test_fetch_skips_unsavable_links_without_failing(client: TestClient, net: Network) -> None:
+    net.responses["pib"] = ok(
+        rss_item("Spaces", "https://pib.gov.in/a b"), rss_item("Fine", "https://pib.gov.in/ok")
+    )
+    response = client.post(f"{BASE}/fetch", json={"feeds": ["pib"]})
+    assert response.status_code == 200, response.text
+    assert response.json()["saved"] == 1
+
+
 def test_invalid_xml_is_a_feed_error() -> None:
     with pytest.raises(feeds.FeedError, match="not valid XML"):
         feeds.parse_feed(b"<rss><channel><item>")

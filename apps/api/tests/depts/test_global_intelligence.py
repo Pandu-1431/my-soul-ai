@@ -204,6 +204,18 @@ def test_scan_with_real_ai_cites_sources(
     assert "[S2] Wiki 1\nURL: https://en.wikipedia.org/1\nFrom: Wikipedia" in prompt
 
 
+def test_scan_with_empty_ai_reply_saves_labelled_list(
+    client: TestClient, net: Network, research: FakeResearch, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    research.sources = [wiki(1)]
+    real_ai(monkeypatch, "  \n ")
+    topic_id = topic(client, ["agents"], ["arxiv_ai"])
+    result = client.post(f"{BASE}/topics/{topic_id}/scan").json()
+    assert result["ai_connected"] is False
+    assert result["brief"]["data"]["ai_generated"] is False
+    assert result["brief"]["body"].startswith("**Not AI-written**")
+
+
 def test_scan_reports_feed_errors_and_keeps_going(
     client: TestClient, net: Network, research: FakeResearch
 ) -> None:

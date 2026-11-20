@@ -85,9 +85,9 @@ def scan(item_id: int, session: DbSession, user: CurrentUser) -> RadarScanResult
         body = ""
     else:
         answer = kit.ask_ai(session, BRIEF_SYSTEM, _prompt(title, topic, sources, texts))
-        connected = answer.connected
+        connected = answer.connected and bool(answer.text.strip())
         if connected:
-            body, message = answer.text, "Brief saved."
+            body, message = answer.text.strip(), "Brief saved."
         else:
             mock = get_settings().ai_provider == "mock"
             reason = "the mock AI is active" if mock else "the AI was unavailable"
