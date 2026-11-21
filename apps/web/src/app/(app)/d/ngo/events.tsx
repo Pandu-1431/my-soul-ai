@@ -6,6 +6,7 @@ import { Button, Card, cx, Empty, ErrorText, Field, Input, inputClass, Spinner }
 import { api, unwrap } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
 
+import { EventExtras } from "./after-event";
 import { EVENT_LABELS, EVENT_TYPES, type EventType, indiaInputToIso, indiaLabel, isPast, isWeekend } from "./logic";
 import { badge, type EventData, type EventItem, message, ngo, type VolunteerItem } from "./types";
 
@@ -304,7 +305,10 @@ export function EventsPanel({
         </Card>
       </div>
       {current ? (
-        <RosterView key={current.id} event={current} volunteers={volunteers} onChanged={onChanged} />
+        <div className="flex min-w-0 flex-col gap-4">
+          <RosterView key={current.id} event={current} volunteers={volunteers} onChanged={onChanged} />
+          <EventExtras key={`x${current.id}`} event={current} volunteers={volunteers} onChanged={onChanged} />
+        </div>
       ) : (
         <Card>
           <Empty>Create an event to manage its roster.</Empty>

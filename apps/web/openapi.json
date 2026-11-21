@@ -967,6 +967,145 @@
     "title": "EmiOut",
     "type": "object"
    },
+   "EventOutputs": {
+    "additionalProperties": false,
+    "description": "Measured results, logged after the event. Every field is optional.",
+    "properties": {
+     "bags": {
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bags"
+     },
+     "donors_deferred": {
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Donors Deferred"
+     },
+     "donors_registered": {
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Donors Registered"
+     },
+     "km_cleaned": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Km Cleaned"
+     },
+     "max_score": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Score"
+     },
+     "participants": {
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Participants"
+     },
+     "plastic_kg": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plastic Kg"
+     },
+     "post_avg": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Post Avg"
+     },
+     "pre_avg": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pre Avg"
+     },
+     "units_collected": {
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Units Collected"
+     },
+     "waste_kg": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Waste Kg"
+     }
+    },
+    "title": "EventOutputs",
+    "type": "object"
+   },
    "ExplainIn": {
     "additionalProperties": false,
     "properties": {
@@ -1295,6 +1434,49 @@
      "formula"
     ],
     "title": "FdOut",
+    "type": "object"
+   },
+   "FormWeights": {
+    "additionalProperties": false,
+    "description": "How much each criterion matters to the owner (0 = ignore, 10 = decisive).",
+    "properties": {
+     "change": {
+      "default": 0,
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "Change",
+      "type": "integer"
+     },
+     "compliance": {
+      "default": 0,
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "Compliance",
+      "type": "integer"
+     },
+     "cost": {
+      "default": 0,
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "Cost",
+      "type": "integer"
+     },
+     "credibility": {
+      "default": 0,
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "Credibility",
+      "type": "integer"
+     },
+     "flexibility": {
+      "default": 0,
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "Flexibility",
+      "type": "integer"
+     }
+    },
+    "title": "FormWeights",
     "type": "object"
    },
    "GenerateIn": {
@@ -2314,6 +2496,275 @@
     "title": "NgoAssignIn",
     "type": "object"
    },
+   "NgoAttendanceEntry": {
+    "additionalProperties": false,
+    "properties": {
+     "checked_in": {
+      "title": "Checked In",
+      "type": "boolean"
+     },
+     "hours": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 72.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hours"
+     },
+     "volunteer_id": {
+      "minimum": 1.0,
+      "title": "Volunteer Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "volunteer_id",
+     "checked_in"
+    ],
+    "title": "NgoAttendanceEntry",
+    "type": "object"
+   },
+   "NgoAttendanceIn": {
+    "additionalProperties": false,
+    "properties": {
+     "entries": {
+      "items": {
+       "$ref": "#/components/schemas/NgoAttendanceEntry"
+      },
+      "maxItems": 1000,
+      "minItems": 1,
+      "title": "Entries",
+      "type": "array"
+     }
+    },
+    "required": [
+     "entries"
+    ],
+    "title": "NgoAttendanceIn",
+    "type": "object"
+   },
+   "NgoAttendanceRow": {
+    "properties": {
+     "checked_in": {
+      "title": "Checked In",
+      "type": "boolean"
+     },
+     "hours": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Override; null means the event's hours",
+      "title": "Hours"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "recorded": {
+      "title": "Recorded",
+      "type": "boolean"
+     },
+     "volunteer_id": {
+      "title": "Volunteer Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "volunteer_id",
+     "name",
+     "recorded",
+     "checked_in",
+     "hours"
+    ],
+    "title": "NgoAttendanceRow",
+    "type": "object"
+   },
+   "NgoCalendar": {
+    "properties": {
+     "fy": {
+      "title": "Fy",
+      "type": "integer"
+     },
+     "fy_label": {
+      "title": "Fy Label",
+      "type": "string"
+     },
+     "occurrences": {
+      "items": {
+       "$ref": "#/components/schemas/NgoOccurrence"
+      },
+      "title": "Occurrences",
+      "type": "array"
+     },
+     "today": {
+      "format": "date",
+      "title": "Today",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fy",
+     "fy_label",
+     "today",
+     "occurrences"
+    ],
+    "title": "NgoCalendar",
+    "type": "object"
+   },
+   "NgoConditions": {
+    "properties": {
+     "approximate_location": {
+      "title": "Approximate Location",
+      "type": "boolean"
+     },
+     "attribution": {
+      "title": "Attribution",
+      "type": "string"
+     },
+     "day": {
+      "format": "date",
+      "title": "Day",
+      "type": "string"
+     },
+     "event_id": {
+      "title": "Event Id",
+      "type": "integer"
+     },
+     "lat": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lat"
+     },
+     "lon": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lon"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     },
+     "precipitation_probability_max": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Precipitation Probability Max"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "unavailable",
+       "out_of_range"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "temperature_max": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Temperature Max"
+     },
+     "uv_index_max": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Uv Index Max"
+     },
+     "verdict": {
+      "anyOf": [
+       {
+        "enum": [
+         "go",
+         "caution",
+         "no-go"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Verdict"
+     },
+     "wave_height_max": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wave Height Max"
+     }
+    },
+    "required": [
+     "event_id",
+     "status",
+     "message",
+     "day",
+     "verdict",
+     "reasons",
+     "precipitation_probability_max",
+     "temperature_max",
+     "uv_index_max",
+     "wave_height_max",
+     "lat",
+     "lon",
+     "approximate_location",
+     "attribution"
+    ],
+    "title": "NgoConditions",
+    "type": "object"
+   },
    "NgoCsrDraftIn": {
     "additionalProperties": false,
     "properties": {
@@ -2428,8 +2879,268 @@
     "title": "NgoEventGap",
     "type": "object"
    },
+   "NgoEventResults": {
+    "properties": {
+     "assigned": {
+      "title": "Assigned",
+      "type": "integer"
+     },
+     "attendance": {
+      "items": {
+       "$ref": "#/components/schemas/NgoAttendanceRow"
+      },
+      "title": "Attendance",
+      "type": "array"
+     },
+     "attended_hours": {
+      "title": "Attended Hours",
+      "type": "string"
+     },
+     "checked_in": {
+      "title": "Checked In",
+      "type": "integer"
+     },
+     "collection_rate_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Collection Rate Pct"
+     },
+     "deferral_rate_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deferral Rate Pct"
+     },
+     "event_id": {
+      "title": "Event Id",
+      "type": "integer"
+     },
+     "kg_per_volunteer_hour": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kg Per Volunteer Hour"
+     },
+     "normalised_gain": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Normalised Gain"
+     },
+     "outputs": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EventOutputs"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "plastic_share_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plastic Share Pct"
+     },
+     "show_rate_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Show Rate Pct"
+     }
+    },
+    "required": [
+     "event_id",
+     "assigned",
+     "checked_in",
+     "attended_hours",
+     "show_rate_pct",
+     "attendance",
+     "outputs",
+     "kg_per_volunteer_hour",
+     "plastic_share_pct",
+     "deferral_rate_pct",
+     "collection_rate_pct",
+     "normalised_gain"
+    ],
+    "title": "NgoEventResults",
+    "type": "object"
+   },
+   "NgoFiledIn": {
+    "additionalProperties": false,
+    "properties": {
+     "ack_no": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ack No"
+     },
+     "due": {
+      "format": "date",
+      "title": "Due",
+      "type": "string"
+     },
+     "filed_on": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "null removes the filing record",
+      "title": "Filed On"
+     }
+    },
+    "required": [
+     "due",
+     "filed_on"
+    ],
+    "title": "NgoFiledIn",
+    "type": "object"
+   },
+   "NgoFormScoreIn": {
+    "additionalProperties": false,
+    "properties": {
+     "chosen": {
+      "anyOf": [
+       {
+        "enum": [
+         "trust",
+         "society",
+         "section8"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Override the top score when saving",
+      "title": "Chosen"
+     },
+     "reasons": {
+      "anyOf": [
+       {
+        "maxLength": 2000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reasons"
+     },
+     "save": {
+      "default": false,
+      "title": "Save",
+      "type": "boolean"
+     },
+     "weights": {
+      "$ref": "#/components/schemas/FormWeights"
+     }
+    },
+    "required": [
+     "weights"
+    ],
+    "title": "NgoFormScoreIn",
+    "type": "object"
+   },
+   "NgoFormScoreOut": {
+    "properties": {
+     "best": {
+      "description": "Highest total (more than one on a tie)",
+      "items": {
+       "type": "string"
+      },
+      "title": "Best",
+      "type": "array"
+     },
+     "criteria": {
+      "additionalProperties": {
+       "additionalProperties": {
+        "type": "integer"
+       },
+       "type": "object"
+      },
+      "description": "Static 1-5 scores per criterion",
+      "title": "Criteria",
+      "type": "object"
+     },
+     "saved": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ItemOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "scores": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Scores",
+      "type": "object"
+     }
+    },
+    "required": [
+     "scores",
+     "best",
+     "criteria",
+     "saved"
+    ],
+    "title": "NgoFormScoreOut",
+    "type": "object"
+   },
    "NgoImpact": {
     "properties": {
+     "attended_hours": {
+      "description": "Checked-in hours, past events with attendance",
+      "title": "Attended Hours",
+      "type": "string"
+     },
      "events_held": {
       "description": "Events whose start time is in the past",
       "title": "Events Held",
@@ -2441,6 +3152,9 @@
       },
       "title": "Held By Type",
       "type": "object"
+     },
+     "results": {
+      "$ref": "#/components/schemas/NgoResults"
      },
      "upcoming_events": {
       "title": "Upcoming Events",
@@ -2467,12 +3181,437 @@
     "required": [
      "events_held",
      "volunteer_hours",
+     "attended_hours",
      "held_by_type",
      "volunteers",
      "upcoming_events",
-     "upcoming_with_shortfall"
+     "upcoming_with_shortfall",
+     "results"
     ],
     "title": "NgoImpact",
+    "type": "object"
+   },
+   "NgoIndicatorRow": {
+    "properties": {
+     "actual": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Actual"
+     },
+     "expected_pct": {
+      "title": "Expected Pct",
+      "type": "string"
+     },
+     "indicator": {
+      "$ref": "#/components/schemas/ItemOut"
+     },
+     "progress_display_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Clamped 0-100",
+      "title": "Progress Display Pct"
+     },
+     "progress_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Raw, may be below 0 or above 100",
+      "title": "Progress Pct"
+     },
+     "rag": {
+      "anyOf": [
+       {
+        "enum": [
+         "green",
+         "amber",
+         "red"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rag"
+     },
+     "readings": {
+      "title": "Readings",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "indicator",
+     "actual",
+     "progress_pct",
+     "progress_display_pct",
+     "expected_pct",
+     "rag",
+     "readings"
+    ],
+    "title": "NgoIndicatorRow",
+    "type": "object"
+   },
+   "NgoLogframe": {
+    "properties": {
+     "programme": {
+      "$ref": "#/components/schemas/ItemOut"
+     },
+     "rows": {
+      "description": "Ordered goal, outcome, output",
+      "items": {
+       "$ref": "#/components/schemas/NgoIndicatorRow"
+      },
+      "title": "Rows",
+      "type": "array"
+     }
+    },
+    "required": [
+     "programme",
+     "rows"
+    ],
+    "title": "NgoLogframe",
+    "type": "object"
+   },
+   "NgoOccurrence": {
+    "properties": {
+     "ack_no": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ack No"
+     },
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "days_left": {
+      "title": "Days Left",
+      "type": "integer"
+     },
+     "due": {
+      "format": "date",
+      "title": "Due",
+      "type": "string"
+     },
+     "filed_on": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Filed On"
+     },
+     "frequency": {
+      "title": "Frequency",
+      "type": "string"
+     },
+     "law_ref": {
+      "title": "Law Ref",
+      "type": "string"
+     },
+     "obligation_id": {
+      "title": "Obligation Id",
+      "type": "integer"
+     },
+     "period": {
+      "title": "Period",
+      "type": "string"
+     },
+     "provisional": {
+      "description": "Due date depends on an AGM not yet recorded as held",
+      "title": "Provisional",
+      "type": "boolean"
+     },
+     "source_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Url"
+     },
+     "state": {
+      "enum": [
+       "overdue",
+       "due_soon",
+       "upcoming",
+       "filed"
+      ],
+      "title": "State",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "obligation_id",
+     "code",
+     "title",
+     "law_ref",
+     "source_url",
+     "frequency",
+     "period",
+     "due",
+     "days_left",
+     "state",
+     "filed_on",
+     "ack_no",
+     "provisional"
+    ],
+    "title": "NgoOccurrence",
+    "type": "object"
+   },
+   "NgoResults": {
+    "description": "Totals of measured outputs over past events (null = nothing logged).",
+    "properties": {
+     "average_gain": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Mean normalised gain of awareness sessions",
+      "title": "Average Gain"
+     },
+     "bags": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bags"
+     },
+     "collection_rate_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Collection Rate Pct"
+     },
+     "deferral_rate_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deferral Rate Pct"
+     },
+     "donors_deferred": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Donors Deferred"
+     },
+     "donors_registered": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Donors Registered"
+     },
+     "events_with_outputs": {
+      "title": "Events With Outputs",
+      "type": "integer"
+     },
+     "kg_per_volunteer_hour": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "waste_kg / attended hours, over events with both",
+      "title": "Kg Per Volunteer Hour"
+     },
+     "km_cleaned": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Km Cleaned"
+     },
+     "participants": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Participants"
+     },
+     "plastic_kg": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plastic Kg"
+     },
+     "plastic_share_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plastic Share Pct"
+     },
+     "units_collected": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Units Collected"
+     },
+     "waste_kg": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Waste Kg"
+     }
+    },
+    "required": [
+     "events_with_outputs",
+     "waste_kg",
+     "plastic_kg",
+     "bags",
+     "km_cleaned",
+     "donors_registered",
+     "donors_deferred",
+     "units_collected",
+     "participants",
+     "kg_per_volunteer_hour",
+     "plastic_share_pct",
+     "deferral_rate_pct",
+     "collection_rate_pct",
+     "average_gain"
+    ],
+    "title": "NgoResults",
+    "type": "object"
+   },
+   "NgoRoadmap": {
+    "properties": {
+     "done": {
+      "title": "Done",
+      "type": "integer"
+     },
+     "legal_form": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ItemOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "progress_pct": {
+      "title": "Progress Pct",
+      "type": "integer"
+     },
+     "statutory_ids": {
+      "items": {
+       "$ref": "#/components/schemas/NgoStatutoryState"
+      },
+      "title": "Statutory Ids",
+      "type": "array"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/NgoStepState"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "steps",
+     "done",
+     "total",
+     "progress_pct",
+     "statutory_ids",
+     "legal_form"
+    ],
+    "title": "NgoRoadmap",
     "type": "object"
    },
    "NgoRoster": {
@@ -2516,6 +3655,213 @@
      "surplus"
     ],
     "title": "NgoRoster",
+    "type": "object"
+   },
+   "NgoStatutoryState": {
+    "properties": {
+     "days_to_expiry": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Days To Expiry"
+     },
+     "item": {
+      "$ref": "#/components/schemas/ItemOut"
+     },
+     "renew_by": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "12A/80G: valid_until minus 6 months",
+      "title": "Renew By"
+     },
+     "state": {
+      "enum": [
+       "no_expiry",
+       "ok",
+       "renew_soon",
+       "expiring",
+       "expired"
+      ],
+      "title": "State",
+      "type": "string"
+     }
+    },
+    "required": [
+     "item",
+     "days_to_expiry",
+     "renew_by",
+     "state"
+    ],
+    "title": "NgoStatutoryState",
+    "type": "object"
+   },
+   "NgoStepState": {
+    "properties": {
+     "blocked_by": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Blocked By",
+      "type": "array"
+     },
+     "state": {
+      "enum": [
+       "done",
+       "ready",
+       "blocked"
+      ],
+      "title": "State",
+      "type": "string"
+     },
+     "step": {
+      "$ref": "#/components/schemas/ItemOut"
+     }
+    },
+    "required": [
+     "step",
+     "state",
+     "blocked_by"
+    ],
+    "title": "NgoStepState",
+    "type": "object"
+   },
+   "NgoText": {
+    "properties": {
+     "source": {
+      "description": "ai: connected AI; mock/unavailable: built-in text",
+      "enum": [
+       "ai",
+       "mock",
+       "unavailable"
+      ],
+      "title": "Source",
+      "type": "string"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "source"
+    ],
+    "title": "NgoText",
+    "type": "object"
+   },
+   "NgoTocDraftOut": {
+    "properties": {
+     "draft": {
+      "$ref": "#/components/schemas/TocDraft"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "source": {
+      "enum": [
+       "ai",
+       "example"
+      ],
+      "title": "Source",
+      "type": "string"
+     }
+    },
+    "required": [
+     "source",
+     "draft",
+     "note"
+    ],
+    "title": "NgoTocDraftOut",
+    "type": "object"
+   },
+   "NgoVolunteerMetrics": {
+    "properties": {
+     "active_current_90d": {
+      "title": "Active Current 90D",
+      "type": "integer"
+     },
+     "active_previous_90d": {
+      "title": "Active Previous 90D",
+      "type": "integer"
+     },
+     "attended_hours": {
+      "title": "Attended Hours",
+      "type": "string"
+     },
+     "by_stage": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "By Stage",
+      "type": "object"
+     },
+     "minors": {
+      "description": "Under 18 today (by date of birth)",
+      "title": "Minors",
+      "type": "integer"
+     },
+     "missing_consent": {
+      "title": "Missing Consent",
+      "type": "integer"
+     },
+     "missing_emergency_contact": {
+      "title": "Missing Emergency Contact",
+      "type": "integer"
+     },
+     "retention_90d_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retention 90D Pct"
+     },
+     "show_rate_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Checked in / assigned over past events with attendance recorded",
+      "title": "Show Rate Pct"
+     },
+     "volunteers": {
+      "title": "Volunteers",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "volunteers",
+     "by_stage",
+     "minors",
+     "missing_consent",
+     "missing_emergency_contact",
+     "attended_hours",
+     "show_rate_pct",
+     "active_current_90d",
+     "active_previous_90d",
+     "retention_90d_pct"
+    ],
+    "title": "NgoVolunteerMetrics",
     "type": "object"
    },
    "Pipeline": {
@@ -3402,6 +4748,82 @@
      "content"
     ],
     "title": "SourceIn",
+    "type": "object"
+   },
+   "TocDraft": {
+    "description": "What the AI may propose: statements only; baselines and targets come from the owner.",
+    "properties": {
+     "assumptions": {
+      "items": {
+       "maxLength": 300,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 10,
+      "title": "Assumptions",
+      "type": "array"
+     },
+     "indicators": {
+      "items": {
+       "$ref": "#/components/schemas/TocIndicatorDraft"
+      },
+      "maxItems": 20,
+      "title": "Indicators",
+      "type": "array"
+     },
+     "outcomes": {
+      "items": {
+       "maxLength": 500,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 10,
+      "title": "Outcomes",
+      "type": "array"
+     }
+    },
+    "required": [
+     "outcomes",
+     "indicators"
+    ],
+    "title": "TocDraft",
+    "type": "object"
+   },
+   "TocIndicatorDraft": {
+    "properties": {
+     "level": {
+      "enum": [
+       "goal",
+       "outcome",
+       "output"
+      ],
+      "title": "Level",
+      "type": "string"
+     },
+     "means_of_verification": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Means Of Verification",
+      "type": "string"
+     },
+     "statement": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Statement",
+      "type": "string"
+     },
+     "unit": {
+      "default": "",
+      "maxLength": 40,
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "level",
+     "statement"
+    ],
+    "title": "TocIndicatorDraft",
     "type": "object"
    },
    "TopicIn": {
@@ -7057,6 +8479,200 @@
     ]
    }
   },
+  "/api/d/ngo/compliance/calendar": {
+   "get": {
+    "description": "Every filing due within the financial year (default: the current one), soonest first.",
+    "operationId": "ngo_compliance_calendar_api_d_ngo_compliance_calendar_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "fy",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 2100,
+         "minimum": 2000,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Fy"
+      }
+     },
+     {
+      "in": "query",
+      "name": "form",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "trust",
+          "society",
+          "section8"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Form"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoCalendar"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Compliance Calendar",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/compliance/seed": {
+   "post": {
+    "description": "Add the standard obligations for a legal form (+ TDS / FCRA if they apply).",
+    "operationId": "ngo_compliance_seed_api_d_ngo_compliance_seed_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "form",
+      "required": true,
+      "schema": {
+       "enum": [
+        "trust",
+        "society",
+        "section8"
+       ],
+       "title": "Form",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "tds",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Tds",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "fcra",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Fcra",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoCalendar"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Compliance Seed",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/compliance/{obligation_id}/filed": {
+   "post": {
+    "description": "Record (or with filed_on null, remove) the owner's filing of one due date.",
+    "operationId": "ngo_compliance_filed_api_d_ngo_compliance__obligation_id__filed_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "obligation_id",
+      "required": true,
+      "schema": {
+       "title": "Obligation Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NgoFiledIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoCalendar"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Compliance Filed",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
   "/api/d/ngo/csr/draft": {
    "post": {
     "description": "Draft a CSR proposal (Markdown) and save it as a csr_proposal draft.",
@@ -7152,6 +8768,145 @@
     ]
    }
   },
+  "/api/d/ngo/events/{event_id}/attendance": {
+   "post": {
+    "description": "Bulk check-in: one entry per rostered volunteer (creates or replaces their record).",
+    "operationId": "ngo_event_attendance_api_d_ngo_events__event_id__attendance_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_id",
+      "required": true,
+      "schema": {
+       "title": "Event Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NgoAttendanceIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoEventResults"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Event Attendance",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/events/{event_id}/conditions": {
+   "get": {
+    "description": "Advisory weather go/no-go for an upcoming event (Open-Meteo; never stored).",
+    "operationId": "ngo_event_conditions_api_d_ngo_events__event_id__conditions_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_id",
+      "required": true,
+      "schema": {
+       "title": "Event Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoConditions"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Event Conditions",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/events/{event_id}/results": {
+   "get": {
+    "description": "Attendance (check-ins, true hours, show rate) and output rates for one event.",
+    "operationId": "ngo_event_results_api_d_ngo_events__event_id__results_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_id",
+      "required": true,
+      "schema": {
+       "title": "Event Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoEventResults"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Event Results",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
   "/api/d/ngo/events/{event_id}/roster": {
    "get": {
     "operationId": "ngo_event_roster_api_d_ngo_events__event_id__roster_get",
@@ -7189,6 +8944,49 @@
      }
     },
     "summary": "Ngo Event Roster",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/events/{event_id}/summary": {
+   "post": {
+    "description": "After-action summary from recorded numbers (a built-in sentence without real AI).",
+    "operationId": "ngo_event_summary_api_d_ngo_events__event_id__summary_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_id",
+      "required": true,
+      "schema": {
+       "title": "Event Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoText"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Event Summary",
     "tags": [
      "ngo"
     ]
@@ -7508,6 +9306,268 @@
      }
     },
     "summary": "Ngo Update Item",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/programmes/{programme_id}/logframe": {
+   "get": {
+    "description": "Indicators by level with actual, progress (raw and 0-100) and RAG against pace.",
+    "operationId": "ngo_programme_logframe_api_d_ngo_programmes__programme_id__logframe_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "programme_id",
+      "required": true,
+      "schema": {
+       "title": "Programme Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoLogframe"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Programme Logframe",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/programmes/{programme_id}/toc-draft": {
+   "post": {
+    "description": "Draft outcomes and indicator statements to accept or edit (nothing is saved).\nWithout real AI, a fixed example for the programme's event type, labelled 'example'.",
+    "operationId": "ngo_programme_toc_draft_api_d_ngo_programmes__programme_id__toc_draft_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "programme_id",
+      "required": true,
+      "schema": {
+       "title": "Programme Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoTocDraftOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Programme Toc Draft",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/setup/form-score": {
+   "post": {
+    "description": "Weighted legal-form score: sum of weight x static 1-5 score per criterion.",
+    "operationId": "ngo_setup_form_score_api_d_ngo_setup_form_score_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NgoFormScoreIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoFormScoreOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Setup Form Score",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/setup/roadmap": {
+   "get": {
+    "description": "Registration steps with ready/blocked state, progress, and statutory IDs.",
+    "operationId": "ngo_setup_roadmap_api_d_ngo_setup_roadmap_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoRoadmap"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Ngo Setup Roadmap",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/setup/seed": {
+   "post": {
+    "description": "Add the canonical steps for a legal form (steps already present are kept as they are).",
+    "operationId": "ngo_setup_seed_api_d_ngo_setup_seed_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "form",
+      "required": true,
+      "schema": {
+       "enum": [
+        "trust",
+        "society",
+        "section8"
+       ],
+       "title": "Form",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoRoadmap"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Setup Seed",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/setup/steps/{step_id}/explain": {
+   "post": {
+    "description": "Plain-words explanation of a step (its stored description without real AI).",
+    "operationId": "ngo_setup_explain_api_d_ngo_setup_steps__step_id__explain_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "step_id",
+      "required": true,
+      "schema": {
+       "title": "Step Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoText"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Setup Explain",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/volunteers/metrics": {
+   "get": {
+    "operationId": "ngo_volunteer_metrics_api_d_ngo_volunteers_metrics_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoVolunteerMetrics"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Ngo Volunteer Metrics",
     "tags": [
      "ngo"
     ]

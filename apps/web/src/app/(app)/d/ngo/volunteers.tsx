@@ -2,10 +2,55 @@
 
 import { type FormEvent, useState } from "react";
 
-import { Button, Card, Empty, ErrorText, Field, Input } from "@/components/ui";
+import { Button, Card, Empty, ErrorText, Field, Input, inputClass, Spinner, Stat } from "@/components/ui";
+import { api, unwrap } from "@/lib/api";
+import { useApi } from "@/lib/use-api";
 
-import { matchesVolunteer, parseSkills } from "./logic";
-import { badge, message, ngo, type VolunteerData, type VolunteerItem } from "./types";
+import { matchesVolunteer, num, parseSkills, pct } from "./logic";
+import { BLOOD_GROUPS, badge, message, ngo, type Stage, STAGES, type VolunteerData, type VolunteerItem } from "./types";
+
+const CONSENT_FIELDS = [
+  ["email", "Email", "email"],
+  ["dob", "Date of birth", "date"],
+  ["emergency_contact", "Emergency contact (name + phone)", "text"],
+  ["guardian_name", "Guardian name (under 18)", "text"],
+  ["guardian_consent_on", "Guardian consent on", "date"],
+  ["consent_version", "Consent form version", "text"],
+  ["consent_on", "Consent given on", "date"],
+  ["safeguarding_trained_on", "Safeguarding training on", "date"],
+  ["last_donation_on", "Last blood donation", "date"],
+] as const;
+type ConsentKey = (typeof CONSENT_FIELDS)[number][0];
+
+export function VolunteerMetrics({ reloadKey }: { reloadKey: string }) {
+  const m = useApi(() => unwrap(api.GET("/api/d/ngo/volunteers/metrics")), reloadKey);
+  const d = m.data;
+  return (
+    <Card title="Volunteer health">
+      <ErrorText>{m.error}</ErrorText>
+      {m.loading && !d && <Spinner label="Loading metrics" />}
+      {d && (
+        <>
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+            <Stat label="Attended hours" value={num(d.attended_hours)} />
+            <Stat label="Show rate" value={pct(d.show_rate_pct)} hint="checked in / assigned" />
+            <Stat label="90-day retention" value={pct(d.retention_90d_pct)} hint={`${d.active_current_90d} active now`} />
+            <Stat label="Minors" value={d.minors} />
+          </div>
+          <p className="mt-2 text-xs text-muted">
+            {Object.entries(d.by_stage)
+              .map(([s, n]) => `${s} ${n}`)
+              .join(" · ")}
+            {d.missing_consent > 0 && <span className="text-warning"> · {d.missing_consent} without recorded consent</span>}
+            {d.missing_emergency_contact > 0 && (
+              <span className="text-warning"> · {d.missing_emergency_contact} without emergency contact</span>
+            )}
+          </p>
+        </>
+      )}
+    </Card>
+  );
+}
 
 function VolunteerForm({
   initial,
@@ -20,6 +65,11 @@ function VolunteerForm({
   const [phone, setPhone] = useState(initial?.data.phone ?? "");
   const [skills, setSkills] = useState(initial?.data.skills.join(", ") ?? "");
   const [weekends, setWeekends] = useState(initial?.data.available_weekends ?? true);
+  const [stage, setStage] = useState<Stage>(initial?.data.stage ?? "applied");
+  const [blood, setBlood] = useState(initial?.data.blood_group ?? "");
+  const [consent, setConsent] = useState<Record<ConsentKey, string>>(
+    () => Object.fromEntries(CONSENT_FIELDS.map(([k]) => [k, initial?.data[k] ?? ""])) as Record<ConsentKey, string>,
+  );
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -32,6 +82,9 @@ function VolunteerForm({
       phone: phone.trim() || null,
       skills: parseSkills(skills),
       available_weekends: weekends,
+      stage,
+      blood_group: blood || null,
+      ...(Object.fromEntries(CONSENT_FIELDS.map(([k]) => [k, consent[k].trim() || null])) as Record<ConsentKey, string | null>),
     };
     try {
       if (initial) await ngo.update<VolunteerData>(initial.id, { title: name, data });
@@ -66,6 +119,37 @@ function VolunteerForm({
         <input type="checkbox" checked={weekends} onChange={(e) => setWeekends(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
         Available on weekends
       </label>
+      <details className="rounded-lg border border-border p-2">
+        <summary className="cursor-pointer text-sm font-medium">Stage, consent and emergency details</summary>
+        <p className="my-2 text-xs text-muted">Personal data: kept only in your account, never sent to the AI.</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Field label="Stage">
+            <select className={inputClass} value={stage} onChange={(e) => setStage(e.target.value as Stage)}>
+              {STAGES.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Blood group">
+            <select className={inputClass} value={blood} onChange={(e) => setBlood(e.target.value)}>
+              <option value="">Not recorded</option>
+              {BLOOD_GROUPS.map((b) => (
+                <option key={b}>{b}</option>
+              ))}
+            </select>
+          </Field>
+          {CONSENT_FIELDS.map(([key, label, type]) => (
+            <Field key={key} label={label}>
+              <Input
+                type={type}
+                maxLength={200}
+                value={consent[key]}
+                onChange={(e) => setConsent((c) => ({ ...c, [key]: e.target.value }))}
+              />
+            </Field>
+          ))}
+        </div>
+      </details>
       <ErrorText>{error}</ErrorText>
       <div className="flex gap-2">
         <Button type="submit" disabled={busy} className="flex-1 sm:flex-none">
@@ -140,6 +224,8 @@ export function VolunteersPanel({
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium break-words">{v.data.name}</span>
                     {v.data.available_weekends && <span className={`${badge} bg-accent-soft text-success`}>Weekends</span>}
+                    {v.data.stage && <span className={`${badge} bg-background text-muted`}>{v.data.stage}</span>}
+                    {!v.data.consent_on && <span className={`${badge} bg-background text-warning`}>no consent</span>}
                   </div>
                   {v.data.phone && (
                     <a className="text-sm text-accent" href={`tel:${v.data.phone.replace(/\s/g, "")}`}>

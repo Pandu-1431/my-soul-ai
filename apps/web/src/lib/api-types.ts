@@ -908,6 +908,66 @@ export interface paths {
         patch: operations["newspaper_update_item_api_d_newspaper_items__item_id__patch"];
         trace?: never;
     };
+    "/api/d/ngo/compliance/{obligation_id}/filed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ngo Compliance Filed
+         * @description Record (or with filed_on null, remove) the owner's filing of one due date.
+         */
+        post: operations["ngo_compliance_filed_api_d_ngo_compliance__obligation_id__filed_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/compliance/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ngo Compliance Calendar
+         * @description Every filing due within the financial year (default: the current one), soonest first.
+         */
+        get: operations["ngo_compliance_calendar_api_d_ngo_compliance_calendar_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/compliance/seed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ngo Compliance Seed
+         * @description Add the standard obligations for a legal form (+ TDS / FCRA if they apply).
+         */
+        post: operations["ngo_compliance_seed_api_d_ngo_compliance_seed_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/ngo/csr/draft": {
         parameters: {
             query?: never;
@@ -948,6 +1008,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/ngo/events/{event_id}/attendance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ngo Event Attendance
+         * @description Bulk check-in: one entry per rostered volunteer (creates or replaces their record).
+         */
+        post: operations["ngo_event_attendance_api_d_ngo_events__event_id__attendance_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/events/{event_id}/conditions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ngo Event Conditions
+         * @description Advisory weather go/no-go for an upcoming event (Open-Meteo; never stored).
+         */
+        get: operations["ngo_event_conditions_api_d_ngo_events__event_id__conditions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/events/{event_id}/results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ngo Event Results
+         * @description Attendance (check-ins, true hours, show rate) and output rates for one event.
+         */
+        get: operations["ngo_event_results_api_d_ngo_events__event_id__results_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/ngo/events/{event_id}/roster": {
         parameters: {
             query?: never;
@@ -959,6 +1079,26 @@ export interface paths {
         get: operations["ngo_event_roster_api_d_ngo_events__event_id__roster_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/events/{event_id}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ngo Event Summary
+         * @description After-action summary from recorded numbers (a built-in sentence without real AI).
+         */
+        post: operations["ngo_event_summary_api_d_ngo_events__event_id__summary_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1037,6 +1177,144 @@ export interface paths {
         head?: never;
         /** Ngo Update Item */
         patch: operations["ngo_update_item_api_d_ngo_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/ngo/programmes/{programme_id}/logframe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ngo Programme Logframe
+         * @description Indicators by level with actual, progress (raw and 0-100) and RAG against pace.
+         */
+        get: operations["ngo_programme_logframe_api_d_ngo_programmes__programme_id__logframe_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/programmes/{programme_id}/toc-draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ngo Programme Toc Draft
+         * @description Draft outcomes and indicator statements to accept or edit (nothing is saved).
+         *     Without real AI, a fixed example for the programme's event type, labelled 'example'.
+         */
+        post: operations["ngo_programme_toc_draft_api_d_ngo_programmes__programme_id__toc_draft_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/setup/form-score": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ngo Setup Form Score
+         * @description Weighted legal-form score: sum of weight x static 1-5 score per criterion.
+         */
+        post: operations["ngo_setup_form_score_api_d_ngo_setup_form_score_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/setup/roadmap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ngo Setup Roadmap
+         * @description Registration steps with ready/blocked state, progress, and statutory IDs.
+         */
+        get: operations["ngo_setup_roadmap_api_d_ngo_setup_roadmap_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/setup/seed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ngo Setup Seed
+         * @description Add the canonical steps for a legal form (steps already present are kept as they are).
+         */
+        post: operations["ngo_setup_seed_api_d_ngo_setup_seed_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/setup/steps/{step_id}/explain": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ngo Setup Explain
+         * @description Plain-words explanation of a step (its stored description without real AI).
+         */
+        post: operations["ngo_setup_explain_api_d_ngo_setup_steps__step_id__explain_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/ngo/volunteers/metrics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ngo Volunteer Metrics */
+        get: operations["ngo_volunteer_metrics_api_d_ngo_volunteers_metrics_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/d/progress/goals/{goal_id}/check-in": {
@@ -2027,6 +2305,34 @@ export interface components {
             /** Total Payment */
             total_payment: string;
         };
+        /**
+         * EventOutputs
+         * @description Measured results, logged after the event. Every field is optional.
+         */
+        EventOutputs: {
+            /** Bags */
+            bags?: number | null;
+            /** Donors Deferred */
+            donors_deferred?: number | null;
+            /** Donors Registered */
+            donors_registered?: number | null;
+            /** Km Cleaned */
+            km_cleaned?: string | null;
+            /** Max Score */
+            max_score?: string | null;
+            /** Participants */
+            participants?: number | null;
+            /** Plastic Kg */
+            plastic_kg?: string | null;
+            /** Post Avg */
+            post_avg?: string | null;
+            /** Pre Avg */
+            pre_avg?: string | null;
+            /** Units Collected */
+            units_collected?: number | null;
+            /** Waste Kg */
+            waste_kg?: string | null;
+        };
         /** ExplainIn */
         ExplainIn: {
             /** Topic */
@@ -2148,6 +2454,37 @@ export interface components {
             total_interest: string;
             /** Total Invested */
             total_invested: string;
+        };
+        /**
+         * FormWeights
+         * @description How much each criterion matters to the owner (0 = ignore, 10 = decisive).
+         */
+        FormWeights: {
+            /**
+             * Change
+             * @default 0
+             */
+            change?: number;
+            /**
+             * Compliance
+             * @default 0
+             */
+            compliance?: number;
+            /**
+             * Cost
+             * @default 0
+             */
+            cost?: number;
+            /**
+             * Credibility
+             * @default 0
+             */
+            credibility?: number;
+            /**
+             * Flexibility
+             * @default 0
+             */
+            flexibility?: number;
         };
         /** GenerateIn */
         GenerateIn: {
@@ -2511,6 +2848,87 @@ export interface components {
             /** Volunteer Ids */
             volunteer_ids: number[];
         };
+        /** NgoAttendanceEntry */
+        NgoAttendanceEntry: {
+            /** Checked In */
+            checked_in: boolean;
+            /** Hours */
+            hours?: number | string | null;
+            /** Volunteer Id */
+            volunteer_id: number;
+        };
+        /** NgoAttendanceIn */
+        NgoAttendanceIn: {
+            /** Entries */
+            entries: components["schemas"]["NgoAttendanceEntry"][];
+        };
+        /** NgoAttendanceRow */
+        NgoAttendanceRow: {
+            /** Checked In */
+            checked_in: boolean;
+            /**
+             * Hours
+             * @description Override; null means the event's hours
+             */
+            hours: string | null;
+            /** Name */
+            name: string;
+            /** Recorded */
+            recorded: boolean;
+            /** Volunteer Id */
+            volunteer_id: number;
+        };
+        /** NgoCalendar */
+        NgoCalendar: {
+            /** Fy */
+            fy: number;
+            /** Fy Label */
+            fy_label: string;
+            /** Occurrences */
+            occurrences: components["schemas"]["NgoOccurrence"][];
+            /**
+             * Today
+             * Format: date
+             */
+            today: string;
+        };
+        /** NgoConditions */
+        NgoConditions: {
+            /** Approximate Location */
+            approximate_location: boolean;
+            /** Attribution */
+            attribution: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Event Id */
+            event_id: number;
+            /** Lat */
+            lat: number | null;
+            /** Lon */
+            lon: number | null;
+            /** Message */
+            message: string;
+            /** Precipitation Probability Max */
+            precipitation_probability_max: number | null;
+            /** Reasons */
+            reasons: string[];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "unavailable" | "out_of_range";
+            /** Temperature Max */
+            temperature_max: number | null;
+            /** Uv Index Max */
+            uv_index_max: number | null;
+            /** Verdict */
+            verdict: ("go" | "caution" | "no-go") | null;
+            /** Wave Height Max */
+            wave_height_max: number | null;
+        };
         /** NgoCsrDraftIn */
         NgoCsrDraftIn: {
             /** Ask Amount */
@@ -2555,8 +2973,92 @@ export interface components {
              */
             type: "beach_cleanup" | "blood_camp" | "awareness" | "other";
         };
+        /** NgoEventResults */
+        NgoEventResults: {
+            /** Assigned */
+            assigned: number;
+            /** Attendance */
+            attendance: components["schemas"]["NgoAttendanceRow"][];
+            /** Attended Hours */
+            attended_hours: string;
+            /** Checked In */
+            checked_in: number;
+            /** Collection Rate Pct */
+            collection_rate_pct: string | null;
+            /** Deferral Rate Pct */
+            deferral_rate_pct: string | null;
+            /** Event Id */
+            event_id: number;
+            /** Kg Per Volunteer Hour */
+            kg_per_volunteer_hour: string | null;
+            /** Normalised Gain */
+            normalised_gain: string | null;
+            outputs: components["schemas"]["EventOutputs"] | null;
+            /** Plastic Share Pct */
+            plastic_share_pct: string | null;
+            /** Show Rate Pct */
+            show_rate_pct: string | null;
+        };
+        /** NgoFiledIn */
+        NgoFiledIn: {
+            /** Ack No */
+            ack_no?: string | null;
+            /**
+             * Due
+             * Format: date
+             */
+            due: string;
+            /**
+             * Filed On
+             * @description null removes the filing record
+             */
+            filed_on: string | null;
+        };
+        /** NgoFormScoreIn */
+        NgoFormScoreIn: {
+            /**
+             * Chosen
+             * @description Override the top score when saving
+             */
+            chosen?: ("trust" | "society" | "section8") | null;
+            /** Reasons */
+            reasons?: string | null;
+            /**
+             * Save
+             * @default false
+             */
+            save?: boolean;
+            weights: components["schemas"]["FormWeights"];
+        };
+        /** NgoFormScoreOut */
+        NgoFormScoreOut: {
+            /**
+             * Best
+             * @description Highest total (more than one on a tie)
+             */
+            best: string[];
+            /**
+             * Criteria
+             * @description Static 1-5 scores per criterion
+             */
+            criteria: {
+                [key: string]: {
+                    [key: string]: number;
+                };
+            };
+            saved: components["schemas"]["ItemOut"] | null;
+            /** Scores */
+            scores: {
+                [key: string]: number;
+            };
+        };
         /** NgoImpact */
         NgoImpact: {
+            /**
+             * Attended Hours
+             * @description Checked-in hours, past events with attendance
+             */
+            attended_hours: string;
             /**
              * Events Held
              * @description Events whose start time is in the past
@@ -2566,6 +3068,7 @@ export interface components {
             held_by_type: {
                 [key: string]: number;
             };
+            results: components["schemas"]["NgoResults"];
             /** Upcoming Events */
             upcoming_events: number;
             /**
@@ -2580,6 +3083,129 @@ export interface components {
             volunteer_hours: string;
             /** Volunteers */
             volunteers: number;
+        };
+        /** NgoIndicatorRow */
+        NgoIndicatorRow: {
+            /** Actual */
+            actual: string | null;
+            /** Expected Pct */
+            expected_pct: string;
+            indicator: components["schemas"]["ItemOut"];
+            /**
+             * Progress Display Pct
+             * @description Clamped 0-100
+             */
+            progress_display_pct: string | null;
+            /**
+             * Progress Pct
+             * @description Raw, may be below 0 or above 100
+             */
+            progress_pct: string | null;
+            /** Rag */
+            rag: ("green" | "amber" | "red") | null;
+            /** Readings */
+            readings: number;
+        };
+        /** NgoLogframe */
+        NgoLogframe: {
+            programme: components["schemas"]["ItemOut"];
+            /**
+             * Rows
+             * @description Ordered goal, outcome, output
+             */
+            rows: components["schemas"]["NgoIndicatorRow"][];
+        };
+        /** NgoOccurrence */
+        NgoOccurrence: {
+            /** Ack No */
+            ack_no: string | null;
+            /** Code */
+            code: string;
+            /** Days Left */
+            days_left: number;
+            /**
+             * Due
+             * Format: date
+             */
+            due: string;
+            /** Filed On */
+            filed_on: string | null;
+            /** Frequency */
+            frequency: string;
+            /** Law Ref */
+            law_ref: string;
+            /** Obligation Id */
+            obligation_id: number;
+            /** Period */
+            period: string;
+            /**
+             * Provisional
+             * @description Due date depends on an AGM not yet recorded as held
+             */
+            provisional: boolean;
+            /** Source Url */
+            source_url: string | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "overdue" | "due_soon" | "upcoming" | "filed";
+            /** Title */
+            title: string;
+        };
+        /**
+         * NgoResults
+         * @description Totals of measured outputs over past events (null = nothing logged).
+         */
+        NgoResults: {
+            /**
+             * Average Gain
+             * @description Mean normalised gain of awareness sessions
+             */
+            average_gain: string | null;
+            /** Bags */
+            bags: number | null;
+            /** Collection Rate Pct */
+            collection_rate_pct: string | null;
+            /** Deferral Rate Pct */
+            deferral_rate_pct: string | null;
+            /** Donors Deferred */
+            donors_deferred: number | null;
+            /** Donors Registered */
+            donors_registered: number | null;
+            /** Events With Outputs */
+            events_with_outputs: number;
+            /**
+             * Kg Per Volunteer Hour
+             * @description waste_kg / attended hours, over events with both
+             */
+            kg_per_volunteer_hour: string | null;
+            /** Km Cleaned */
+            km_cleaned: string | null;
+            /** Participants */
+            participants: number | null;
+            /** Plastic Kg */
+            plastic_kg: string | null;
+            /** Plastic Share Pct */
+            plastic_share_pct: string | null;
+            /** Units Collected */
+            units_collected: number | null;
+            /** Waste Kg */
+            waste_kg: string | null;
+        };
+        /** NgoRoadmap */
+        NgoRoadmap: {
+            /** Done */
+            done: number;
+            legal_form: components["schemas"]["ItemOut"] | null;
+            /** Progress Pct */
+            progress_pct: number;
+            /** Statutory Ids */
+            statutory_ids: components["schemas"]["NgoStatutoryState"][];
+            /** Steps */
+            steps: components["schemas"]["NgoStepState"][];
+            /** Total */
+            total: number;
         };
         /** NgoRoster */
         NgoRoster: {
@@ -2603,6 +3229,86 @@ export interface components {
              * @description Assigned volunteers, in assignment order
              */
             volunteers: components["schemas"]["ItemOut"][];
+        };
+        /** NgoStatutoryState */
+        NgoStatutoryState: {
+            /** Days To Expiry */
+            days_to_expiry: number | null;
+            item: components["schemas"]["ItemOut"];
+            /**
+             * Renew By
+             * @description 12A/80G: valid_until minus 6 months
+             */
+            renew_by: string | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "no_expiry" | "ok" | "renew_soon" | "expiring" | "expired";
+        };
+        /** NgoStepState */
+        NgoStepState: {
+            /** Blocked By */
+            blocked_by: string[];
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "done" | "ready" | "blocked";
+            step: components["schemas"]["ItemOut"];
+        };
+        /** NgoText */
+        NgoText: {
+            /**
+             * Source
+             * @description ai: connected AI; mock/unavailable: built-in text
+             * @enum {string}
+             */
+            source: "ai" | "mock" | "unavailable";
+            /** Text */
+            text: string;
+        };
+        /** NgoTocDraftOut */
+        NgoTocDraftOut: {
+            draft: components["schemas"]["TocDraft"];
+            /** Note */
+            note: string;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "ai" | "example";
+        };
+        /** NgoVolunteerMetrics */
+        NgoVolunteerMetrics: {
+            /** Active Current 90D */
+            active_current_90d: number;
+            /** Active Previous 90D */
+            active_previous_90d: number;
+            /** Attended Hours */
+            attended_hours: string;
+            /** By Stage */
+            by_stage: {
+                [key: string]: number;
+            };
+            /**
+             * Minors
+             * @description Under 18 today (by date of birth)
+             */
+            minors: number;
+            /** Missing Consent */
+            missing_consent: number;
+            /** Missing Emergency Contact */
+            missing_emergency_contact: number;
+            /** Retention 90D Pct */
+            retention_90d_pct: string | null;
+            /**
+             * Show Rate Pct
+             * @description Checked in / assigned over past events with attendance recorded
+             */
+            show_rate_pct: string | null;
+            /** Volunteers */
+            volunteers: number;
         };
         /** Pipeline */
         Pipeline: {
@@ -2916,6 +3622,38 @@ export interface components {
              * @default
              */
             url?: string;
+        };
+        /**
+         * TocDraft
+         * @description What the AI may propose: statements only; baselines and targets come from the owner.
+         */
+        TocDraft: {
+            /** Assumptions */
+            assumptions?: string[];
+            /** Indicators */
+            indicators: components["schemas"]["TocIndicatorDraft"][];
+            /** Outcomes */
+            outcomes: string[];
+        };
+        /** TocIndicatorDraft */
+        TocIndicatorDraft: {
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "goal" | "outcome" | "output";
+            /**
+             * Means Of Verification
+             * @default
+             */
+            means_of_verification?: string;
+            /** Statement */
+            statement: string;
+            /**
+             * Unit
+             * @default
+             */
+            unit?: string;
         };
         /** TopicIn */
         TopicIn: {
@@ -5383,6 +6121,106 @@ export interface operations {
             };
         };
     };
+    ngo_compliance_filed_api_d_ngo_compliance__obligation_id__filed_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                obligation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NgoFiledIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoCalendar"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_compliance_calendar_api_d_ngo_compliance_calendar_get: {
+        parameters: {
+            query?: {
+                form?: ("trust" | "society" | "section8") | null;
+                fy?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoCalendar"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_compliance_seed_api_d_ngo_compliance_seed_post: {
+        parameters: {
+            query: {
+                fcra?: boolean;
+                form: "trust" | "society" | "section8";
+                tds?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoCalendar"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     ngo_csr_draft_api_d_ngo_csr_draft_post: {
         parameters: {
             query?: never;
@@ -5451,6 +6289,103 @@ export interface operations {
             };
         };
     };
+    ngo_event_attendance_api_d_ngo_events__event_id__attendance_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NgoAttendanceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoEventResults"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_event_conditions_api_d_ngo_events__event_id__conditions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoConditions"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_event_results_api_d_ngo_events__event_id__results_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoEventResults"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     ngo_event_roster_api_d_ngo_events__event_id__roster_get: {
         parameters: {
             query?: never;
@@ -5469,6 +6404,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["NgoRoster"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_event_summary_api_d_ngo_events__event_id__summary_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoText"];
                 };
             };
             /** @description Validation Error */
@@ -5694,6 +6660,203 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_programme_logframe_api_d_ngo_programmes__programme_id__logframe_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                programme_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoLogframe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_programme_toc_draft_api_d_ngo_programmes__programme_id__toc_draft_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                programme_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoTocDraftOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_setup_form_score_api_d_ngo_setup_form_score_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NgoFormScoreIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoFormScoreOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_setup_roadmap_api_d_ngo_setup_roadmap_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoRoadmap"];
+                };
+            };
+        };
+    };
+    ngo_setup_seed_api_d_ngo_setup_seed_post: {
+        parameters: {
+            query: {
+                form: "trust" | "society" | "section8";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoRoadmap"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_setup_explain_api_d_ngo_setup_steps__step_id__explain_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                step_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoText"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ngo_volunteer_metrics_api_d_ngo_volunteers_metrics_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NgoVolunteerMetrics"];
                 };
             };
         };
