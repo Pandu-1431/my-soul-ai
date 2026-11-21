@@ -53,6 +53,7 @@ def test_draft_and_template_crud(client: TestClient) -> None:
         "tone": "playful",
         "brief": "app launch",  # trimmed
         "certificate": None,
+        "brief_id": None,
     }
     create(
         client,
@@ -177,6 +178,7 @@ def test_generate_can_save_a_draft(client: TestClient) -> None:
         "tone": "playful",
         "brief": "Monsoon rain",
         "certificate": None,
+        "brief_id": None,
     }
     assert [i["id"] for i in client.get(f"{BASE}/items").json()] == [item["id"]]
 
