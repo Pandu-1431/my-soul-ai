@@ -831,6 +831,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/newspaper/articles/{item_id}/to-note": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * To Note
+         * @description Turn an article into a short syllabus-tagged note (one note per article).
+         *
+         *     With AI: points, a data point, a probable question, GS papers and node codes
+         *     picked from the owner's syllabus. Without AI: the first 3 sentences, nodes by
+         *     keyword overlap and GS papers from the article's earlier analysis.
+         */
+        post: operations["to_note_api_d_newspaper_articles__item_id__to_note_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/newspaper/digest": {
         parameters: {
             query?: never;
@@ -906,6 +930,27 @@ export interface paths {
         head?: never;
         /** Newspaper Update Item */
         patch: operations["newspaper_update_item_api_d_newspaper_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/newspaper/monthly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Monthly
+         * @description The month's notes (include_in_monthly) grouped by GS paper, then syllabus node,
+         *     with ca_coverage = notes / distinct days on which news was fetched.
+         */
+        get: operations["monthly_api_d_newspaper_monthly_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/d/ngo/csr/draft": {
@@ -1245,241 +1290,6 @@ export interface paths {
          * @description Sign out every device except this one.
          */
         post: operations["revoke_other_sessions_api_d_security_sessions_revoke_others_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/upsc/answers/{item_id}/evaluate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Evaluate Answer */
-        post: operations["evaluate_answer_api_d_upsc_answers__item_id__evaluate_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/upsc/answers/stats": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Answer Stats */
-        get: operations["answer_stats_api_d_upsc_answers_stats_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/upsc/countdown": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Countdown */
-        get: operations["countdown_api_d_upsc_countdown_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/upsc/exam-events/seed": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Seed Exam Events
-         * @description Save the official CSE 2027 dates as editable events (keys already saved are kept).
-         */
-        post: operations["seed_exam_events_api_d_upsc_exam_events_seed_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/upsc/items": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Upsc List Items */
-        get: operations["upsc_list_items_api_d_upsc_items_get"];
-        put?: never;
-        /** Upsc Create Item */
-        post: operations["upsc_create_item_api_d_upsc_items_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/upsc/items/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Upsc Get Item */
-        get: operations["upsc_get_item_api_d_upsc_items__item_id__get"];
-        put?: never;
-        post?: never;
-        /** Upsc Delete Item */
-        delete: operations["upsc_delete_item_api_d_upsc_items__item_id__delete"];
-        options?: never;
-        head?: never;
-        /** Upsc Update Item */
-        patch: operations["upsc_update_item_api_d_upsc_items__item_id__patch"];
-        trace?: never;
-    };
-    "/api/d/upsc/mocks/insights": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Mistake Insights */
-        post: operations["mistake_insights_api_d_upsc_mocks_insights_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/upsc/mocks/trend": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Mock Trend */
-        get: operations["mock_trend_api_d_upsc_mocks_trend_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/upsc/pyq/{item_id}/suggest-nodes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Suggest Nodes */
-        post: operations["suggest_nodes_api_d_upsc_pyq__item_id__suggest_nodes_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/upsc/pyq/heatmap": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Pyq Heatmap */
-        get: operations["pyq_heatmap_api_d_upsc_pyq_heatmap_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/upsc/syllabus/{item_id}/revised": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Mark Revised
-         * @description Log a revision with a recall rating; schedules the next one on the 1-3-7-21-45-90
-         *     ladder and mirrors it into upsc_revisions (the existing dashboard and plan).
-         */
-        post: operations["mark_revised_api_d_upsc_syllabus__item_id__revised_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/upsc/syllabus/coverage": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Syllabus Coverage */
-        get: operations["syllabus_coverage_api_d_upsc_syllabus_coverage_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/d/upsc/syllabus/seed": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Seed Syllabus
-         * @description Create or refresh the official syllabus nodes. Safe to rerun: progress fields
-         *     (coverage, confidence, revision state) are kept.
-         */
-        post: operations["seed_syllabus_api_d_upsc_syllabus_seed_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1896,21 +1706,6 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** AnswerStats */
-        AnswerStats: {
-            /** Avg Length Ratio */
-            avg_length_ratio: number | null;
-            /** Avg Pace */
-            avg_pace: number | null;
-            /** Papers */
-            papers: components["schemas"]["PaperTrend"][];
-            /** Rewrite Queue */
-            rewrite_queue: components["schemas"]["RewriteEntry"][];
-            /** Total */
-            total: number;
-            /** Trend */
-            trend: components["schemas"]["TrendPoint"][];
-        };
         /** ApprovalOut */
         ApprovalOut: {
             /** Action Type */
@@ -2098,50 +1893,6 @@ export interface components {
             /** Text */
             text: string;
         };
-        /** Countdown */
-        Countdown: {
-            /** Events */
-            events: components["schemas"]["CountdownEvent"][];
-            phase: components["schemas"]["PhaseOut"];
-            /** Revise Today */
-            revise_today: components["schemas"]["DueNode"][];
-            /** Saved */
-            saved: boolean;
-            /**
-             * Today
-             * Format: date
-             */
-            today: string;
-        };
-        /** CountdownEvent */
-        CountdownEvent: {
-            /**
-             * Date
-             * Format: date
-             */
-            date: string;
-            /** Days Left */
-            days_left: number;
-            /** Id */
-            id: number | null;
-            /** Key */
-            key: string;
-            /** Name */
-            name: string;
-            /** Source Url */
-            source_url: string | null;
-            /** Status */
-            status: string;
-        };
-        /** CoverageOut */
-        CoverageOut: {
-            /** Papers */
-            papers: components["schemas"]["PaperCoverage"][];
-            /** Top Priority */
-            top_priority: components["schemas"]["NodeOut"][];
-            /** Years */
-            years: number;
-        };
         /** DailyHabitStreak */
         DailyHabitStreak: {
             /** Checked In Today */
@@ -2291,26 +2042,6 @@ export interface components {
             /** Question */
             question: string;
         };
-        /** DueNode */
-        DueNode: {
-            /** Code */
-            code: string;
-            /** Id */
-            id: number;
-            /**
-             * Next Due
-             * Format: date
-             */
-            next_due: string;
-            /** Overdue */
-            overdue: boolean;
-            /** Paper */
-            paper: string;
-            /** Rev Step */
-            rev_step: number;
-            /** Text */
-            text: string;
-        };
         /** EmiIn */
         "EmiIn-Input": {
             /** Annual Rate Percent */
@@ -2340,35 +2071,6 @@ export interface components {
             total_interest: string;
             /** Total Payment */
             total_payment: string;
-        };
-        /** Evaluation */
-        Evaluation: {
-            /** Ai Score */
-            ai_score: number | null;
-            /**
-             * Ai Status
-             * @enum {string}
-             */
-            ai_status: "not_evaluated" | "rule_based" | "ai";
-            /** Answer Id */
-            answer_id: number;
-            /** Feedback */
-            feedback: string;
-            /** Flags */
-            flags: string[];
-            /** Length Ratio */
-            length_ratio: number;
-            /** Notice */
-            notice: string;
-            /** Pace Ratio */
-            pace_ratio: number | null;
-            /** Rewrite Due */
-            rewrite_due: string | null;
-            rubric: components["schemas"]["Rubric"] | null;
-            /** Score Est */
-            score_est: number;
-            /** Structure Score */
-            structure_score: number;
         };
         /** ExplainIn */
         ExplainIn: {
@@ -2536,32 +2238,6 @@ export interface components {
         GradeRequest: {
             /** Quality */
             quality: number;
-        };
-        /** Heatmap */
-        Heatmap: {
-            /** Paper */
-            paper: string | null;
-            /** Rows */
-            rows: components["schemas"]["HeatRow"][];
-            /** Untagged */
-            untagged: number;
-            /** Years */
-            years: number[];
-        };
-        /** HeatRow */
-        HeatRow: {
-            /** By Year */
-            by_year: {
-                [key: string]: number;
-            };
-            /** Code */
-            code: string;
-            /** Text */
-            text: string;
-            /** Total */
-            total: number;
-            /** Unit */
-            unit: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -2811,70 +2487,23 @@ export interface components {
             /** Role */
             role: string;
         };
-        /** MistakeInsight */
-        MistakeInsight: {
-            /** Ai */
-            ai: boolean;
-            /** Notice */
-            notice: string | null;
-            /** Summary */
-            summary: string;
+        /** MonthlyNode */
+        MonthlyNode: {
+            /** Node Code */
+            node_code: string;
+            /** Notes */
+            notes: components["schemas"]["ItemOut"][];
         };
-        /** MistakeTypeCount */
-        MistakeTypeCount: {
+        /** MonthlyPaper */
+        MonthlyPaper: {
             /** Count */
             count: number;
-            /** Type */
-            type: string;
-        };
-        /** MockPoint */
-        MockPoint: {
-            /** Accuracy */
-            accuracy: number | null;
-            /** Cutoff Ref */
-            cutoff_ref: number | null;
-            /**
-             * Date
-             * Format: date
-             */
-            date: string;
-            /** Id */
-            id: number;
-            /** Net */
-            net: number;
-            /** Percent */
-            percent: number;
-            /** Rolling5 */
-            rolling5: number | null;
-            /** Source */
-            source: string;
-        };
-        /** MockTrend */
-        MockTrend: {
-            /** Cutoff Ref */
-            cutoff_ref: number | null;
-            /** Latest Accuracy */
-            latest_accuracy: number | null;
-            /** Margin */
-            margin: number | null;
-            /** Margin Note */
-            margin_note: string;
-            /** Mistake Types */
-            mistake_types: components["schemas"]["MistakeTypeCount"][];
+            /** Nodes */
+            nodes: components["schemas"]["MonthlyNode"][];
             /** Paper */
             paper: string;
-            /** Points */
-            points: components["schemas"]["MockPoint"][];
-            /** Qualifies */
-            qualifies: boolean | null;
-            /** Risk Note */
-            risk_note: string | null;
-            /** Rolling5 */
-            rolling5: number | null;
-            /** Tip */
-            tip: string | null;
-            /** Top Mistake */
-            top_mistake: string | null;
+            /** Share */
+            share: number;
         };
         /** NewsAnalyseResult */
         NewsAnalyseResult: {
@@ -2924,7 +2553,7 @@ export interface components {
         /** NewsFetchRequest */
         NewsFetchRequest: {
             /** Feeds */
-            feeds?: ("pib" | "the_hindu_national" | "pib_hindi")[] | null;
+            feeds?: ("pib" | "the_hindu_national" | "pib_hindi" | "pib_features" | "the_hindu_editorial" | "the_hindu_lead" | "the_hindu_ap" | "ie_explained" | "rbi")[] | null;
         };
         /** NewsFetchResult */
         NewsFetchResult: {
@@ -2939,6 +2568,31 @@ export interface components {
             saved: number;
             /** Skipped */
             skipped: number;
+        };
+        /** NewsMonthlyOut */
+        NewsMonthlyOut: {
+            /** Ca Coverage */
+            ca_coverage: number | null;
+            /** Days Fetched */
+            days_fetched: number;
+            /** Month */
+            month: string;
+            /** Papers */
+            papers: components["schemas"]["MonthlyPaper"][];
+            /** Total Notes */
+            total_notes: number;
+            /** Warnings */
+            warnings: string[];
+        };
+        /** NewsNoteResult */
+        NewsNoteResult: {
+            /** Ai Connected */
+            ai_connected: boolean;
+            /** Created */
+            created: boolean;
+            /** Message */
+            message: string;
+            note: components["schemas"]["ItemOut"];
         };
         /** NgoAssignIn */
         NgoAssignIn: {
@@ -3037,68 +2691,6 @@ export interface components {
              * @description Assigned volunteers, in assignment order
              */
             volunteers: components["schemas"]["ItemOut"][];
-        };
-        /** NodeOut */
-        NodeOut: {
-            /** Code */
-            code: string;
-            /** Confidence */
-            confidence: number;
-            /** Coverage */
-            coverage: string;
-            /** Id */
-            id: number;
-            /** Next Due */
-            next_due: string | null;
-            /** Paper */
-            paper: string;
-            /** Priority */
-            priority: number;
-            /** Pyq N */
-            pyq_n: number;
-            /** Section */
-            section: string;
-            /** Text */
-            text: string;
-            /** Unit */
-            unit: string;
-        };
-        /** PaperCoverage */
-        PaperCoverage: {
-            /** By Status */
-            by_status: {
-                [key: string]: number;
-            };
-            /** Coverage Pct */
-            coverage_pct: number | null;
-            /** Node Count */
-            node_count: number;
-            /** Paper */
-            paper: string;
-            /** Units */
-            units: components["schemas"]["UnitOut"][];
-        };
-        /** PaperTrend */
-        PaperTrend: {
-            /** Avg Percent */
-            avg_percent: number | null;
-            /** Count */
-            count: number;
-            /** Paper */
-            paper: string;
-        };
-        /** PhaseOut */
-        PhaseOut: {
-            /** Key */
-            key: string;
-            /** Mix */
-            mix: {
-                [key: string]: number;
-            } | null;
-            /** Name */
-            name: string;
-            /** Note */
-            note: string;
         };
         /** Pipeline */
         Pipeline: {
@@ -3337,11 +2929,6 @@ export interface components {
             /** Total Cards */
             total_cards: number;
         };
-        /** Revised */
-        Revised: {
-            /** Recall */
-            recall: number;
-        };
         /** RevisionIn */
         RevisionIn: {
             /**
@@ -3353,53 +2940,6 @@ export interface components {
             subject: string;
             /** Topic */
             topic: string;
-        };
-        /** RevisionResult */
-        RevisionResult: {
-            /** Code */
-            code: string;
-            /** Coverage */
-            coverage: string;
-            /** Id */
-            id: number;
-            /** Interval Days */
-            interval_days: number;
-            /**
-             * Next Due
-             * Format: date
-             */
-            next_due: string;
-            /** Rev Step */
-            rev_step: number;
-            /** Revision Id */
-            revision_id: number;
-        };
-        /** RewriteEntry */
-        RewriteEntry: {
-            /** Id */
-            id: number;
-            /** Overdue */
-            overdue: boolean;
-            /** Paper */
-            paper: string;
-            /** Question */
-            question: string;
-            /**
-             * Rewrite Due
-             * Format: date
-             */
-            rewrite_due: string;
-        };
-        /** Rubric */
-        Rubric: {
-            /** Content */
-            content: number;
-            /** Presentation */
-            presentation: number;
-            /** Relevance */
-            relevance: number;
-            /** Structure */
-            structure: number;
         };
         /** SecurityOverviewOut */
         SecurityOverviewOut: {
@@ -3415,15 +2955,6 @@ export interface components {
             pending_approvals: number;
             /** Share Memories With Ai */
             share_memories_with_ai: boolean;
-        };
-        /** SeedResult */
-        SeedResult: {
-            /** Created */
-            created: number;
-            /** Total */
-            total: number;
-            /** Updated */
-            updated: number;
         };
         /** SessionsRevokedOut */
         SessionsRevokedOut: {
@@ -3474,20 +3005,6 @@ export interface components {
              */
             url?: string;
         };
-        /** SuggestedNodes */
-        SuggestedNodes: {
-            /** Codes */
-            codes: string[];
-            /**
-             * Method
-             * @enum {string}
-             */
-            method: "ai" | "keywords" | "none";
-            /** Notice */
-            notice: string | null;
-            /** Pyq Id */
-            pyq_id: number;
-        };
         /** TopicIn */
         TopicIn: {
             /**
@@ -3504,37 +3021,6 @@ export interface components {
             subject: string;
             /** Topic */
             topic: string;
-        };
-        /** TrendPoint */
-        TrendPoint: {
-            /**
-             * Created On
-             * Format: date
-             */
-            created_on: string;
-            /** Id */
-            id: number;
-            /** Marks */
-            marks: number;
-            /** Paper */
-            paper: string;
-            /** Percent */
-            percent: number;
-            /** Score Est */
-            score_est: number;
-        };
-        /** UnitOut */
-        UnitOut: {
-            /** Coverage Pct */
-            coverage_pct: number | null;
-            /** Nodes */
-            nodes: components["schemas"]["NodeOut"][];
-            /** Pyq N */
-            pyq_n: number;
-            /** Section */
-            section: string;
-            /** Unit */
-            unit: string;
         };
         /** UserOut */
         UserOut: {
@@ -5760,6 +5246,37 @@ export interface operations {
             };
         };
     };
+    to_note_api_d_newspaper_articles__item_id__to_note_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewsNoteResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     digest_api_d_newspaper_digest_get: {
         parameters: {
             query?: {
@@ -5972,6 +5489,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    monthly_api_d_newspaper_monthly_get: {
+        parameters: {
+            query?: {
+                month?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewsMonthlyOut"];
                 };
             };
             /** @description Validation Error */
@@ -6674,459 +6222,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SessionsRevokedOut"];
-                };
-            };
-        };
-    };
-    evaluate_answer_api_d_upsc_answers__item_id__evaluate_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Evaluation"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    answer_stats_api_d_upsc_answers_stats_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AnswerStats"];
-                };
-            };
-        };
-    };
-    countdown_api_d_upsc_countdown_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Countdown"];
-                };
-            };
-        };
-    };
-    seed_exam_events_api_d_upsc_exam_events_seed_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SeedResult"];
-                };
-            };
-        };
-    };
-    upsc_list_items_api_d_upsc_items_get: {
-        parameters: {
-            query?: {
-                kind?: string | null;
-                limit?: number;
-                status?: string | null;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ItemOut"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    upsc_create_item_api_d_upsc_items_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ItemCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ItemOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    upsc_get_item_api_d_upsc_items__item_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ItemOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    upsc_delete_item_api_d_upsc_items__item_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    upsc_update_item_api_d_upsc_items__item_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ItemUpdate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ItemOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    mistake_insights_api_d_upsc_mocks_insights_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MistakeInsight"];
-                };
-            };
-        };
-    };
-    mock_trend_api_d_upsc_mocks_trend_get: {
-        parameters: {
-            query?: {
-                paper?: "GS" | "CSAT";
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MockTrend"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    suggest_nodes_api_d_upsc_pyq__item_id__suggest_nodes_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SuggestedNodes"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    pyq_heatmap_api_d_upsc_pyq_heatmap_get: {
-        parameters: {
-            query?: {
-                paper?: ("Prelims_GS" | "CSAT" | "Essay" | "GS1" | "GS2" | "GS3" | "GS4" | "SOC1" | "SOC2") | null;
-                years?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Heatmap"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    mark_revised_api_d_upsc_syllabus__item_id__revised_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["Revised"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RevisionResult"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    syllabus_coverage_api_d_upsc_syllabus_coverage_get: {
-        parameters: {
-            query?: {
-                paper?: ("Prelims_GS" | "CSAT" | "Essay" | "GS1" | "GS2" | "GS3" | "GS4" | "SOC1" | "SOC2") | null;
-                years?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CoverageOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    seed_syllabus_api_d_upsc_syllabus_seed_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SeedResult"];
                 };
             };
         };

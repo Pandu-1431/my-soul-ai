@@ -1,67 +1,6 @@
 {
  "components": {
   "schemas": {
-   "AnswerStats": {
-    "properties": {
-     "avg_length_ratio": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Avg Length Ratio"
-     },
-     "avg_pace": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Avg Pace"
-     },
-     "papers": {
-      "items": {
-       "$ref": "#/components/schemas/PaperTrend"
-      },
-      "title": "Papers",
-      "type": "array"
-     },
-     "rewrite_queue": {
-      "items": {
-       "$ref": "#/components/schemas/RewriteEntry"
-      },
-      "title": "Rewrite Queue",
-      "type": "array"
-     },
-     "total": {
-      "title": "Total",
-      "type": "integer"
-     },
-     "trend": {
-      "items": {
-       "$ref": "#/components/schemas/TrendPoint"
-      },
-      "title": "Trend",
-      "type": "array"
-     }
-    },
-    "required": [
-     "total",
-     "avg_pace",
-     "avg_length_ratio",
-     "papers",
-     "trend",
-     "rewrite_queue"
-    ],
-    "title": "AnswerStats",
-    "type": "object"
-   },
    "ApprovalOut": {
     "properties": {
      "action_type": {
@@ -570,132 +509,6 @@
     "title": "CorrectRequest",
     "type": "object"
    },
-   "Countdown": {
-    "properties": {
-     "events": {
-      "items": {
-       "$ref": "#/components/schemas/CountdownEvent"
-      },
-      "title": "Events",
-      "type": "array"
-     },
-     "phase": {
-      "$ref": "#/components/schemas/PhaseOut"
-     },
-     "revise_today": {
-      "items": {
-       "$ref": "#/components/schemas/DueNode"
-      },
-      "title": "Revise Today",
-      "type": "array"
-     },
-     "saved": {
-      "title": "Saved",
-      "type": "boolean"
-     },
-     "today": {
-      "format": "date",
-      "title": "Today",
-      "type": "string"
-     }
-    },
-    "required": [
-     "today",
-     "events",
-     "saved",
-     "phase",
-     "revise_today"
-    ],
-    "title": "Countdown",
-    "type": "object"
-   },
-   "CountdownEvent": {
-    "properties": {
-     "date": {
-      "format": "date",
-      "title": "Date",
-      "type": "string"
-     },
-     "days_left": {
-      "title": "Days Left",
-      "type": "integer"
-     },
-     "id": {
-      "anyOf": [
-       {
-        "type": "integer"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Id"
-     },
-     "key": {
-      "title": "Key",
-      "type": "string"
-     },
-     "name": {
-      "title": "Name",
-      "type": "string"
-     },
-     "source_url": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Source Url"
-     },
-     "status": {
-      "title": "Status",
-      "type": "string"
-     }
-    },
-    "required": [
-     "id",
-     "key",
-     "name",
-     "date",
-     "days_left",
-     "status",
-     "source_url"
-    ],
-    "title": "CountdownEvent",
-    "type": "object"
-   },
-   "CoverageOut": {
-    "properties": {
-     "papers": {
-      "items": {
-       "$ref": "#/components/schemas/PaperCoverage"
-      },
-      "title": "Papers",
-      "type": "array"
-     },
-     "top_priority": {
-      "items": {
-       "$ref": "#/components/schemas/NodeOut"
-      },
-      "title": "Top Priority",
-      "type": "array"
-     },
-     "years": {
-      "title": "Years",
-      "type": "integer"
-     }
-    },
-    "required": [
-     "years",
-     "papers",
-     "top_priority"
-    ],
-    "title": "CoverageOut",
-    "type": "object"
-   },
    "DailyHabitStreak": {
     "properties": {
      "checked_in_today": {
@@ -1052,50 +865,6 @@
     "title": "Discovery",
     "type": "object"
    },
-   "DueNode": {
-    "properties": {
-     "code": {
-      "title": "Code",
-      "type": "string"
-     },
-     "id": {
-      "title": "Id",
-      "type": "integer"
-     },
-     "next_due": {
-      "format": "date",
-      "title": "Next Due",
-      "type": "string"
-     },
-     "overdue": {
-      "title": "Overdue",
-      "type": "boolean"
-     },
-     "paper": {
-      "title": "Paper",
-      "type": "string"
-     },
-     "rev_step": {
-      "title": "Rev Step",
-      "type": "integer"
-     },
-     "text": {
-      "title": "Text",
-      "type": "string"
-     }
-    },
-    "required": [
-     "id",
-     "code",
-     "paper",
-     "text",
-     "next_due",
-     "rev_step",
-     "overdue"
-    ],
-    "title": "DueNode",
-    "type": "object"
-   },
    "EmiIn-Input": {
     "additionalProperties": false,
     "properties": {
@@ -1196,110 +965,6 @@
      "formula"
     ],
     "title": "EmiOut",
-    "type": "object"
-   },
-   "Evaluation": {
-    "properties": {
-     "ai_score": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Ai Score"
-     },
-     "ai_status": {
-      "enum": [
-       "not_evaluated",
-       "rule_based",
-       "ai"
-      ],
-      "title": "Ai Status",
-      "type": "string"
-     },
-     "answer_id": {
-      "title": "Answer Id",
-      "type": "integer"
-     },
-     "feedback": {
-      "title": "Feedback",
-      "type": "string"
-     },
-     "flags": {
-      "items": {
-       "type": "string"
-      },
-      "title": "Flags",
-      "type": "array"
-     },
-     "length_ratio": {
-      "title": "Length Ratio",
-      "type": "number"
-     },
-     "notice": {
-      "title": "Notice",
-      "type": "string"
-     },
-     "pace_ratio": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Pace Ratio"
-     },
-     "rewrite_due": {
-      "anyOf": [
-       {
-        "format": "date",
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Rewrite Due"
-     },
-     "rubric": {
-      "anyOf": [
-       {
-        "$ref": "#/components/schemas/Rubric"
-       },
-       {
-        "type": "null"
-       }
-      ]
-     },
-     "score_est": {
-      "title": "Score Est",
-      "type": "number"
-     },
-     "structure_score": {
-      "title": "Structure Score",
-      "type": "integer"
-     }
-    },
-    "required": [
-     "answer_id",
-     "ai_status",
-     "notice",
-     "score_est",
-     "structure_score",
-     "ai_score",
-     "rubric",
-     "feedback",
-     "flags",
-     "pace_ratio",
-     "length_ratio",
-     "rewrite_due"
-    ],
-    "title": "Evaluation",
     "type": "object"
    },
    "ExplainIn": {
@@ -1744,83 +1409,6 @@
      }
     },
     "title": "HTTPValidationError",
-    "type": "object"
-   },
-   "HeatRow": {
-    "properties": {
-     "by_year": {
-      "additionalProperties": {
-       "type": "integer"
-      },
-      "title": "By Year",
-      "type": "object"
-     },
-     "code": {
-      "title": "Code",
-      "type": "string"
-     },
-     "text": {
-      "title": "Text",
-      "type": "string"
-     },
-     "total": {
-      "title": "Total",
-      "type": "integer"
-     },
-     "unit": {
-      "title": "Unit",
-      "type": "string"
-     }
-    },
-    "required": [
-     "code",
-     "unit",
-     "text",
-     "total",
-     "by_year"
-    ],
-    "title": "HeatRow",
-    "type": "object"
-   },
-   "Heatmap": {
-    "properties": {
-     "paper": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Paper"
-     },
-     "rows": {
-      "items": {
-       "$ref": "#/components/schemas/HeatRow"
-      },
-      "title": "Rows",
-      "type": "array"
-     },
-     "untagged": {
-      "title": "Untagged",
-      "type": "integer"
-     },
-     "years": {
-      "items": {
-       "type": "integer"
-      },
-      "title": "Years",
-      "type": "array"
-     }
-    },
-    "required": [
-     "paper",
-     "years",
-     "rows",
-     "untagged"
-    ],
-    "title": "Heatmap",
     "type": "object"
    },
    "ItemCreate": {
@@ -2515,252 +2103,56 @@
     "title": "MessageOut",
     "type": "object"
    },
-   "MistakeInsight": {
+   "MonthlyNode": {
     "properties": {
-     "ai": {
-      "title": "Ai",
-      "type": "boolean"
-     },
-     "notice": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Notice"
-     },
-     "summary": {
-      "title": "Summary",
+     "node_code": {
+      "title": "Node Code",
       "type": "string"
+     },
+     "notes": {
+      "items": {
+       "$ref": "#/components/schemas/ItemOut"
+      },
+      "title": "Notes",
+      "type": "array"
      }
     },
     "required": [
-     "ai",
-     "summary",
-     "notice"
+     "node_code",
+     "notes"
     ],
-    "title": "MistakeInsight",
+    "title": "MonthlyNode",
     "type": "object"
    },
-   "MistakeTypeCount": {
+   "MonthlyPaper": {
     "properties": {
      "count": {
       "title": "Count",
       "type": "integer"
      },
-     "type": {
-      "title": "Type",
-      "type": "string"
-     }
-    },
-    "required": [
-     "type",
-     "count"
-    ],
-    "title": "MistakeTypeCount",
-    "type": "object"
-   },
-   "MockPoint": {
-    "properties": {
-     "accuracy": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Accuracy"
-     },
-     "cutoff_ref": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Cutoff Ref"
-     },
-     "date": {
-      "format": "date",
-      "title": "Date",
-      "type": "string"
-     },
-     "id": {
-      "title": "Id",
-      "type": "integer"
-     },
-     "net": {
-      "title": "Net",
-      "type": "number"
-     },
-     "percent": {
-      "title": "Percent",
-      "type": "number"
-     },
-     "rolling5": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Rolling5"
-     },
-     "source": {
-      "title": "Source",
-      "type": "string"
-     }
-    },
-    "required": [
-     "id",
-     "date",
-     "source",
-     "net",
-     "accuracy",
-     "percent",
-     "cutoff_ref",
-     "rolling5"
-    ],
-    "title": "MockPoint",
-    "type": "object"
-   },
-   "MockTrend": {
-    "properties": {
-     "cutoff_ref": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Cutoff Ref"
-     },
-     "latest_accuracy": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Latest Accuracy"
-     },
-     "margin": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Margin"
-     },
-     "margin_note": {
-      "title": "Margin Note",
-      "type": "string"
-     },
-     "mistake_types": {
+     "nodes": {
       "items": {
-       "$ref": "#/components/schemas/MistakeTypeCount"
+       "$ref": "#/components/schemas/MonthlyNode"
       },
-      "title": "Mistake Types",
+      "title": "Nodes",
       "type": "array"
      },
      "paper": {
       "title": "Paper",
       "type": "string"
      },
-     "points": {
-      "items": {
-       "$ref": "#/components/schemas/MockPoint"
-      },
-      "title": "Points",
-      "type": "array"
-     },
-     "qualifies": {
-      "anyOf": [
-       {
-        "type": "boolean"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Qualifies"
-     },
-     "risk_note": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Risk Note"
-     },
-     "rolling5": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Rolling5"
-     },
-     "tip": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Tip"
-     },
-     "top_mistake": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Top Mistake"
+     "share": {
+      "title": "Share",
+      "type": "number"
      }
     },
     "required": [
      "paper",
-     "points",
-     "rolling5",
-     "cutoff_ref",
-     "margin",
-     "margin_note",
-     "latest_accuracy",
-     "risk_note",
-     "qualifies",
-     "mistake_types",
-     "top_mistake",
-     "tip"
+     "count",
+     "share",
+     "nodes"
     ],
-    "title": "MockTrend",
+    "title": "MonthlyPaper",
     "type": "object"
    },
    "NewsAnalyseResult": {
@@ -2904,11 +2296,17 @@
          "enum": [
           "pib",
           "the_hindu_national",
-          "pib_hindi"
+          "pib_hindi",
+          "pib_features",
+          "the_hindu_editorial",
+          "the_hindu_lead",
+          "the_hindu_ap",
+          "ie_explained",
+          "rbi"
          ],
          "type": "string"
         },
-        "maxItems": 2,
+        "maxItems": 8,
         "minItems": 1,
         "type": "array"
        },
@@ -2952,6 +2350,84 @@
      "feeds"
     ],
     "title": "NewsFetchResult",
+    "type": "object"
+   },
+   "NewsMonthlyOut": {
+    "properties": {
+     "ca_coverage": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ca Coverage"
+     },
+     "days_fetched": {
+      "title": "Days Fetched",
+      "type": "integer"
+     },
+     "month": {
+      "title": "Month",
+      "type": "string"
+     },
+     "papers": {
+      "items": {
+       "$ref": "#/components/schemas/MonthlyPaper"
+      },
+      "title": "Papers",
+      "type": "array"
+     },
+     "total_notes": {
+      "title": "Total Notes",
+      "type": "integer"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "month",
+     "total_notes",
+     "days_fetched",
+     "ca_coverage",
+     "papers",
+     "warnings"
+    ],
+    "title": "NewsMonthlyOut",
+    "type": "object"
+   },
+   "NewsNoteResult": {
+    "properties": {
+     "ai_connected": {
+      "title": "Ai Connected",
+      "type": "boolean"
+     },
+     "created": {
+      "title": "Created",
+      "type": "boolean"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     },
+     "note": {
+      "$ref": "#/components/schemas/ItemOut"
+     }
+    },
+    "required": [
+     "note",
+     "created",
+     "ai_connected",
+     "message"
+    ],
+    "title": "NewsNoteResult",
     "type": "object"
    },
    "NgoAssignIn": {
@@ -3176,191 +2652,6 @@
      "surplus"
     ],
     "title": "NgoRoster",
-    "type": "object"
-   },
-   "NodeOut": {
-    "properties": {
-     "code": {
-      "title": "Code",
-      "type": "string"
-     },
-     "confidence": {
-      "title": "Confidence",
-      "type": "integer"
-     },
-     "coverage": {
-      "title": "Coverage",
-      "type": "string"
-     },
-     "id": {
-      "title": "Id",
-      "type": "integer"
-     },
-     "next_due": {
-      "anyOf": [
-       {
-        "format": "date",
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Next Due"
-     },
-     "paper": {
-      "title": "Paper",
-      "type": "string"
-     },
-     "priority": {
-      "title": "Priority",
-      "type": "number"
-     },
-     "pyq_n": {
-      "title": "Pyq N",
-      "type": "integer"
-     },
-     "section": {
-      "title": "Section",
-      "type": "string"
-     },
-     "text": {
-      "title": "Text",
-      "type": "string"
-     },
-     "unit": {
-      "title": "Unit",
-      "type": "string"
-     }
-    },
-    "required": [
-     "id",
-     "code",
-     "paper",
-     "section",
-     "unit",
-     "text",
-     "coverage",
-     "confidence",
-     "pyq_n",
-     "priority",
-     "next_due"
-    ],
-    "title": "NodeOut",
-    "type": "object"
-   },
-   "PaperCoverage": {
-    "properties": {
-     "by_status": {
-      "additionalProperties": {
-       "type": "integer"
-      },
-      "title": "By Status",
-      "type": "object"
-     },
-     "coverage_pct": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Coverage Pct"
-     },
-     "node_count": {
-      "title": "Node Count",
-      "type": "integer"
-     },
-     "paper": {
-      "title": "Paper",
-      "type": "string"
-     },
-     "units": {
-      "items": {
-       "$ref": "#/components/schemas/UnitOut"
-      },
-      "title": "Units",
-      "type": "array"
-     }
-    },
-    "required": [
-     "paper",
-     "node_count",
-     "coverage_pct",
-     "by_status",
-     "units"
-    ],
-    "title": "PaperCoverage",
-    "type": "object"
-   },
-   "PaperTrend": {
-    "properties": {
-     "avg_percent": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Avg Percent"
-     },
-     "count": {
-      "title": "Count",
-      "type": "integer"
-     },
-     "paper": {
-      "title": "Paper",
-      "type": "string"
-     }
-    },
-    "required": [
-     "paper",
-     "count",
-     "avg_percent"
-    ],
-    "title": "PaperTrend",
-    "type": "object"
-   },
-   "PhaseOut": {
-    "properties": {
-     "key": {
-      "title": "Key",
-      "type": "string"
-     },
-     "mix": {
-      "anyOf": [
-       {
-        "additionalProperties": {
-         "type": "integer"
-        },
-        "type": "object"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Mix"
-     },
-     "name": {
-      "title": "Name",
-      "type": "string"
-     },
-     "note": {
-      "title": "Note",
-      "type": "string"
-     }
-    },
-    "required": [
-     "key",
-     "name",
-     "mix",
-     "note"
-    ],
-    "title": "PhaseOut",
     "type": "object"
    },
    "Pipeline": {
@@ -4037,22 +3328,6 @@
     "title": "ReviewQueue",
     "type": "object"
    },
-   "Revised": {
-    "additionalProperties": false,
-    "properties": {
-     "recall": {
-      "maximum": 5.0,
-      "minimum": 1.0,
-      "title": "Recall",
-      "type": "integer"
-     }
-    },
-    "required": [
-     "recall"
-    ],
-    "title": "Revised",
-    "type": "object"
-   },
    "RevisionIn": {
     "properties": {
      "due_date": {
@@ -4079,121 +3354,6 @@
      "due_date"
     ],
     "title": "RevisionIn",
-    "type": "object"
-   },
-   "RevisionResult": {
-    "properties": {
-     "code": {
-      "title": "Code",
-      "type": "string"
-     },
-     "coverage": {
-      "title": "Coverage",
-      "type": "string"
-     },
-     "id": {
-      "title": "Id",
-      "type": "integer"
-     },
-     "interval_days": {
-      "title": "Interval Days",
-      "type": "integer"
-     },
-     "next_due": {
-      "format": "date",
-      "title": "Next Due",
-      "type": "string"
-     },
-     "rev_step": {
-      "title": "Rev Step",
-      "type": "integer"
-     },
-     "revision_id": {
-      "title": "Revision Id",
-      "type": "integer"
-     }
-    },
-    "required": [
-     "id",
-     "code",
-     "rev_step",
-     "interval_days",
-     "next_due",
-     "coverage",
-     "revision_id"
-    ],
-    "title": "RevisionResult",
-    "type": "object"
-   },
-   "RewriteEntry": {
-    "properties": {
-     "id": {
-      "title": "Id",
-      "type": "integer"
-     },
-     "overdue": {
-      "title": "Overdue",
-      "type": "boolean"
-     },
-     "paper": {
-      "title": "Paper",
-      "type": "string"
-     },
-     "question": {
-      "title": "Question",
-      "type": "string"
-     },
-     "rewrite_due": {
-      "format": "date",
-      "title": "Rewrite Due",
-      "type": "string"
-     }
-    },
-    "required": [
-     "id",
-     "question",
-     "paper",
-     "rewrite_due",
-     "overdue"
-    ],
-    "title": "RewriteEntry",
-    "type": "object"
-   },
-   "Rubric": {
-    "additionalProperties": false,
-    "properties": {
-     "content": {
-      "maximum": 10.0,
-      "minimum": 0.0,
-      "title": "Content",
-      "type": "number"
-     },
-     "presentation": {
-      "maximum": 10.0,
-      "minimum": 0.0,
-      "title": "Presentation",
-      "type": "number"
-     },
-     "relevance": {
-      "maximum": 10.0,
-      "minimum": 0.0,
-      "title": "Relevance",
-      "type": "number"
-     },
-     "structure": {
-      "maximum": 10.0,
-      "minimum": 0.0,
-      "title": "Structure",
-      "type": "number"
-     }
-    },
-    "required": [
-     "content",
-     "structure",
-     "relevance",
-     "presentation"
-    ],
-    "title": "Rubric",
     "type": "object"
    },
    "SecurityOverviewOut": {
@@ -4230,29 +3390,6 @@
      "active_sessions"
     ],
     "title": "SecurityOverviewOut",
-    "type": "object"
-   },
-   "SeedResult": {
-    "properties": {
-     "created": {
-      "title": "Created",
-      "type": "integer"
-     },
-     "total": {
-      "title": "Total",
-      "type": "integer"
-     },
-     "updated": {
-      "title": "Updated",
-      "type": "integer"
-     }
-    },
-    "required": [
-     "created",
-     "updated",
-     "total"
-    ],
-    "title": "SeedResult",
     "type": "object"
    },
    "SessionsRevokedOut": {
@@ -4403,49 +3540,6 @@
     "title": "SourceIn",
     "type": "object"
    },
-   "SuggestedNodes": {
-    "properties": {
-     "codes": {
-      "items": {
-       "type": "string"
-      },
-      "title": "Codes",
-      "type": "array"
-     },
-     "method": {
-      "enum": [
-       "ai",
-       "keywords",
-       "none"
-      ],
-      "title": "Method",
-      "type": "string"
-     },
-     "notice": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Notice"
-     },
-     "pyq_id": {
-      "title": "Pyq Id",
-      "type": "integer"
-     }
-    },
-    "required": [
-     "pyq_id",
-     "codes",
-     "method",
-     "notice"
-    ],
-    "title": "SuggestedNodes",
-    "type": "object"
-   },
    "TopicIn": {
     "properties": {
      "confidence": {
@@ -4483,88 +3577,6 @@
      "status"
     ],
     "title": "TopicIn",
-    "type": "object"
-   },
-   "TrendPoint": {
-    "properties": {
-     "created_on": {
-      "format": "date",
-      "title": "Created On",
-      "type": "string"
-     },
-     "id": {
-      "title": "Id",
-      "type": "integer"
-     },
-     "marks": {
-      "title": "Marks",
-      "type": "integer"
-     },
-     "paper": {
-      "title": "Paper",
-      "type": "string"
-     },
-     "percent": {
-      "title": "Percent",
-      "type": "number"
-     },
-     "score_est": {
-      "title": "Score Est",
-      "type": "number"
-     }
-    },
-    "required": [
-     "id",
-     "created_on",
-     "paper",
-     "marks",
-     "score_est",
-     "percent"
-    ],
-    "title": "TrendPoint",
-    "type": "object"
-   },
-   "UnitOut": {
-    "properties": {
-     "coverage_pct": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Coverage Pct"
-     },
-     "nodes": {
-      "items": {
-       "$ref": "#/components/schemas/NodeOut"
-      },
-      "title": "Nodes",
-      "type": "array"
-     },
-     "pyq_n": {
-      "title": "Pyq N",
-      "type": "integer"
-     },
-     "section": {
-      "title": "Section",
-      "type": "string"
-     },
-     "unit": {
-      "title": "Unit",
-      "type": "string"
-     }
-    },
-    "required": [
-     "section",
-     "unit",
-     "coverage_pct",
-     "pyq_n",
-     "nodes"
-    ],
-    "title": "UnitOut",
     "type": "object"
    },
    "UserOut": {
@@ -7843,6 +6855,49 @@
     ]
    }
   },
+  "/api/d/newspaper/articles/{item_id}/to-note": {
+   "post": {
+    "description": "Turn an article into a short syllabus-tagged note (one note per article).\n\nWith AI: points, a data point, a probable question, GS papers and node codes\npicked from the owner's syllabus. Without AI: the first 3 sentences, nodes by\nkeyword overlap and GS papers from the article's earlier analysis.",
+    "operationId": "to_note_api_d_newspaper_articles__item_id__to_note_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NewsNoteResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "To Note",
+    "tags": [
+     "newspaper"
+    ]
+   }
+  },
   "/api/d/newspaper/digest": {
    "get": {
     "description": "Articles fetched on a day (India time; default today), grouped by source.",
@@ -8176,6 +7231,57 @@
      }
     },
     "summary": "Newspaper Update Item",
+    "tags": [
+     "newspaper"
+    ]
+   }
+  },
+  "/api/d/newspaper/monthly": {
+   "get": {
+    "description": "The month's notes (include_in_monthly) grouped by GS paper, then syllabus node,\nwith ca_coverage = notes / distinct days on which news was fetched.",
+    "operationId": "monthly_api_d_newspaper_monthly_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "month",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Month"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NewsMonthlyOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Monthly",
     "tags": [
      "newspaper"
     ]
@@ -9146,686 +8252,6 @@
     "summary": "Revoke Session",
     "tags": [
      "security"
-    ]
-   }
-  },
-  "/api/d/upsc/answers/stats": {
-   "get": {
-    "operationId": "answer_stats_api_d_upsc_answers_stats_get",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/AnswerStats"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Answer Stats",
-    "tags": [
-     "upsc"
-    ]
-   }
-  },
-  "/api/d/upsc/answers/{item_id}/evaluate": {
-   "post": {
-    "operationId": "evaluate_answer_api_d_upsc_answers__item_id__evaluate_post",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Evaluation"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Evaluate Answer",
-    "tags": [
-     "upsc"
-    ]
-   }
-  },
-  "/api/d/upsc/countdown": {
-   "get": {
-    "operationId": "countdown_api_d_upsc_countdown_get",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Countdown"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Countdown",
-    "tags": [
-     "upsc"
-    ]
-   }
-  },
-  "/api/d/upsc/exam-events/seed": {
-   "post": {
-    "description": "Save the official CSE 2027 dates as editable events (keys already saved are kept).",
-    "operationId": "seed_exam_events_api_d_upsc_exam_events_seed_post",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/SeedResult"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Seed Exam Events",
-    "tags": [
-     "upsc"
-    ]
-   }
-  },
-  "/api/d/upsc/items": {
-   "get": {
-    "operationId": "upsc_list_items_api_d_upsc_items_get",
-    "parameters": [
-     {
-      "in": "query",
-      "name": "kind",
-      "required": false,
-      "schema": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "title": "Kind"
-      }
-     },
-     {
-      "in": "query",
-      "name": "status",
-      "required": false,
-      "schema": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "title": "Status"
-      }
-     },
-     {
-      "in": "query",
-      "name": "limit",
-      "required": false,
-      "schema": {
-       "default": 200,
-       "maximum": 500,
-       "minimum": 1,
-       "title": "Limit",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "items": {
-          "$ref": "#/components/schemas/ItemOut"
-         },
-         "title": "Response Upsc List Items Api D Upsc Items Get",
-         "type": "array"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Upsc List Items",
-    "tags": [
-     "upsc"
-    ]
-   },
-   "post": {
-    "operationId": "upsc_create_item_api_d_upsc_items_post",
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/ItemCreate"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "201": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/ItemOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Upsc Create Item",
-    "tags": [
-     "upsc"
-    ]
-   }
-  },
-  "/api/d/upsc/items/{item_id}": {
-   "delete": {
-    "operationId": "upsc_delete_item_api_d_upsc_items__item_id__delete",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "204": {
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Upsc Delete Item",
-    "tags": [
-     "upsc"
-    ]
-   },
-   "get": {
-    "operationId": "upsc_get_item_api_d_upsc_items__item_id__get",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/ItemOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Upsc Get Item",
-    "tags": [
-     "upsc"
-    ]
-   },
-   "patch": {
-    "operationId": "upsc_update_item_api_d_upsc_items__item_id__patch",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/ItemUpdate"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/ItemOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Upsc Update Item",
-    "tags": [
-     "upsc"
-    ]
-   }
-  },
-  "/api/d/upsc/mocks/insights": {
-   "post": {
-    "operationId": "mistake_insights_api_d_upsc_mocks_insights_post",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/MistakeInsight"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Mistake Insights",
-    "tags": [
-     "upsc"
-    ]
-   }
-  },
-  "/api/d/upsc/mocks/trend": {
-   "get": {
-    "operationId": "mock_trend_api_d_upsc_mocks_trend_get",
-    "parameters": [
-     {
-      "in": "query",
-      "name": "paper",
-      "required": false,
-      "schema": {
-       "default": "GS",
-       "enum": [
-        "GS",
-        "CSAT"
-       ],
-       "title": "Paper",
-       "type": "string"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/MockTrend"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Mock Trend",
-    "tags": [
-     "upsc"
-    ]
-   }
-  },
-  "/api/d/upsc/pyq/heatmap": {
-   "get": {
-    "operationId": "pyq_heatmap_api_d_upsc_pyq_heatmap_get",
-    "parameters": [
-     {
-      "in": "query",
-      "name": "paper",
-      "required": false,
-      "schema": {
-       "anyOf": [
-        {
-         "enum": [
-          "Prelims_GS",
-          "CSAT",
-          "Essay",
-          "GS1",
-          "GS2",
-          "GS3",
-          "GS4",
-          "SOC1",
-          "SOC2"
-         ],
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "title": "Paper"
-      }
-     },
-     {
-      "in": "query",
-      "name": "years",
-      "required": false,
-      "schema": {
-       "default": 10,
-       "maximum": 30,
-       "minimum": 1,
-       "title": "Years",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Heatmap"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Pyq Heatmap",
-    "tags": [
-     "upsc"
-    ]
-   }
-  },
-  "/api/d/upsc/pyq/{item_id}/suggest-nodes": {
-   "post": {
-    "operationId": "suggest_nodes_api_d_upsc_pyq__item_id__suggest_nodes_post",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/SuggestedNodes"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Suggest Nodes",
-    "tags": [
-     "upsc"
-    ]
-   }
-  },
-  "/api/d/upsc/syllabus/coverage": {
-   "get": {
-    "operationId": "syllabus_coverage_api_d_upsc_syllabus_coverage_get",
-    "parameters": [
-     {
-      "in": "query",
-      "name": "paper",
-      "required": false,
-      "schema": {
-       "anyOf": [
-        {
-         "enum": [
-          "Prelims_GS",
-          "CSAT",
-          "Essay",
-          "GS1",
-          "GS2",
-          "GS3",
-          "GS4",
-          "SOC1",
-          "SOC2"
-         ],
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "title": "Paper"
-      }
-     },
-     {
-      "in": "query",
-      "name": "years",
-      "required": false,
-      "schema": {
-       "default": 10,
-       "maximum": 30,
-       "minimum": 1,
-       "title": "Years",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/CoverageOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Syllabus Coverage",
-    "tags": [
-     "upsc"
-    ]
-   }
-  },
-  "/api/d/upsc/syllabus/seed": {
-   "post": {
-    "description": "Create or refresh the official syllabus nodes. Safe to rerun: progress fields\n(coverage, confidence, revision state) are kept.",
-    "operationId": "seed_syllabus_api_d_upsc_syllabus_seed_post",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/SeedResult"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Seed Syllabus",
-    "tags": [
-     "upsc"
-    ]
-   }
-  },
-  "/api/d/upsc/syllabus/{item_id}/revised": {
-   "post": {
-    "description": "Log a revision with a recall rating; schedules the next one on the 1-3-7-21-45-90\nladder and mirrors it into upsc_revisions (the existing dashboard and plan).",
-    "operationId": "mark_revised_api_d_upsc_syllabus__item_id__revised_post",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/Revised"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/RevisionResult"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Mark Revised",
-    "tags": [
-     "upsc"
     ]
    }
   },
