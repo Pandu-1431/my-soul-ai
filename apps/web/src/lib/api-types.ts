@@ -572,6 +572,141 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/f9/cashflow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 Cashflow */
+        get: operations["f9_cashflow_api_d_f9_cashflow_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/compliance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 Compliance */
+        get: operations["f9_compliance_api_d_f9_compliance_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/deals/{deal_id}/won": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * F9 Deal Won
+         * @description Marks the deal won and opens an active project (budget = deal value).
+         */
+        post: operations["f9_deal_won_api_d_f9_deals__deal_id__won_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/gst/{month}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * F9 Gst Month
+         * @description Outward-supply totals of the month's issued GST invoices (GSTR-1 / 3B prep).
+         */
+        get: operations["f9_gst_month_api_d_f9_gst__month__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/invoices/{invoice_id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * F9 Record Payment
+         * @description Records a payment (and TDS the client withheld). When the invoice is settled it is
+         *     marked paid on the payment date.
+         */
+        post: operations["f9_record_payment_api_d_f9_invoices__invoice_id__payments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/invoices/{invoice_id}/print": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * F9 Print Invoice
+         * @description The fields a tax invoice needs under Rule 46 of the CGST Rules.
+         */
+        get: operations["f9_print_invoice_api_d_f9_invoices__invoice_id__print_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/invoices/{invoice_id}/reminder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * F9 Reminder Draft
+         * @description Draft only: the owner copies the text. Nothing is sent.
+         */
+        post: operations["f9_reminder_draft_api_d_f9_invoices__invoice_id__reminder_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/f9/invoices/{invoice_id}/totals": {
         parameters: {
             query?: never;
@@ -581,6 +716,23 @@ export interface paths {
         };
         /** F9 Invoice Totals */
         get: operations["f9_invoice_totals_api_d_f9_invoices__invoice_id__totals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/invoices/next-number": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 Next Invoice Number */
+        get: operations["f9_next_invoice_number_api_d_f9_invoices_next_number_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -626,6 +778,23 @@ export interface paths {
         patch: operations["f9_update_item_api_d_f9_items__item_id__patch"];
         trace?: never;
     };
+    "/api/d/f9/pipeline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 Pipeline */
+        get: operations["f9_pipeline_api_d_f9_pipeline_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/f9/projects/{project_id}/board": {
         parameters: {
             query?: never;
@@ -635,6 +804,60 @@ export interface paths {
         };
         /** F9 Project Board */
         get: operations["f9_project_board_api_d_f9_projects__project_id__board_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/proposals/{proposal_id}/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** F9 Draft Proposal */
+        post: operations["f9_draft_proposal_api_d_f9_proposals__proposal_id__draft_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/receivables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** F9 Receivables */
+        get: operations["f9_receivables_api_d_f9_receivables_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/scorecard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * F9 Scorecard
+         * @description Live KPIs for the week containing `week` (default: this week, Monday start).
+         */
+        get: operations["f9_scorecard_api_d_f9_scorecard_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -654,6 +877,63 @@ export interface paths {
         get: operations["f9_summary_api_d_f9_summary_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/weekly-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * F9 Save Weekly Review
+         * @description Saves the review with a frozen snapshot of this week's KPIs (409 if the week exists).
+         */
+        post: operations["f9_save_weekly_review_api_d_f9_weekly_review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/weekly-review/{review_id}/lesson": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * F9 Weekly Lesson
+         * @description Queues "save this week's lesson" as a memory; it waits in the Approvals inbox.
+         */
+        post: operations["f9_weekly_lesson_api_d_f9_weekly_review__review_id__lesson_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/f9/weekly-review/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** F9 Weekly Review Draft */
+        post: operations["f9_weekly_review_draft_api_d_f9_weekly_review_draft_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3344,8 +3624,200 @@ export interface components {
             /** Todo */
             todo: components["schemas"]["ItemOut"][];
         };
+        /** F9Bucket */
+        F9Bucket: {
+            /** Amount */
+            amount: string;
+            /** Bucket */
+            bucket: string;
+            /** Count */
+            count: number;
+        };
+        /** F9Cashflow */
+        F9Cashflow: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /**
+             * Balance As Of
+             * @description Date of the latest cash balance, if any
+             */
+            balance_as_of: string | null;
+            /**
+             * Excluded Old Receivables
+             * @description Overdue > 90 days, left out
+             */
+            excluded_old_receivables: string;
+            /** Included Deals */
+            included_deals: boolean;
+            /** Monthly Burn */
+            monthly_burn: string;
+            /** Opening Balance */
+            opening_balance: string;
+            /**
+             * Runway Weeks
+             * @description First week closing below zero; null = 13+
+             */
+            runway_weeks: number | null;
+            /** Weeks */
+            weeks: components["schemas"]["F9CashWeek"][];
+        };
+        /** F9CashWeek */
+        F9CashWeek: {
+            /** Closing */
+            closing: string;
+            /** Opening */
+            opening: string;
+            /** Payments */
+            payments: string;
+            /** Receipts */
+            receipts: string;
+            /**
+             * Week Start
+             * Format: date
+             */
+            week_start: string;
+        };
+        /** F9ClientBalance */
+        F9ClientBalance: {
+            /** Balance */
+            balance: string;
+            /** Client Id */
+            client_id: number;
+            /** Client Name */
+            client_name: string;
+            /** Invoices */
+            invoices: number;
+            /** Oldest Days Overdue */
+            oldest_days_overdue: number;
+        };
+        /** F9Compliance */
+        F9Compliance: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Notice */
+            notice: string;
+            /** Rows */
+            rows: components["schemas"]["F9ComplianceRow"][];
+            /**
+             * Rules Verified On
+             * Format: date
+             */
+            rules_verified_on: string;
+        };
+        /** F9ComplianceRow */
+        F9ComplianceRow: {
+            /** Days Left */
+            days_left: number;
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
+            /** Filed On */
+            filed_on: string | null;
+            /** Filing Id */
+            filing_id: number | null;
+            /** Label */
+            label: string;
+            /** Note */
+            note: string | null;
+            /**
+             * Obligation
+             * @enum {string}
+             */
+            obligation: "gstr1" | "gstr3b" | "tds_deposit" | "tds_return" | "advance_tax" | "pf_esi" | "ptax" | "gstr9";
+            /** Percent */
+            percent: number | null;
+            /** Period */
+            period: string;
+            /** Portal */
+            portal: string;
+            /** Reference */
+            reference: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "filed" | "overdue" | "due_soon" | "upcoming";
+        };
+        /** F9DealWon */
+        F9DealWon: {
+            deal: components["schemas"]["ItemOut"];
+            project: components["schemas"]["ItemOut"];
+        };
+        /** F9Draft */
+        F9Draft: {
+            /** Ai Connected */
+            ai_connected: boolean;
+            /** Notice */
+            notice?: string | null;
+            /** Text */
+            text: string;
+        };
+        /** F9GstMonth */
+        F9GstMonth: {
+            /** Cgst */
+            cgst: string;
+            /** Igst */
+            igst: string;
+            /** Invoices */
+            invoices: number;
+            /** Month */
+            month: string;
+            /** Notice */
+            notice: string;
+            /**
+             * Old Style Invoices
+             * @description Invoices with only tax_percent (no GST split)
+             */
+            old_style_invoices: number;
+            /** Sgst */
+            sgst: string;
+            /**
+             * Taxable
+             * @description Taxable value of intra + inter-state supplies
+             */
+            taxable: string;
+            /** Total Tax */
+            total_tax: string;
+            /**
+             * Zero Rated
+             * @description Exports under LUT (taxable value)
+             */
+            zero_rated: string;
+        };
         /** F9InvoiceTotals */
         F9InvoiceTotals: {
+            /**
+             * Balance
+             * @default 0.00
+             */
+            balance?: string;
+            /**
+             * Cgst
+             * @default 0.00
+             */
+            cgst?: string;
+            /**
+             * Currency
+             * @default INR
+             */
+            currency?: string;
+            /** Due On */
+            due_on?: string | null;
+            /** Gst Rate */
+            gst_rate?: number | null;
+            /**
+             * Igst
+             * @default 0.00
+             */
+            igst?: string;
             /** Invoice Id */
             invoice_id: number;
             /**
@@ -3357,14 +3829,39 @@ export interface components {
             lines: components["schemas"]["F9LineTotal"][];
             /** Number */
             number: string;
+            /**
+             * Settled
+             * @description Payments + TDS deducted
+             * @default 0.00
+             */
+            settled?: string;
+            /**
+             * Sgst
+             * @default 0.00
+             */
+            sgst?: string;
             /** Subtotal */
             subtotal: string;
+            /** Supply Type */
+            supply_type?: ("intra" | "inter" | "export_lut") | null;
             /** Tax */
             tax: string;
             /** Tax Percent */
             tax_percent: string;
             /** Total */
             total: string;
+        };
+        /** F9LessonIn */
+        F9LessonIn: {
+            /** Lesson */
+            lesson: string;
+        };
+        /** F9LessonProposed */
+        F9LessonProposed: {
+            /** Approval Id */
+            approval_id: number;
+            /** Status */
+            status: string;
         };
         /** F9LineTotal */
         F9LineTotal: {
@@ -3376,6 +3873,317 @@ export interface components {
             quantity: string;
             /** Rate */
             rate: string;
+        };
+        /** F9NextNumber */
+        F9NextNumber: {
+            /** Fy */
+            fy: string;
+            /** Number */
+            number: string;
+        };
+        /** F9Party */
+        F9Party: {
+            /** Address */
+            address: string;
+            /** Gstin */
+            gstin: string | null;
+            /** Name */
+            name: string;
+            /** State */
+            state: string | null;
+            /** State Code */
+            state_code: string | null;
+        };
+        /** F9PaymentIn */
+        F9PaymentIn: {
+            /**
+             * Amount
+             * @default 0
+             */
+            amount?: number | string;
+            /**
+             * Mode
+             * @default neft
+             * @enum {string}
+             */
+            mode?: "neft" | "upi" | "cheque" | "swift" | "cash" | "other";
+            /**
+             * Received On
+             * Format: date
+             */
+            received_on: string;
+            /**
+             * Ref
+             * @default
+             */
+            ref?: string;
+            /**
+             * Tds Deducted
+             * @default 0
+             */
+            tds_deducted?: number | string;
+        };
+        /** F9PaymentRecorded */
+        F9PaymentRecorded: {
+            /** Balance */
+            balance: string;
+            invoice: components["schemas"]["ItemOut"];
+            /** Paid */
+            paid: boolean;
+            payment: components["schemas"]["ItemOut"];
+        };
+        /** F9Pipeline */
+        F9Pipeline: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Lost */
+            lost: number;
+            /** Open Value */
+            open_value: string;
+            /** Stages */
+            stages: components["schemas"]["F9StageTotal"][];
+            /** Stale */
+            stale: components["schemas"]["F9StaleDeal"][];
+            /**
+             * Weighted Total
+             * @description Estimate: Σ value x probability, open deals
+             */
+            weighted_total: string;
+            /**
+             * Win Rate
+             * @description won / (won + lost), last 180 days
+             */
+            win_rate: string | null;
+            /** Won */
+            won: number;
+        };
+        /** F9PrintedInvoice */
+        F9PrintedInvoice: {
+            /** Amount In Words */
+            amount_in_words: string;
+            /** Bank */
+            bank: string | null;
+            /** Cgst */
+            cgst: string;
+            /** Currency */
+            currency: string;
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
+            /** Fx Rate */
+            fx_rate: string | null;
+            /** Gst Rate */
+            gst_rate: number | null;
+            /** Igst */
+            igst: string;
+            /**
+             * Issued On
+             * Format: date
+             */
+            issued_on: string;
+            /** Lines */
+            lines: components["schemas"]["F9LineTotal"][];
+            /** Lut Note */
+            lut_note: string | null;
+            /** Notice */
+            notice: string;
+            /** Number */
+            number: string;
+            /** Place Of Supply */
+            place_of_supply: string;
+            recipient: components["schemas"]["F9Party"];
+            /** Reverse Charge */
+            reverse_charge: boolean;
+            /** Sac */
+            sac: string;
+            /** Sgst */
+            sgst: string;
+            supplier: components["schemas"]["F9Party"];
+            /** Supply Type */
+            supply_type: ("intra" | "inter" | "export_lut") | null;
+            /** Tax */
+            tax: string;
+            /** Taxable */
+            taxable: string;
+            /** Total */
+            total: string;
+            /** Total Inr */
+            total_inr: string;
+        };
+        /** F9ReceivableRow */
+        F9ReceivableRow: {
+            /** Balance */
+            balance: string;
+            /** Bucket */
+            bucket: string;
+            /** Client Id */
+            client_id: number;
+            /** Client Name */
+            client_name: string;
+            /** Days Overdue */
+            days_overdue: number;
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
+            /** Invoice Id */
+            invoice_id: number;
+            /**
+             * Issued On
+             * Format: date
+             */
+            issued_on: string;
+            /** Number */
+            number: string;
+            /** Settled */
+            settled: string;
+            /** Total */
+            total: string;
+        };
+        /** F9Receivables */
+        F9Receivables: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Buckets */
+            buckets: components["schemas"]["F9Bucket"][];
+            /** Clients */
+            clients: components["schemas"]["F9ClientBalance"][];
+            /**
+             * Dso
+             * @description Receivables / last-90-days revenue x 90
+             */
+            dso: string | null;
+            /** Invoices */
+            invoices: components["schemas"]["F9ReceivableRow"][];
+            /** Overdue */
+            overdue: string;
+            /** Total */
+            total: string;
+        };
+        /** F9ReminderDraft */
+        F9ReminderDraft: {
+            /** Ai Connected */
+            ai_connected: boolean;
+            /** Balance */
+            balance: string;
+            /** Bucket */
+            bucket: string;
+            /** Days Overdue */
+            days_overdue: number;
+            /** Notice */
+            notice?: string | null;
+            /** Text */
+            text: string;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "gentle" | "firm" | "msme_notice";
+        };
+        /** F9ReviewDraft */
+        F9ReviewDraft: {
+            /** Ai Connected */
+            ai_connected: boolean;
+            /** Misses */
+            misses: string[];
+            /** Notice */
+            notice?: string | null;
+            /** Priorities */
+            priorities: string[];
+            scorecard: components["schemas"]["F9Scorecard"];
+            /** Wins */
+            wins: string[];
+        };
+        /** F9ReviewDraftIn */
+        F9ReviewDraftIn: {
+            /**
+             * Notes
+             * @default
+             */
+            notes?: string;
+            /** Week Start */
+            week_start?: string | null;
+        };
+        /** F9ReviewIn */
+        F9ReviewIn: {
+            /**
+             * Misses
+             * @default
+             */
+            misses?: string;
+            /** Priorities */
+            priorities?: string[];
+            /**
+             * Week Start
+             * Format: date
+             */
+            week_start: string;
+            /**
+             * Wins
+             * @default
+             */
+            wins?: string;
+        };
+        /** F9Scorecard */
+        F9Scorecard: {
+            kpis: components["schemas"]["Kpis"];
+            /** Notes */
+            notes: string[];
+            /** Red */
+            red: string[];
+            /**
+             * Week End
+             * Format: date
+             */
+            week_end: string;
+            /**
+             * Week Start
+             * Format: date
+             */
+            week_start: string;
+        };
+        /** F9StageTotal */
+        F9StageTotal: {
+            /** Count */
+            count: number;
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "lead" | "qualified" | "proposal" | "negotiation" | "won" | "lost";
+            /** Value */
+            value: string;
+            /** Weighted */
+            weighted: string;
+        };
+        /** F9StaleDeal */
+        F9StaleDeal: {
+            /** Deal Id */
+            deal_id: number;
+            /** Next Action */
+            next_action: string;
+            /** Next Action On */
+            next_action_on: string | null;
+            /** Reason */
+            reason: string;
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "lead" | "qualified" | "proposal" | "negotiation" | "won" | "lost";
+            /** Title */
+            title: string;
+            /** Value */
+            value: string;
         };
         /** F9Summary */
         F9Summary: {
@@ -3727,6 +4535,33 @@ export interface components {
             status?: string | null;
             /** Title */
             title?: string | null;
+        };
+        /** Kpis */
+        Kpis: {
+            /** Active Projects */
+            active_projects: number;
+            /** Collected */
+            collected: string;
+            /** Dso */
+            dso: string | null;
+            /** Overdue Amount */
+            overdue_amount: string;
+            /** Receivables */
+            receivables: string;
+            /**
+             * Red Projects
+             * @description null until project RAG exists (P2)
+             */
+            red_projects: number | null;
+            /** Revenue Invoiced */
+            revenue_invoiced: string;
+            /**
+             * Utilisation
+             * @description null until timesheets exist (P2)
+             */
+            utilisation: string | null;
+            /** Weighted Pipeline */
+            weighted_pipeline: string;
         };
         /** LoginIn */
         LoginIn: {
@@ -6937,6 +7772,230 @@ export interface operations {
             };
         };
     };
+    f9_cashflow_api_d_f9_cashflow_get: {
+        parameters: {
+            query?: {
+                include_deals?: boolean;
+                /** @description Also expect invoices overdue more than 90 days */
+                include_old?: boolean;
+                weeks?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9Cashflow"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_compliance_api_d_f9_compliance_get: {
+        parameters: {
+            query?: {
+                months?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9Compliance"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_deal_won_api_d_f9_deals__deal_id__won_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                deal_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9DealWon"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_gst_month_api_d_f9_gst__month__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                month: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9GstMonth"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_record_payment_api_d_f9_invoices__invoice_id__payments_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoice_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["F9PaymentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9PaymentRecorded"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_print_invoice_api_d_f9_invoices__invoice_id__print_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoice_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9PrintedInvoice"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_reminder_draft_api_d_f9_invoices__invoice_id__reminder_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoice_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9ReminderDraft"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     f9_invoice_totals_api_d_f9_invoices__invoice_id__totals_get: {
         parameters: {
             query?: never;
@@ -6955,6 +8014,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["F9InvoiceTotals"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_next_invoice_number_api_d_f9_invoices_next_number_get: {
+        parameters: {
+            query?: {
+                on?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9NextNumber"];
                 };
             };
             /** @description Validation Error */
@@ -7129,6 +8219,26 @@ export interface operations {
             };
         };
     };
+    f9_pipeline_api_d_f9_pipeline_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9Pipeline"];
+                };
+            };
+        };
+    };
     f9_project_board_api_d_f9_projects__project_id__board_get: {
         parameters: {
             query?: never;
@@ -7160,6 +8270,88 @@ export interface operations {
             };
         };
     };
+    f9_draft_proposal_api_d_f9_proposals__proposal_id__draft_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                proposal_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9Draft"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_receivables_api_d_f9_receivables_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9Receivables"];
+                };
+            };
+        };
+    };
+    f9_scorecard_api_d_f9_scorecard_get: {
+        parameters: {
+            query?: {
+                week?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9Scorecard"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     f9_summary_api_d_f9_summary_get: {
         parameters: {
             query?: never;
@@ -7176,6 +8368,107 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["F9Summary"];
+                };
+            };
+        };
+    };
+    f9_save_weekly_review_api_d_f9_weekly_review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["F9ReviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_weekly_lesson_api_d_f9_weekly_review__review_id__lesson_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                review_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["F9LessonIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9LessonProposed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    f9_weekly_review_draft_api_d_f9_weekly_review_draft_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["F9ReviewDraftIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F9ReviewDraft"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

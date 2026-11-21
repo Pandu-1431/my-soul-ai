@@ -2106,8 +2106,471 @@
     "title": "F9Board",
     "type": "object"
    },
+   "F9Bucket": {
+    "properties": {
+     "amount": {
+      "title": "Amount",
+      "type": "string"
+     },
+     "bucket": {
+      "title": "Bucket",
+      "type": "string"
+     },
+     "count": {
+      "title": "Count",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "bucket",
+     "count",
+     "amount"
+    ],
+    "title": "F9Bucket",
+    "type": "object"
+   },
+   "F9CashWeek": {
+    "properties": {
+     "closing": {
+      "title": "Closing",
+      "type": "string"
+     },
+     "opening": {
+      "title": "Opening",
+      "type": "string"
+     },
+     "payments": {
+      "title": "Payments",
+      "type": "string"
+     },
+     "receipts": {
+      "title": "Receipts",
+      "type": "string"
+     },
+     "week_start": {
+      "format": "date",
+      "title": "Week Start",
+      "type": "string"
+     }
+    },
+    "required": [
+     "week_start",
+     "opening",
+     "receipts",
+     "payments",
+     "closing"
+    ],
+    "title": "F9CashWeek",
+    "type": "object"
+   },
+   "F9Cashflow": {
+    "properties": {
+     "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+     },
+     "balance_as_of": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Date of the latest cash balance, if any",
+      "title": "Balance As Of"
+     },
+     "excluded_old_receivables": {
+      "description": "Overdue > 90 days, left out",
+      "title": "Excluded Old Receivables",
+      "type": "string"
+     },
+     "included_deals": {
+      "title": "Included Deals",
+      "type": "boolean"
+     },
+     "monthly_burn": {
+      "title": "Monthly Burn",
+      "type": "string"
+     },
+     "opening_balance": {
+      "title": "Opening Balance",
+      "type": "string"
+     },
+     "runway_weeks": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "First week closing below zero; null = 13+",
+      "title": "Runway Weeks"
+     },
+     "weeks": {
+      "items": {
+       "$ref": "#/components/schemas/F9CashWeek"
+      },
+      "title": "Weeks",
+      "type": "array"
+     }
+    },
+    "required": [
+     "as_of",
+     "opening_balance",
+     "balance_as_of",
+     "weeks",
+     "runway_weeks",
+     "monthly_burn",
+     "included_deals",
+     "excluded_old_receivables"
+    ],
+    "title": "F9Cashflow",
+    "type": "object"
+   },
+   "F9ClientBalance": {
+    "properties": {
+     "balance": {
+      "title": "Balance",
+      "type": "string"
+     },
+     "client_id": {
+      "title": "Client Id",
+      "type": "integer"
+     },
+     "client_name": {
+      "title": "Client Name",
+      "type": "string"
+     },
+     "invoices": {
+      "title": "Invoices",
+      "type": "integer"
+     },
+     "oldest_days_overdue": {
+      "title": "Oldest Days Overdue",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "client_id",
+     "client_name",
+     "balance",
+     "invoices",
+     "oldest_days_overdue"
+    ],
+    "title": "F9ClientBalance",
+    "type": "object"
+   },
+   "F9Compliance": {
+    "properties": {
+     "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+     },
+     "notice": {
+      "title": "Notice",
+      "type": "string"
+     },
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/F9ComplianceRow"
+      },
+      "title": "Rows",
+      "type": "array"
+     },
+     "rules_verified_on": {
+      "format": "date",
+      "title": "Rules Verified On",
+      "type": "string"
+     }
+    },
+    "required": [
+     "as_of",
+     "rules_verified_on",
+     "rows",
+     "notice"
+    ],
+    "title": "F9Compliance",
+    "type": "object"
+   },
+   "F9ComplianceRow": {
+    "properties": {
+     "days_left": {
+      "title": "Days Left",
+      "type": "integer"
+     },
+     "due_on": {
+      "format": "date",
+      "title": "Due On",
+      "type": "string"
+     },
+     "filed_on": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Filed On"
+     },
+     "filing_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Filing Id"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "obligation": {
+      "enum": [
+       "gstr1",
+       "gstr3b",
+       "tds_deposit",
+       "tds_return",
+       "advance_tax",
+       "pf_esi",
+       "ptax",
+       "gstr9"
+      ],
+      "title": "Obligation",
+      "type": "string"
+     },
+     "percent": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Percent"
+     },
+     "period": {
+      "title": "Period",
+      "type": "string"
+     },
+     "portal": {
+      "title": "Portal",
+      "type": "string"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     },
+     "status": {
+      "enum": [
+       "filed",
+       "overdue",
+       "due_soon",
+       "upcoming"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "obligation",
+     "label",
+     "period",
+     "due_on",
+     "status",
+     "days_left",
+     "percent",
+     "note",
+     "portal",
+     "filing_id",
+     "filed_on",
+     "reference"
+    ],
+    "title": "F9ComplianceRow",
+    "type": "object"
+   },
+   "F9DealWon": {
+    "properties": {
+     "deal": {
+      "$ref": "#/components/schemas/ItemOut"
+     },
+     "project": {
+      "$ref": "#/components/schemas/ItemOut"
+     }
+    },
+    "required": [
+     "deal",
+     "project"
+    ],
+    "title": "F9DealWon",
+    "type": "object"
+   },
+   "F9Draft": {
+    "properties": {
+     "ai_connected": {
+      "title": "Ai Connected",
+      "type": "boolean"
+     },
+     "notice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notice"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "ai_connected"
+    ],
+    "title": "F9Draft",
+    "type": "object"
+   },
+   "F9GstMonth": {
+    "properties": {
+     "cgst": {
+      "title": "Cgst",
+      "type": "string"
+     },
+     "igst": {
+      "title": "Igst",
+      "type": "string"
+     },
+     "invoices": {
+      "title": "Invoices",
+      "type": "integer"
+     },
+     "month": {
+      "title": "Month",
+      "type": "string"
+     },
+     "notice": {
+      "title": "Notice",
+      "type": "string"
+     },
+     "old_style_invoices": {
+      "description": "Invoices with only tax_percent (no GST split)",
+      "title": "Old Style Invoices",
+      "type": "integer"
+     },
+     "sgst": {
+      "title": "Sgst",
+      "type": "string"
+     },
+     "taxable": {
+      "description": "Taxable value of intra + inter-state supplies",
+      "title": "Taxable",
+      "type": "string"
+     },
+     "total_tax": {
+      "title": "Total Tax",
+      "type": "string"
+     },
+     "zero_rated": {
+      "description": "Exports under LUT (taxable value)",
+      "title": "Zero Rated",
+      "type": "string"
+     }
+    },
+    "required": [
+     "month",
+     "invoices",
+     "taxable",
+     "cgst",
+     "sgst",
+     "igst",
+     "zero_rated",
+     "total_tax",
+     "old_style_invoices",
+     "notice"
+    ],
+    "title": "F9GstMonth",
+    "type": "object"
+   },
    "F9InvoiceTotals": {
     "properties": {
+     "balance": {
+      "default": "0.00",
+      "title": "Balance",
+      "type": "string"
+     },
+     "cgst": {
+      "default": "0.00",
+      "title": "Cgst",
+      "type": "string"
+     },
+     "currency": {
+      "default": "INR",
+      "title": "Currency",
+      "type": "string"
+     },
+     "due_on": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due On"
+     },
+     "gst_rate": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gst Rate"
+     },
+     "igst": {
+      "default": "0.00",
+      "title": "Igst",
+      "type": "string"
+     },
      "invoice_id": {
       "title": "Invoice Id",
       "type": "integer"
@@ -2132,9 +2595,36 @@
       "title": "Number",
       "type": "string"
      },
+     "settled": {
+      "default": "0.00",
+      "description": "Payments + TDS deducted",
+      "title": "Settled",
+      "type": "string"
+     },
+     "sgst": {
+      "default": "0.00",
+      "title": "Sgst",
+      "type": "string"
+     },
      "subtotal": {
       "title": "Subtotal",
       "type": "string"
+     },
+     "supply_type": {
+      "anyOf": [
+       {
+        "enum": [
+         "intra",
+         "inter",
+         "export_lut"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Supply Type"
      },
      "tax": {
       "title": "Tax",
@@ -2160,6 +2650,40 @@
      "total"
     ],
     "title": "F9InvoiceTotals",
+    "type": "object"
+   },
+   "F9LessonIn": {
+    "additionalProperties": false,
+    "properties": {
+     "lesson": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Lesson",
+      "type": "string"
+     }
+    },
+    "required": [
+     "lesson"
+    ],
+    "title": "F9LessonIn",
+    "type": "object"
+   },
+   "F9LessonProposed": {
+    "properties": {
+     "approval_id": {
+      "title": "Approval Id",
+      "type": "integer"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "approval_id",
+     "status"
+    ],
+    "title": "F9LessonProposed",
     "type": "object"
    },
    "F9LineTotal": {
@@ -2188,6 +2712,827 @@
      "amount"
     ],
     "title": "F9LineTotal",
+    "type": "object"
+   },
+   "F9NextNumber": {
+    "properties": {
+     "fy": {
+      "title": "Fy",
+      "type": "string"
+     },
+     "number": {
+      "title": "Number",
+      "type": "string"
+     }
+    },
+    "required": [
+     "number",
+     "fy"
+    ],
+    "title": "F9NextNumber",
+    "type": "object"
+   },
+   "F9Party": {
+    "properties": {
+     "address": {
+      "title": "Address",
+      "type": "string"
+     },
+     "gstin": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gstin"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "state": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "State"
+     },
+     "state_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "State Code"
+     }
+    },
+    "required": [
+     "name",
+     "gstin",
+     "state_code",
+     "state",
+     "address"
+    ],
+    "title": "F9Party",
+    "type": "object"
+   },
+   "F9PaymentIn": {
+    "additionalProperties": false,
+    "properties": {
+     "amount": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "default": "0",
+      "title": "Amount"
+     },
+     "mode": {
+      "default": "neft",
+      "enum": [
+       "neft",
+       "upi",
+       "cheque",
+       "swift",
+       "cash",
+       "other"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "received_on": {
+      "format": "date",
+      "title": "Received On",
+      "type": "string"
+     },
+     "ref": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Ref",
+      "type": "string"
+     },
+     "tds_deducted": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "default": "0",
+      "title": "Tds Deducted"
+     }
+    },
+    "required": [
+     "received_on"
+    ],
+    "title": "F9PaymentIn",
+    "type": "object"
+   },
+   "F9PaymentRecorded": {
+    "properties": {
+     "balance": {
+      "title": "Balance",
+      "type": "string"
+     },
+     "invoice": {
+      "$ref": "#/components/schemas/ItemOut"
+     },
+     "paid": {
+      "title": "Paid",
+      "type": "boolean"
+     },
+     "payment": {
+      "$ref": "#/components/schemas/ItemOut"
+     }
+    },
+    "required": [
+     "payment",
+     "invoice",
+     "balance",
+     "paid"
+    ],
+    "title": "F9PaymentRecorded",
+    "type": "object"
+   },
+   "F9Pipeline": {
+    "properties": {
+     "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+     },
+     "lost": {
+      "title": "Lost",
+      "type": "integer"
+     },
+     "open_value": {
+      "title": "Open Value",
+      "type": "string"
+     },
+     "stages": {
+      "items": {
+       "$ref": "#/components/schemas/F9StageTotal"
+      },
+      "title": "Stages",
+      "type": "array"
+     },
+     "stale": {
+      "items": {
+       "$ref": "#/components/schemas/F9StaleDeal"
+      },
+      "title": "Stale",
+      "type": "array"
+     },
+     "weighted_total": {
+      "description": "Estimate: \u03a3 value x probability, open deals",
+      "title": "Weighted Total",
+      "type": "string"
+     },
+     "win_rate": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "won / (won + lost), last 180 days",
+      "title": "Win Rate"
+     },
+     "won": {
+      "title": "Won",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "stages",
+     "open_value",
+     "weighted_total",
+     "stale",
+     "win_rate",
+     "won",
+     "lost",
+     "as_of"
+    ],
+    "title": "F9Pipeline",
+    "type": "object"
+   },
+   "F9PrintedInvoice": {
+    "properties": {
+     "amount_in_words": {
+      "title": "Amount In Words",
+      "type": "string"
+     },
+     "bank": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bank"
+     },
+     "cgst": {
+      "title": "Cgst",
+      "type": "string"
+     },
+     "currency": {
+      "title": "Currency",
+      "type": "string"
+     },
+     "due_on": {
+      "format": "date",
+      "title": "Due On",
+      "type": "string"
+     },
+     "fx_rate": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fx Rate"
+     },
+     "gst_rate": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gst Rate"
+     },
+     "igst": {
+      "title": "Igst",
+      "type": "string"
+     },
+     "issued_on": {
+      "format": "date",
+      "title": "Issued On",
+      "type": "string"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/F9LineTotal"
+      },
+      "title": "Lines",
+      "type": "array"
+     },
+     "lut_note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lut Note"
+     },
+     "notice": {
+      "title": "Notice",
+      "type": "string"
+     },
+     "number": {
+      "title": "Number",
+      "type": "string"
+     },
+     "place_of_supply": {
+      "title": "Place Of Supply",
+      "type": "string"
+     },
+     "recipient": {
+      "$ref": "#/components/schemas/F9Party"
+     },
+     "reverse_charge": {
+      "title": "Reverse Charge",
+      "type": "boolean"
+     },
+     "sac": {
+      "title": "Sac",
+      "type": "string"
+     },
+     "sgst": {
+      "title": "Sgst",
+      "type": "string"
+     },
+     "supplier": {
+      "$ref": "#/components/schemas/F9Party"
+     },
+     "supply_type": {
+      "anyOf": [
+       {
+        "enum": [
+         "intra",
+         "inter",
+         "export_lut"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Supply Type"
+     },
+     "tax": {
+      "title": "Tax",
+      "type": "string"
+     },
+     "taxable": {
+      "title": "Taxable",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "string"
+     },
+     "total_inr": {
+      "title": "Total Inr",
+      "type": "string"
+     }
+    },
+    "required": [
+     "number",
+     "issued_on",
+     "due_on",
+     "supplier",
+     "recipient",
+     "place_of_supply",
+     "supply_type",
+     "sac",
+     "reverse_charge",
+     "lines",
+     "taxable",
+     "gst_rate",
+     "cgst",
+     "sgst",
+     "igst",
+     "tax",
+     "total",
+     "currency",
+     "fx_rate",
+     "total_inr",
+     "amount_in_words",
+     "lut_note",
+     "bank",
+     "notice"
+    ],
+    "title": "F9PrintedInvoice",
+    "type": "object"
+   },
+   "F9ReceivableRow": {
+    "properties": {
+     "balance": {
+      "title": "Balance",
+      "type": "string"
+     },
+     "bucket": {
+      "title": "Bucket",
+      "type": "string"
+     },
+     "client_id": {
+      "title": "Client Id",
+      "type": "integer"
+     },
+     "client_name": {
+      "title": "Client Name",
+      "type": "string"
+     },
+     "days_overdue": {
+      "title": "Days Overdue",
+      "type": "integer"
+     },
+     "due_on": {
+      "format": "date",
+      "title": "Due On",
+      "type": "string"
+     },
+     "invoice_id": {
+      "title": "Invoice Id",
+      "type": "integer"
+     },
+     "issued_on": {
+      "format": "date",
+      "title": "Issued On",
+      "type": "string"
+     },
+     "number": {
+      "title": "Number",
+      "type": "string"
+     },
+     "settled": {
+      "title": "Settled",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "string"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "number",
+     "client_id",
+     "client_name",
+     "issued_on",
+     "due_on",
+     "total",
+     "settled",
+     "balance",
+     "days_overdue",
+     "bucket"
+    ],
+    "title": "F9ReceivableRow",
+    "type": "object"
+   },
+   "F9Receivables": {
+    "properties": {
+     "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+     },
+     "buckets": {
+      "items": {
+       "$ref": "#/components/schemas/F9Bucket"
+      },
+      "title": "Buckets",
+      "type": "array"
+     },
+     "clients": {
+      "items": {
+       "$ref": "#/components/schemas/F9ClientBalance"
+      },
+      "title": "Clients",
+      "type": "array"
+     },
+     "dso": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Receivables / last-90-days revenue x 90",
+      "title": "Dso"
+     },
+     "invoices": {
+      "items": {
+       "$ref": "#/components/schemas/F9ReceivableRow"
+      },
+      "title": "Invoices",
+      "type": "array"
+     },
+     "overdue": {
+      "title": "Overdue",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "string"
+     }
+    },
+    "required": [
+     "as_of",
+     "total",
+     "overdue",
+     "buckets",
+     "clients",
+     "invoices",
+     "dso"
+    ],
+    "title": "F9Receivables",
+    "type": "object"
+   },
+   "F9ReminderDraft": {
+    "properties": {
+     "ai_connected": {
+      "title": "Ai Connected",
+      "type": "boolean"
+     },
+     "balance": {
+      "title": "Balance",
+      "type": "string"
+     },
+     "bucket": {
+      "title": "Bucket",
+      "type": "string"
+     },
+     "days_overdue": {
+      "title": "Days Overdue",
+      "type": "integer"
+     },
+     "notice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notice"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     },
+     "tone": {
+      "enum": [
+       "gentle",
+       "firm",
+       "msme_notice"
+      ],
+      "title": "Tone",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "ai_connected",
+     "bucket",
+     "tone",
+     "days_overdue",
+     "balance"
+    ],
+    "title": "F9ReminderDraft",
+    "type": "object"
+   },
+   "F9ReviewDraft": {
+    "properties": {
+     "ai_connected": {
+      "title": "Ai Connected",
+      "type": "boolean"
+     },
+     "misses": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Misses",
+      "type": "array"
+     },
+     "notice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notice"
+     },
+     "priorities": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Priorities",
+      "type": "array"
+     },
+     "scorecard": {
+      "$ref": "#/components/schemas/F9Scorecard"
+     },
+     "wins": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Wins",
+      "type": "array"
+     }
+    },
+    "required": [
+     "wins",
+     "misses",
+     "priorities",
+     "ai_connected",
+     "scorecard"
+    ],
+    "title": "F9ReviewDraft",
+    "type": "object"
+   },
+   "F9ReviewDraftIn": {
+    "additionalProperties": false,
+    "properties": {
+     "notes": {
+      "default": "",
+      "maxLength": 5000,
+      "title": "Notes",
+      "type": "string"
+     },
+     "week_start": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Week Start"
+     }
+    },
+    "title": "F9ReviewDraftIn",
+    "type": "object"
+   },
+   "F9ReviewIn": {
+    "additionalProperties": false,
+    "properties": {
+     "misses": {
+      "default": "",
+      "maxLength": 5000,
+      "title": "Misses",
+      "type": "string"
+     },
+     "priorities": {
+      "items": {
+       "maxLength": 200,
+       "type": "string"
+      },
+      "maxItems": 3,
+      "title": "Priorities",
+      "type": "array"
+     },
+     "week_start": {
+      "format": "date",
+      "title": "Week Start",
+      "type": "string"
+     },
+     "wins": {
+      "default": "",
+      "maxLength": 5000,
+      "title": "Wins",
+      "type": "string"
+     }
+    },
+    "required": [
+     "week_start"
+    ],
+    "title": "F9ReviewIn",
+    "type": "object"
+   },
+   "F9Scorecard": {
+    "properties": {
+     "kpis": {
+      "$ref": "#/components/schemas/Kpis"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "red": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Red",
+      "type": "array"
+     },
+     "week_end": {
+      "format": "date",
+      "title": "Week End",
+      "type": "string"
+     },
+     "week_start": {
+      "format": "date",
+      "title": "Week Start",
+      "type": "string"
+     }
+    },
+    "required": [
+     "week_start",
+     "week_end",
+     "kpis",
+     "red",
+     "notes"
+    ],
+    "title": "F9Scorecard",
+    "type": "object"
+   },
+   "F9StageTotal": {
+    "properties": {
+     "count": {
+      "title": "Count",
+      "type": "integer"
+     },
+     "stage": {
+      "enum": [
+       "lead",
+       "qualified",
+       "proposal",
+       "negotiation",
+       "won",
+       "lost"
+      ],
+      "title": "Stage",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "string"
+     },
+     "weighted": {
+      "title": "Weighted",
+      "type": "string"
+     }
+    },
+    "required": [
+     "stage",
+     "count",
+     "value",
+     "weighted"
+    ],
+    "title": "F9StageTotal",
+    "type": "object"
+   },
+   "F9StaleDeal": {
+    "properties": {
+     "deal_id": {
+      "title": "Deal Id",
+      "type": "integer"
+     },
+     "next_action": {
+      "title": "Next Action",
+      "type": "string"
+     },
+     "next_action_on": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Action On"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     },
+     "stage": {
+      "enum": [
+       "lead",
+       "qualified",
+       "proposal",
+       "negotiation",
+       "won",
+       "lost"
+      ],
+      "title": "Stage",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "string"
+     }
+    },
+    "required": [
+     "deal_id",
+     "title",
+     "stage",
+     "value",
+     "next_action",
+     "next_action_on",
+     "reason"
+    ],
+    "title": "F9StaleDeal",
     "type": "object"
    },
    "F9Summary": {
@@ -3070,6 +4415,83 @@
      }
     },
     "title": "ItemUpdate",
+    "type": "object"
+   },
+   "Kpis": {
+    "additionalProperties": false,
+    "properties": {
+     "active_projects": {
+      "title": "Active Projects",
+      "type": "integer"
+     },
+     "collected": {
+      "title": "Collected",
+      "type": "string"
+     },
+     "dso": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dso"
+     },
+     "overdue_amount": {
+      "title": "Overdue Amount",
+      "type": "string"
+     },
+     "receivables": {
+      "title": "Receivables",
+      "type": "string"
+     },
+     "red_projects": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "null until project RAG exists (P2)",
+      "title": "Red Projects"
+     },
+     "revenue_invoiced": {
+      "title": "Revenue Invoiced",
+      "type": "string"
+     },
+     "utilisation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "null until timesheets exist (P2)",
+      "title": "Utilisation"
+     },
+     "weighted_pipeline": {
+      "title": "Weighted Pipeline",
+      "type": "string"
+     }
+    },
+    "required": [
+     "revenue_invoiced",
+     "collected",
+     "weighted_pipeline",
+     "receivables",
+     "overdue_amount",
+     "dso",
+     "utilisation",
+     "active_projects",
+     "red_projects"
+    ],
+    "title": "Kpis",
     "type": "object"
    },
    "LoginIn": {
@@ -10430,6 +11852,394 @@
     ]
    }
   },
+  "/api/d/f9/cashflow": {
+   "get": {
+    "operationId": "f9_cashflow_api_d_f9_cashflow_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "weeks",
+      "required": false,
+      "schema": {
+       "default": 13,
+       "maximum": 26,
+       "minimum": 1,
+       "title": "Weeks",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "include_deals",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Include Deals",
+       "type": "boolean"
+      }
+     },
+     {
+      "description": "Also expect invoices overdue more than 90 days",
+      "in": "query",
+      "name": "include_old",
+      "required": false,
+      "schema": {
+       "default": false,
+       "description": "Also expect invoices overdue more than 90 days",
+       "title": "Include Old",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9Cashflow"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Cashflow",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/compliance": {
+   "get": {
+    "operationId": "f9_compliance_api_d_f9_compliance_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "months",
+      "required": false,
+      "schema": {
+       "default": 3,
+       "maximum": 12,
+       "minimum": 1,
+       "title": "Months",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9Compliance"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Compliance",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/deals/{deal_id}/won": {
+   "post": {
+    "description": "Marks the deal won and opens an active project (budget = deal value).",
+    "operationId": "f9_deal_won_api_d_f9_deals__deal_id__won_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "deal_id",
+      "required": true,
+      "schema": {
+       "title": "Deal Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9DealWon"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Deal Won",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/gst/{month}": {
+   "get": {
+    "description": "Outward-supply totals of the month's issued GST invoices (GSTR-1 / 3B prep).",
+    "operationId": "f9_gst_month_api_d_f9_gst__month__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "month",
+      "required": true,
+      "schema": {
+       "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+       "title": "Month",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9GstMonth"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Gst Month",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/invoices/next-number": {
+   "get": {
+    "operationId": "f9_next_invoice_number_api_d_f9_invoices_next_number_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "on",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "On"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9NextNumber"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Next Invoice Number",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/invoices/{invoice_id}/payments": {
+   "post": {
+    "description": "Records a payment (and TDS the client withheld). When the invoice is settled it is\nmarked paid on the payment date.",
+    "operationId": "f9_record_payment_api_d_f9_invoices__invoice_id__payments_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "invoice_id",
+      "required": true,
+      "schema": {
+       "title": "Invoice Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/F9PaymentIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9PaymentRecorded"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Record Payment",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/invoices/{invoice_id}/print": {
+   "get": {
+    "description": "The fields a tax invoice needs under Rule 46 of the CGST Rules.",
+    "operationId": "f9_print_invoice_api_d_f9_invoices__invoice_id__print_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "invoice_id",
+      "required": true,
+      "schema": {
+       "title": "Invoice Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9PrintedInvoice"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Print Invoice",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/invoices/{invoice_id}/reminder": {
+   "post": {
+    "description": "Draft only: the owner copies the text. Nothing is sent.",
+    "operationId": "f9_reminder_draft_api_d_f9_invoices__invoice_id__reminder_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "invoice_id",
+      "required": true,
+      "schema": {
+       "title": "Invoice Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9ReminderDraft"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Reminder Draft",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
   "/api/d/f9/invoices/{invoice_id}/totals": {
    "get": {
     "operationId": "f9_invoice_totals_api_d_f9_invoices__invoice_id__totals_get",
@@ -10717,6 +12527,27 @@
     ]
    }
   },
+  "/api/d/f9/pipeline": {
+   "get": {
+    "operationId": "f9_pipeline_api_d_f9_pipeline_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9Pipeline"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "F9 Pipeline",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
   "/api/d/f9/projects/{project_id}/board": {
    "get": {
     "operationId": "f9_project_board_api_d_f9_projects__project_id__board_get",
@@ -10759,6 +12590,120 @@
     ]
    }
   },
+  "/api/d/f9/proposals/{proposal_id}/draft": {
+   "post": {
+    "operationId": "f9_draft_proposal_api_d_f9_proposals__proposal_id__draft_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "proposal_id",
+      "required": true,
+      "schema": {
+       "title": "Proposal Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9Draft"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Draft Proposal",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/receivables": {
+   "get": {
+    "operationId": "f9_receivables_api_d_f9_receivables_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9Receivables"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "F9 Receivables",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/scorecard": {
+   "get": {
+    "description": "Live KPIs for the week containing `week` (default: this week, Monday start).",
+    "operationId": "f9_scorecard_api_d_f9_scorecard_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "week",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Week"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9Scorecard"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Scorecard",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
   "/api/d/f9/summary": {
    "get": {
     "operationId": "f9_summary_api_d_f9_summary_get",
@@ -10775,6 +12720,142 @@
      }
     },
     "summary": "F9 Summary",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/weekly-review": {
+   "post": {
+    "description": "Saves the review with a frozen snapshot of this week's KPIs (409 if the week exists).",
+    "operationId": "f9_save_weekly_review_api_d_f9_weekly_review_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/F9ReviewIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Save Weekly Review",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/weekly-review/draft": {
+   "post": {
+    "operationId": "f9_weekly_review_draft_api_d_f9_weekly_review_draft_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/F9ReviewDraftIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9ReviewDraft"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Weekly Review Draft",
+    "tags": [
+     "f9"
+    ]
+   }
+  },
+  "/api/d/f9/weekly-review/{review_id}/lesson": {
+   "post": {
+    "description": "Queues \"save this week's lesson\" as a memory; it waits in the Approvals inbox.",
+    "operationId": "f9_weekly_lesson_api_d_f9_weekly_review__review_id__lesson_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "review_id",
+      "required": true,
+      "schema": {
+       "title": "Review Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/F9LessonIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/F9LessonProposed"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "F9 Weekly Lesson",
     "tags": [
      "f9"
     ]

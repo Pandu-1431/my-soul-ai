@@ -4,6 +4,7 @@ import { type FormEvent, useState } from "react";
 
 import { Button, Card, Empty, ErrorText, Field, Input } from "@/components/ui";
 
+import { isValidGstin } from "./pro";
 import { type ClientData, type ClientItem, f9, message } from "./types";
 
 function ClientForm({
@@ -19,6 +20,13 @@ function ClientForm({
   const [contact, setContact] = useState(initial?.data.contact_name ?? "");
   const [email, setEmail] = useState(initial?.data.email ?? "");
   const [phone, setPhone] = useState(initial?.data.phone ?? "");
+  const [gstin, setGstin] = useState(initial?.data.gstin ?? "");
+  const [address, setAddress] = useState(initial?.data.address ?? "");
+  const [pincode, setPincode] = useState(initial?.data.pincode ?? "");
+  const [terms, setTerms] = useState(String(initial?.data.payment_terms_days ?? 15));
+  const [tds, setTds] = useState(initial?.data.tds_percent ?? "0");
+  const [country, setCountry] = useState(initial?.data.country ?? "IN");
+  const gstinProblem = gstin.trim() && !isValidGstin(gstin) ? "GSTIN check character does not match" : "";
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -26,7 +34,19 @@ function ClientForm({
     event.preventDefault();
     setBusy(true);
     setError("");
-    const data: ClientData = { contact_name: contact, email: email.trim() || null, phone: phone.trim() || null };
+    const cleanGstin = gstin.trim().toUpperCase() || null;
+    const data: ClientData = {
+      contact_name: contact,
+      email: email.trim() || null,
+      phone: phone.trim() || null,
+      gstin: cleanGstin,
+      state_code: cleanGstin ? cleanGstin.slice(0, 2) : (initial?.data.state_code ?? null),
+      address: address.trim(),
+      pincode: pincode.trim() || null,
+      payment_terms_days: Number(terms),
+      tds_percent: tds || "0",
+      country: country.trim().toUpperCase() || "IN",
+    };
     try {
       if (initial) await f9.update<ClientData>(initial.id, { title: name, data });
       else {
@@ -35,6 +55,9 @@ function ClientForm({
         setContact("");
         setEmail("");
         setPhone("");
+        setGstin("");
+        setAddress("");
+        setPincode("");
       }
       onSaved();
     } catch (err) {
@@ -59,10 +82,29 @@ function ClientForm({
         <Field label="Phone (optional)">
           <Input type="tel" maxLength={30} value={phone} onChange={(e) => setPhone(e.target.value)} />
         </Field>
+        <Field label="GSTIN (optional)">
+          <Input maxLength={15} value={gstin} onChange={(e) => setGstin(e.target.value)} placeholder="37ABCDE1234F1Z5" />
+        </Field>
+        <Field label="Country code">
+          <Input maxLength={2} value={country} onChange={(e) => setCountry(e.target.value)} />
+        </Field>
+        <Field label="Billing address">
+          <Input maxLength={500} value={address} onChange={(e) => setAddress(e.target.value)} />
+        </Field>
+        <Field label="PIN code">
+          <Input inputMode="numeric" maxLength={6} value={pincode} onChange={(e) => setPincode(e.target.value)} />
+        </Field>
+        <Field label="Payment terms (days)">
+          <Input inputMode="numeric" value={terms} onChange={(e) => setTerms(e.target.value)} />
+        </Field>
+        <Field label="TDS the client deducts %">
+          <Input inputMode="decimal" value={tds} onChange={(e) => setTds(e.target.value)} />
+        </Field>
       </div>
+      {gstinProblem && <p className="text-xs text-warning">{gstinProblem}</p>}
       <ErrorText>{error}</ErrorText>
       <div className="flex gap-2">
-        <Button type="submit" disabled={busy} className="flex-1 sm:flex-none">
+        <Button type="submit" disabled={busy || !!gstinProblem} className="flex-1 sm:flex-none">
           {busy ? "Saving…" : initial ? "Save changes" : "Add client"}
         </Button>
         {onCancel && (
@@ -132,7 +174,9 @@ export function ClientsPanel({
                     )}
                     {c.data.phone && ` · ${c.data.phone}`}
                   </div>
-                  <div className="mt-0.5 text-xs text-muted">{projectCount(c.id)} project(s)</div>
+                  <div className="mt-0.5 text-xs text-muted">
+                    {projectCount(c.id)} project(s) · {c.data.gstin ? `GSTIN ${c.data.gstin}` : "No GSTIN"} · {c.data.payment_terms_days ?? 15}-day terms
+                  </div>
                 </div>
                 <div className="flex shrink-0 flex-col items-end gap-1">
                   <Button variant="ghost" onClick={() => setEditing(c.id)} aria-label={`Edit ${c.title}`}>
