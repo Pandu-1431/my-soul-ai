@@ -103,6 +103,24 @@
     "title": "ApprovalOut",
     "type": "object"
    },
+   "ApprovalRef": {
+    "properties": {
+     "approval_id": {
+      "title": "Approval Id",
+      "type": "integer"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "approval_id",
+     "status"
+    ],
+    "title": "ApprovalRef",
+    "type": "object"
+   },
    "ApproveIn": {
     "properties": {
      "fingerprint": {
@@ -264,6 +282,143 @@
      "formula"
     ],
     "title": "CagrOut",
+    "type": "object"
+   },
+   "CalibrationBucket": {
+    "properties": {
+     "band": {
+      "title": "Band",
+      "type": "string"
+     },
+     "hit_rate_percent": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hit Rate Percent"
+     },
+     "mean_confidence_percent": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mean Confidence Percent"
+     },
+     "n": {
+      "title": "N",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "band",
+     "n",
+     "hit_rate_percent",
+     "mean_confidence_percent"
+    ],
+    "title": "CalibrationBucket",
+    "type": "object"
+   },
+   "CalibrationOut": {
+    "properties": {
+     "brier": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Brier"
+     },
+     "buckets": {
+      "items": {
+       "$ref": "#/components/schemas/CalibrationBucket"
+      },
+      "title": "Buckets",
+      "type": "array"
+     },
+     "formula": {
+      "title": "Formula",
+      "type": "string"
+     },
+     "grid": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Grid",
+      "type": "object"
+     },
+     "n": {
+      "title": "N",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "n",
+     "brier",
+     "buckets",
+     "grid",
+     "formula"
+    ],
+    "title": "CalibrationOut",
+    "type": "object"
+   },
+   "CashFlowIn-Input": {
+    "additionalProperties": false,
+    "properties": {
+     "amount": {
+      "anyOf": [
+       {
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Amount"
+     },
+     "on": {
+      "format": "date",
+      "title": "On",
+      "type": "string"
+     }
+    },
+    "required": [
+     "on",
+     "amount"
+    ],
+    "title": "CashFlowIn",
+    "type": "object"
+   },
+   "CashFlowIn-Output": {
+    "additionalProperties": false,
+    "properties": {
+     "amount": {
+      "title": "Amount",
+      "type": "string"
+     },
+     "on": {
+      "format": "date",
+      "title": "On",
+      "type": "string"
+     }
+    },
+    "required": [
+     "on",
+     "amount"
+    ],
+    "title": "CashFlowIn",
     "type": "object"
    },
    "ChatMemoryOut": {
@@ -507,6 +662,47 @@
      "language"
     ],
     "title": "CorrectRequest",
+    "type": "object"
+   },
+   "CritiqueItem": {
+    "properties": {
+     "assumption": {
+      "maxLength": 1000,
+      "title": "Assumption",
+      "type": "string"
+     },
+     "cheapest_test": {
+      "maxLength": 1000,
+      "title": "Cheapest Test",
+      "type": "string"
+     }
+    },
+    "required": [
+     "assumption",
+     "cheapest_test"
+    ],
+    "title": "CritiqueItem",
+    "type": "object"
+   },
+   "CritiqueOut": {
+    "properties": {
+     "connected": {
+      "title": "Connected",
+      "type": "boolean"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/CritiqueItem"
+      },
+      "title": "Items",
+      "type": "array"
+     }
+    },
+    "required": [
+     "items",
+     "connected"
+    ],
+    "title": "CritiqueOut",
     "type": "object"
    },
    "DailyHabitStreak": {
@@ -829,6 +1025,56 @@
      "description"
     ],
     "title": "DepartmentOut",
+    "type": "object"
+   },
+   "DevilIn": {
+    "additionalProperties": false,
+    "properties": {
+     "thesis": {
+      "maxLength": 5000,
+      "minLength": 1,
+      "title": "Thesis",
+      "type": "string"
+     }
+    },
+    "required": [
+     "thesis"
+    ],
+    "title": "DevilIn",
+    "type": "object"
+   },
+   "DevilOut": {
+    "properties": {
+     "base_rate_questions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Base Rate Questions",
+      "type": "array"
+     },
+     "connected": {
+      "title": "Connected",
+      "type": "boolean"
+     },
+     "counter_arguments": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Counter Arguments",
+      "type": "array"
+     },
+     "disclaimer": {
+      "title": "Disclaimer",
+      "type": "string"
+     }
+    },
+    "required": [
+     "counter_arguments",
+     "base_rate_questions",
+     "connected",
+     "disclaimer"
+    ],
+    "title": "DevilOut",
     "type": "object"
    },
    "Discovery": {
@@ -1411,6 +1657,117 @@
     "title": "HTTPValidationError",
     "type": "object"
    },
+   "Holding": {
+    "properties": {
+     "asset_type": {
+      "title": "Asset Type",
+      "type": "string"
+     },
+     "avg_cost": {
+      "title": "Avg Cost",
+      "type": "string"
+     },
+     "cost": {
+      "title": "Cost",
+      "type": "string"
+     },
+     "key": {
+      "title": "Key",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "last_price": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Price"
+     },
+     "market_value": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Market Value"
+     },
+     "price_as_of": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price As Of"
+     },
+     "price_source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price Source"
+     },
+     "units": {
+      "title": "Units",
+      "type": "string"
+     },
+     "unrealised": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unrealised"
+     },
+     "weight_percent": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Weight Percent"
+     }
+    },
+    "required": [
+     "key",
+     "asset_type",
+     "label",
+     "units",
+     "avg_cost",
+     "cost",
+     "last_price",
+     "price_as_of",
+     "price_source",
+     "market_value",
+     "unrealised",
+     "weight_percent"
+    ],
+    "title": "Holding",
+    "type": "object"
+   },
    "ItemCreate": {
     "additionalProperties": false,
     "properties": {
@@ -1764,6 +2121,151 @@
      "formula"
     ],
     "title": "LumpsumOut",
+    "type": "object"
+   },
+   "MarketOut": {
+    "properties": {
+     "as_of": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "As Of"
+     },
+     "available": {
+      "title": "Available",
+      "type": "boolean"
+     },
+     "caption": {
+      "title": "Caption",
+      "type": "string"
+     },
+     "close": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Close"
+     },
+     "div_yield": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Div Yield"
+     },
+     "earnings_yield_percent": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Earnings Yield Percent"
+     },
+     "formulas": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Formulas",
+      "type": "object"
+     },
+     "gsec_yield_percent": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gsec Yield Percent"
+     },
+     "history_n": {
+      "title": "History N",
+      "type": "integer"
+     },
+     "index": {
+      "title": "Index",
+      "type": "string"
+     },
+     "pb": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pb"
+     },
+     "pe": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pe"
+     },
+     "pe_percentile": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pe Percentile"
+     },
+     "yield_gap": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Yield Gap"
+     }
+    },
+    "required": [
+     "index",
+     "available",
+     "close",
+     "as_of",
+     "pe",
+     "pb",
+     "div_yield",
+     "earnings_yield_percent",
+     "gsec_yield_percent",
+     "yield_gap",
+     "pe_percentile",
+     "history_n",
+     "caption",
+     "formulas"
+    ],
+    "title": "MarketOut",
     "type": "object"
    },
    "MemoryCreate": {
@@ -2561,6 +3063,132 @@
     "title": "Pipeline",
     "type": "object"
    },
+   "PortfolioOut": {
+    "properties": {
+     "disclaimer": {
+      "title": "Disclaimer",
+      "type": "string"
+     },
+     "formulas": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Formulas",
+      "type": "object"
+     },
+     "holdings": {
+      "items": {
+       "$ref": "#/components/schemas/Holding"
+      },
+      "title": "Holdings",
+      "type": "array"
+     },
+     "prices_as_of": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Prices As Of"
+     },
+     "stale_days": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stale Days"
+     },
+     "totals": {
+      "$ref": "#/components/schemas/PortfolioTotals"
+     },
+     "unpriced": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Unpriced",
+      "type": "array"
+     },
+     "xirr_note": {
+      "title": "Xirr Note",
+      "type": "string"
+     },
+     "xirr_percent": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Xirr Percent"
+     }
+    },
+    "required": [
+     "holdings",
+     "totals",
+     "xirr_percent",
+     "xirr_note",
+     "prices_as_of",
+     "stale_days",
+     "unpriced",
+     "formulas",
+     "disclaimer"
+    ],
+    "title": "PortfolioOut",
+    "type": "object"
+   },
+   "PortfolioTotals": {
+    "properties": {
+     "charges": {
+      "title": "Charges",
+      "type": "string"
+     },
+     "cost": {
+      "title": "Cost",
+      "type": "string"
+     },
+     "dividends": {
+      "title": "Dividends",
+      "type": "string"
+     },
+     "market_value": {
+      "title": "Market Value",
+      "type": "string"
+     },
+     "priced_cost": {
+      "title": "Priced Cost",
+      "type": "string"
+     },
+     "realised": {
+      "title": "Realised",
+      "type": "string"
+     },
+     "unrealised": {
+      "title": "Unrealised",
+      "type": "string"
+     }
+    },
+    "required": [
+     "cost",
+     "priced_cost",
+     "market_value",
+     "unrealised",
+     "realised",
+     "dividends",
+     "charges"
+    ],
+    "title": "PortfolioTotals",
+    "type": "object"
+   },
    "PracticeIn": {
     "properties": {
      "exam_type": {
@@ -3096,6 +3724,178 @@
     "title": "RadarScanResult",
     "type": "object"
    },
+   "RealisedLot": {
+    "properties": {
+     "buy_date": {
+      "format": "date",
+      "title": "Buy Date",
+      "type": "string"
+     },
+     "cost": {
+      "title": "Cost",
+      "type": "string"
+     },
+     "gain": {
+      "title": "Gain",
+      "type": "string"
+     },
+     "held_days": {
+      "title": "Held Days",
+      "type": "integer"
+     },
+     "key": {
+      "title": "Key",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "proceeds": {
+      "title": "Proceeds",
+      "type": "string"
+     },
+     "sell_date": {
+      "format": "date",
+      "title": "Sell Date",
+      "type": "string"
+     },
+     "term": {
+      "anyOf": [
+       {
+        "enum": [
+         "short",
+         "long"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Term"
+     },
+     "units": {
+      "title": "Units",
+      "type": "string"
+     }
+    },
+    "required": [
+     "key",
+     "label",
+     "buy_date",
+     "sell_date",
+     "units",
+     "cost",
+     "proceeds",
+     "gain",
+     "held_days",
+     "term"
+    ],
+    "title": "RealisedLot",
+    "type": "object"
+   },
+   "RealisedOut": {
+    "properties": {
+     "dividends": {
+      "title": "Dividends",
+      "type": "string"
+     },
+     "end": {
+      "format": "date",
+      "title": "End",
+      "type": "string"
+     },
+     "fy": {
+      "title": "Fy",
+      "type": "string"
+     },
+     "long_term_gain": {
+      "title": "Long Term Gain",
+      "type": "string"
+     },
+     "lots": {
+      "items": {
+       "$ref": "#/components/schemas/RealisedLot"
+      },
+      "title": "Lots",
+      "type": "array"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "other_gain": {
+      "title": "Other Gain",
+      "type": "string"
+     },
+     "short_term_gain": {
+      "title": "Short Term Gain",
+      "type": "string"
+     },
+     "start": {
+      "format": "date",
+      "title": "Start",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fy",
+     "start",
+     "end",
+     "lots",
+     "short_term_gain",
+     "long_term_gain",
+     "other_gain",
+     "dividends",
+     "note"
+    ],
+    "title": "RealisedOut",
+    "type": "object"
+   },
+   "RefreshOut": {
+    "properties": {
+     "as_of": {
+      "additionalProperties": {
+       "format": "date",
+       "type": "string"
+      },
+      "title": "As Of",
+      "type": "object"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     },
+     "missing": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Missing",
+      "type": "array"
+     },
+     "refreshed": {
+      "title": "Refreshed",
+      "type": "boolean"
+     },
+     "updated": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Updated",
+      "type": "array"
+     }
+    },
+    "required": [
+     "refreshed",
+     "message",
+     "updated",
+     "missing",
+     "as_of"
+    ],
+    "title": "RefreshOut",
+    "type": "object"
+   },
    "ReportSummary": {
     "properties": {
      "ai_connected": {
@@ -3158,6 +3958,40 @@
      "section_count"
     ],
     "title": "Resume",
+    "type": "object"
+   },
+   "ReviewIn": {
+    "additionalProperties": false,
+    "properties": {
+     "lesson": {
+      "default": "",
+      "maxLength": 5000,
+      "title": "Lesson",
+      "type": "string"
+     },
+     "outcome_score": {
+      "maximum": 5.0,
+      "minimum": 1.0,
+      "title": "Outcome Score",
+      "type": "integer"
+     },
+     "outcome_true": {
+      "title": "Outcome True",
+      "type": "boolean"
+     },
+     "process_score": {
+      "maximum": 5.0,
+      "minimum": 1.0,
+      "title": "Process Score",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "outcome_true",
+     "process_score",
+     "outcome_score"
+    ],
+    "title": "ReviewIn",
     "type": "object"
    },
    "ReviewQueue": {
@@ -3553,6 +4387,444 @@
     "title": "ValidationError",
     "type": "object"
    },
+   "Venture": {
+    "additionalProperties": false,
+    "properties": {
+     "capital_cap": {
+      "title": "Capital Cap",
+      "type": "string"
+     },
+     "customer": {
+      "default": "",
+      "maxLength": 5000,
+      "title": "Customer",
+      "type": "string"
+     },
+     "kill_criteria": {
+      "default": "",
+      "maxLength": 5000,
+      "title": "Kill Criteria",
+      "type": "string"
+     },
+     "legal_form": {
+      "anyOf": [
+       {
+        "enum": [
+         "none",
+         "proprietorship",
+         "llp",
+         "pvt_ltd",
+         "section8",
+         "trust",
+         "society"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Legal Form"
+     },
+     "problem": {
+      "default": "",
+      "maxLength": 5000,
+      "title": "Problem",
+      "type": "string"
+     },
+     "riskiest_assumption": {
+      "default": "",
+      "maxLength": 5000,
+      "title": "Riskiest Assumption",
+      "type": "string"
+     },
+     "stage": {
+      "default": "idea",
+      "enum": [
+       "idea",
+       "validating",
+       "mvp",
+       "traction",
+       "scale",
+       "stopped"
+      ],
+      "title": "Stage",
+      "type": "string"
+     },
+     "uvp": {
+      "default": "",
+      "maxLength": 5000,
+      "title": "Uvp",
+      "type": "string"
+     },
+     "vtype": {
+      "enum": [
+       "ai_agent",
+       "app",
+       "startup",
+       "ngo",
+       "school"
+      ],
+      "title": "Vtype",
+      "type": "string"
+     }
+    },
+    "required": [
+     "vtype",
+     "capital_cap"
+    ],
+    "title": "Venture",
+    "type": "object"
+   },
+   "VentureCalcOut": {
+    "properties": {
+     "break_even_units": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Break Even Units"
+     },
+     "cac_payback_months": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cac Payback Months"
+     },
+     "contribution_margin": {
+      "title": "Contribution Margin",
+      "type": "string"
+     },
+     "contribution_margin_percent": {
+      "title": "Contribution Margin Percent",
+      "type": "string"
+     },
+     "default_alive": {
+      "title": "Default Alive",
+      "type": "boolean"
+     },
+     "formulas": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Formulas",
+      "type": "object"
+     },
+     "inputs": {
+      "$ref": "#/components/schemas/VentureModelIn-Output"
+     },
+     "ltv": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ltv"
+     },
+     "ltv_to_cac": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ltv To Cac"
+     },
+     "net_burn": {
+      "title": "Net Burn",
+      "type": "string"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "runway_months": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Runway Months"
+     }
+    },
+    "required": [
+     "inputs",
+     "contribution_margin",
+     "contribution_margin_percent",
+     "break_even_units",
+     "ltv",
+     "ltv_to_cac",
+     "cac_payback_months",
+     "net_burn",
+     "runway_months",
+     "default_alive",
+     "notes",
+     "formulas"
+    ],
+    "title": "VentureCalcOut",
+    "type": "object"
+   },
+   "VentureModelIn-Input": {
+    "additionalProperties": false,
+    "description": "Unit-economics and runway inputs (also the stateless /venture/calc body).",
+    "properties": {
+     "cac": {
+      "anyOf": [
+       {
+        "maximum": 1000000000000.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Cac"
+     },
+     "cash": {
+      "anyOf": [
+       {
+        "maximum": 1000000000000.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Cash"
+     },
+     "cost_month": {
+      "anyOf": [
+       {
+        "maximum": 1000000000000.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Cost Month"
+     },
+     "fixed_cost_month": {
+      "anyOf": [
+       {
+        "maximum": 1000000000000.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Fixed Cost Month"
+     },
+     "monthly_churn_pct": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Monthly Churn Pct"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 1000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Price"
+     },
+     "revenue_month": {
+      "anyOf": [
+       {
+        "maximum": 1000000000000.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Revenue Month"
+     },
+     "variable_cost": {
+      "anyOf": [
+       {
+        "maximum": 1000000000000.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Variable Cost"
+     }
+    },
+    "required": [
+     "price",
+     "variable_cost",
+     "fixed_cost_month",
+     "cac",
+     "monthly_churn_pct",
+     "cash",
+     "revenue_month",
+     "cost_month"
+    ],
+    "title": "VentureModelIn",
+    "type": "object"
+   },
+   "VentureModelIn-Output": {
+    "additionalProperties": false,
+    "description": "Unit-economics and runway inputs (also the stateless /venture/calc body).",
+    "properties": {
+     "cac": {
+      "title": "Cac",
+      "type": "string"
+     },
+     "cash": {
+      "title": "Cash",
+      "type": "string"
+     },
+     "cost_month": {
+      "title": "Cost Month",
+      "type": "string"
+     },
+     "fixed_cost_month": {
+      "title": "Fixed Cost Month",
+      "type": "string"
+     },
+     "monthly_churn_pct": {
+      "title": "Monthly Churn Pct",
+      "type": "string"
+     },
+     "price": {
+      "title": "Price",
+      "type": "string"
+     },
+     "revenue_month": {
+      "title": "Revenue Month",
+      "type": "string"
+     },
+     "variable_cost": {
+      "title": "Variable Cost",
+      "type": "string"
+     }
+    },
+    "required": [
+     "price",
+     "variable_cost",
+     "fixed_cost_month",
+     "cac",
+     "monthly_churn_pct",
+     "cash",
+     "revenue_month",
+     "cost_month"
+    ],
+    "title": "VentureModelIn",
+    "type": "object"
+   },
+   "VentureSummary": {
+    "properties": {
+     "capital_used_percent": {
+      "title": "Capital Used Percent",
+      "type": "string"
+     },
+     "experiments": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Experiments",
+      "type": "array"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/VentureCalcOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "model_item_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model Item Id"
+     },
+     "spend": {
+      "title": "Spend",
+      "type": "string"
+     },
+     "spend_note": {
+      "title": "Spend Note",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "venture": {
+      "$ref": "#/components/schemas/Venture"
+     },
+     "venture_id": {
+      "title": "Venture Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "venture_id",
+     "title",
+     "venture",
+     "model_item_id",
+     "model",
+     "experiments",
+     "spend",
+     "capital_used_percent",
+     "spend_note"
+    ],
+    "title": "VentureSummary",
+    "type": "object"
+   },
    "VoicePref": {
     "additionalProperties": false,
     "properties": {
@@ -3665,6 +4937,66 @@
      "sources"
     ],
     "title": "WithSources",
+    "type": "object"
+   },
+   "XirrIn-Input": {
+    "additionalProperties": false,
+    "properties": {
+     "flows": {
+      "items": {
+       "$ref": "#/components/schemas/CashFlowIn-Input"
+      },
+      "maxItems": 2000,
+      "minItems": 2,
+      "title": "Flows",
+      "type": "array"
+     }
+    },
+    "required": [
+     "flows"
+    ],
+    "title": "XirrIn",
+    "type": "object"
+   },
+   "XirrIn-Output": {
+    "additionalProperties": false,
+    "properties": {
+     "flows": {
+      "items": {
+       "$ref": "#/components/schemas/CashFlowIn-Output"
+      },
+      "maxItems": 2000,
+      "minItems": 2,
+      "title": "Flows",
+      "type": "array"
+     }
+    },
+    "required": [
+     "flows"
+    ],
+    "title": "XirrIn",
+    "type": "object"
+   },
+   "XirrOut": {
+    "properties": {
+     "formula": {
+      "title": "Formula",
+      "type": "string"
+     },
+     "inputs": {
+      "$ref": "#/components/schemas/XirrIn-Output"
+     },
+     "xirr_percent": {
+      "title": "Xirr Percent",
+      "type": "string"
+     }
+    },
+    "required": [
+     "inputs",
+     "xirr_percent",
+     "formula"
+    ],
+    "title": "XirrOut",
     "type": "object"
    }
   }
@@ -5709,6 +7041,229 @@
     ]
    }
   },
+  "/api/d/finance/calc/xirr": {
+   "post": {
+    "operationId": "finance_calc_xirr_api_d_finance_calc_xirr_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/XirrIn-Input"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/XirrOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Calc Xirr",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/decisions/calibration": {
+   "get": {
+    "operationId": "finance_decisions_calibration_api_d_finance_decisions_calibration_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CalibrationOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Finance Decisions Calibration",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/decisions/devils-advocate": {
+   "post": {
+    "operationId": "finance_devils_advocate_api_d_finance_decisions_devils_advocate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DevilIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DevilOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Devils Advocate",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/decisions/due": {
+   "get": {
+    "operationId": "finance_decisions_due_api_d_finance_decisions_due_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ItemOut"
+         },
+         "title": "Response Finance Decisions Due Api D Finance Decisions Due Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Finance Decisions Due",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/decisions/{item_id}/lesson-to-memory": {
+   "post": {
+    "description": "Propose saving the lesson as a memory; it lands in the Approvals inbox.",
+    "operationId": "finance_decision_lesson_to_memory_api_d_finance_decisions__item_id__lesson_to_memory_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApprovalRef"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Decision Lesson To Memory",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/decisions/{item_id}/review": {
+   "post": {
+    "operationId": "finance_decision_review_api_d_finance_decisions__item_id__review_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReviewIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Decision Review",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
   "/api/d/finance/explain": {
    "post": {
     "operationId": "finance_explain_api_d_finance_explain_post",
@@ -5990,6 +7545,293 @@
      }
     },
     "summary": "Finance Update Item",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/market": {
+   "get": {
+    "operationId": "finance_market_api_d_finance_market_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "gsec_yield",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 100.0,
+         "minimum": 0.0,
+         "type": "number"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Gsec Yield"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MarketOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Market",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/portfolio": {
+   "get": {
+    "operationId": "finance_portfolio_api_d_finance_portfolio_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PortfolioOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Finance Portfolio",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/portfolio/realised": {
+   "get": {
+    "operationId": "finance_portfolio_realised_api_d_finance_portfolio_realised_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "fy",
+      "required": true,
+      "schema": {
+       "pattern": "^\\d{4}-\\d{2}$",
+       "title": "Fy",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RealisedOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Portfolio Realised",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/prices/refresh": {
+   "post": {
+    "description": "Fetch end-of-day prices for the keys in your ledger and watchlist (plus the Nifty 50).\nAt most once a day; by default at most once a week unless `force`.",
+    "operationId": "finance_prices_refresh_api_d_finance_prices_refresh_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "force",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Force",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RefreshOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Prices Refresh",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/venture/calc": {
+   "post": {
+    "operationId": "finance_venture_calc_api_d_finance_venture_calc_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VentureModelIn-Input"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VentureCalcOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Venture Calc",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/ventures/{item_id}/critique": {
+   "post": {
+    "operationId": "finance_venture_critique_api_d_finance_ventures__item_id__critique_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CritiqueOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Venture Critique",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/d/finance/ventures/{item_id}/summary": {
+   "get": {
+    "operationId": "finance_venture_summary_api_d_finance_ventures__item_id__summary_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VentureSummary"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Finance Venture Summary",
     "tags": [
      "finance"
     ]
