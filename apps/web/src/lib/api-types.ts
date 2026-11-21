@@ -457,6 +457,67 @@ export interface paths {
         patch: operations["creative_update_item_api_d_creative_items__item_id__patch"];
         trace?: never;
     };
+    "/api/d/daily_life/blocks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Blocks
+         * @description The day's time blocks in time order (default: today, India time).
+         */
+        get: operations["blocks_api_d_daily_life_blocks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/daily_life/blocks/suggest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Suggest Blocks
+         * @description A draft day plan (nothing is saved): open tasks due by the date fill the free time.
+         *     The AI may only re-order tasks within the deterministic slot grid.
+         */
+        post: operations["suggest_blocks_api_d_daily_life_blocks_suggest_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/daily_life/energy/weekly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Energy Weekly
+         * @description Sleep, energy and activity for the week; the newest log wins for a repeated date.
+         */
+        get: operations["energy_weekly_api_d_daily_life_energy_weekly_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/daily_life/habits/{item_id}/check-in": {
         parameters: {
             query?: never;
@@ -546,6 +607,26 @@ export interface paths {
          *     and answers with a complete, valid order; otherwise a deterministic order.
          */
         post: operations["plan_day_api_d_daily_life_plan_day_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/daily_life/time-audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Time Audit
+         * @description Planned vs actual minutes by category for the week (Monday to Sunday).
+         */
+        get: operations["time_audit_api_d_daily_life_time_audit_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1307,6 +1388,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/global_intelligence/briefs/weekly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Weekly Brief
+         * @description A one-page BLUF brief from the last 7 days' signals (not dismissed), cited [S#].
+         */
+        post: operations["weekly_brief_api_d_global_intelligence_briefs_weekly_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/global_intelligence/forecasts/{item_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolve Forecast
+         * @description Record what happened (1) or did not (0). A forecast resolves once (409 after).
+         */
+        post: operations["resolve_forecast_api_d_global_intelligence_forecasts__item_id__resolve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/global_intelligence/forecasts/calibration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Calibration
+         * @description Brier score of resolved forecasts and how often events happened per 10% bin.
+         */
+        get: operations["calibration_api_d_global_intelligence_forecasts_calibration_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/global_intelligence/items": {
         parameters: {
             query?: never;
@@ -1344,6 +1485,86 @@ export interface paths {
         patch: operations["global_intelligence_update_item_api_d_global_intelligence_items__item_id__patch"];
         trace?: never;
     };
+    "/api/d/global_intelligence/radar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Radar
+         * @description Blips by quadrant; a blip not reviewed for more than 90 days is stale.
+         */
+        get: operations["radar_api_d_global_intelligence_radar_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/global_intelligence/signals/{item_id}/promote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Promote Signal
+         * @description Attach a signal to a radar blip (existing or new) as evidence.
+         */
+        post: operations["promote_signal_api_d_global_intelligence_signals__item_id__promote_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/global_intelligence/signals/{item_id}/remember": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Remember Signal
+         * @description Ask the owner (Approvals inbox) to save this signal as an insight in memory.
+         */
+        post: operations["remember_signal_api_d_global_intelligence_signals__item_id__remember_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/global_intelligence/signals/{item_id}/revise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Revise Signal
+         * @description Ask the owner (Approvals inbox) to schedule a UPSC revision of this signal.
+         */
+        post: operations["revise_signal_api_d_global_intelligence_signals__item_id__revise_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/global_intelligence/topics/{item_id}/scan": {
         parameters: {
             query?: never;
@@ -1364,6 +1585,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/global_intelligence/topics/{item_id}/signals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pull Signals
+         * @description Pull the topic's feeds and JSON sources, score each item and save the 20 best new
+         *     ones (by URL) to the signal inbox.
+         */
+        post: operations["pull_signals_api_d_global_intelligence_topics__item_id__signals_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/languages/correct": {
         parameters: {
             query?: never;
@@ -1378,6 +1620,48 @@ export interface paths {
          * @description AI grammar correction, saved as a `practice` record either way.
          */
         post: operations["correct_api_d_languages_correct_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/languages/drills/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Writing Feedback
+         * @description Word count, pace against the UPSC time limit and structure feedback. The text is
+         *     sent to the AI only when a real provider is connected; nothing is saved.
+         */
+        post: operations["writing_feedback_api_d_languages_drills_feedback_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/languages/drills/prompt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Drill Prompt
+         * @description One practice prompt: an essay, GS/Sociology question, Paper A/B task or interview
+         *     question. Mock AI: a fixed bank, rotating by day.
+         */
+        post: operations["drill_prompt_api_d_languages_drills_prompt_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1438,6 +1722,26 @@ export interface paths {
         patch: operations["languages_update_item_api_d_languages_items__item_id__patch"];
         trace?: never;
     };
+    "/api/d/languages/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lookup Word
+         * @description Dictionary lookup (network only, nothing saved). Shows the source and its licence.
+         */
+        get: operations["lookup_word_api_d_languages_lookup_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/languages/review": {
         parameters: {
             query?: never;
@@ -1452,6 +1756,46 @@ export interface paths {
         get: operations["review_api_d_languages_review_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/languages/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Stats
+         * @description Cards due, 30-day retention (target 85-90%), review streak and recent drill measures.
+         */
+        get: operations["stats_api_d_languages_stats_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/languages/vocab": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save Vocab
+         * @description Save a word and its flashcard together (one word per language).
+         */
+        post: operations["save_vocab_api_d_languages_vocab_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2080,13 +2424,115 @@ export interface paths {
         post?: never;
         /**
          * Progress Delete Item
-         * @description Delete one record; deleting a goal also deletes the owner's check-ins for it.
+         * @description Delete one record; deleting a goal (objective) also deletes the owner's check-ins
+         *     (key results) for it.
          */
         delete: operations["progress_delete_item_api_d_progress_items__item_id__delete"];
         options?: never;
         head?: never;
         /** Progress Update Item */
         patch: operations["progress_update_item_api_d_progress_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/progress/krs/{kr_id}/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Update Key Result
+         * @description Set a key result's current value and append it to the KR's log (newest kept).
+         */
+        post: operations["update_key_result_api_d_progress_krs__kr_id__update_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/progress/lessons/remember": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Remember Lesson
+         * @description Ask the owner (Approvals inbox) to save a review lesson to memory.
+         */
+        post: operations["remember_lesson_api_d_progress_lessons_remember_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/progress/okrs/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Okrs Summary
+         * @description Scores and status of the quarter's objectives (default: the current quarter).
+         */
+        get: operations["okrs_summary_api_d_progress_okrs_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/progress/reviews/weekly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save Weekly Review
+         * @description Save a weekly review; the week always starts on Monday.
+         */
+        post: operations["save_weekly_review_api_d_progress_reviews_weekly_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/progress/reviews/weekly/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Weekly Review Draft
+         * @description The week's numbers (Monday to Sunday, India time), three reflection questions and a
+         *     suggested Big 3. Mock AI: fixed questions and the KRs furthest behind pace.
+         */
+        get: operations["weekly_review_draft_api_d_progress_reviews_weekly_draft_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/d/progress/study/weekly": {
@@ -2947,6 +3393,18 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** AuditDay */
+        AuditDay: {
+            /** Actual Min */
+            actual_min: number;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Planned Min */
+            planned_min: number;
+        };
         /** AuditOut */
         AuditOut: {
             /** Actor */
@@ -2966,6 +3424,35 @@ export interface components {
             event: string;
             /** Id */
             id: number;
+        };
+        /** BlockOut */
+        BlockOut: {
+            /** Actual Min */
+            actual_min: number | null;
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "deep" | "study" | "shallow" | "health" | "admin" | "break" | "creative";
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Done */
+            done: boolean;
+            /** End */
+            end: string;
+            /** Id */
+            id: number;
+            /** Planned Min */
+            planned_min: number;
+            /** Start */
+            start: string;
+            /** Task Id */
+            task_id: number | null;
+            /** Title */
+            title: string;
         };
         /** BriefDue */
         BriefDue: {
@@ -3052,6 +3539,30 @@ export interface components {
             /** Weeks */
             weeks: components["schemas"]["WeekOut"][];
         };
+        /** Calibration */
+        Calibration: {
+            /** Bins */
+            bins: components["schemas"]["CalibrationBin"][];
+            /** Brier */
+            brier: number | null;
+            /** Open */
+            open: number;
+            /** Resolved */
+            resolved: number;
+        };
+        /** CalibrationBin */
+        CalibrationBin: {
+            /** Count */
+            count: number;
+            /** Lower */
+            lower: number;
+            /** Mean Probability */
+            mean_probability: number | null;
+            /** Observed Rate */
+            observed_rate: number | null;
+            /** Upper */
+            upper: number;
+        };
         /** CalibrationBucket */
         CalibrationBucket: {
             /** Band */
@@ -3097,6 +3608,18 @@ export interface components {
              * Format: date
              */
             on: string;
+        };
+        /** CategoryMinutes */
+        CategoryMinutes: {
+            /** Actual Min */
+            actual_min: number;
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "deep" | "study" | "shallow" | "health" | "admin" | "break" | "creative";
+            /** Planned Min */
+            planned_min: number;
         };
         /** ChatMemoryOut */
         ChatMemoryOut: {
@@ -3494,6 +4017,49 @@ export interface components {
             /** Question */
             question: string;
         };
+        /** DrillPromptIn */
+        DrillPromptIn: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "essay" | "gs" | "sociology" | "paper_a" | "paper_b" | "interview";
+            /**
+             * Language
+             * @default en
+             * @enum {string}
+             */
+            language?: "en" | "hi";
+        };
+        /** DrillPromptOut */
+        DrillPromptOut: {
+            /** Ai */
+            ai: boolean;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "essay" | "gs" | "sociology" | "paper_a" | "paper_b" | "interview";
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "en" | "hi";
+            /** Notice */
+            notice: string | null;
+            /** Prompt */
+            prompt: string;
+        };
+        /** DueDay */
+        DueDay: {
+            /** Count */
+            count: number;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+        };
         /** DueNode */
         DueNode: {
             /** Code */
@@ -3543,6 +4109,61 @@ export interface components {
             total_interest: string;
             /** Total Payment */
             total_payment: string;
+        };
+        /** EnergyDay */
+        EnergyDay: {
+            /** Activity Min */
+            activity_min: number;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Energy Am */
+            energy_am: number;
+            /** Energy Pm */
+            energy_pm: number;
+            /** Sleep H */
+            sleep_h: number;
+            /** Sleep Quality */
+            sleep_quality: number;
+        };
+        /** EnergyWeekly */
+        EnergyWeekly: {
+            /** Activity Min */
+            activity_min: number;
+            /** Days */
+            days: components["schemas"]["EnergyDay"][];
+            /** Disclaimer */
+            disclaimer: string;
+            /** Energy Am Avg */
+            energy_am_avg: number | null;
+            /** Energy Pm Avg */
+            energy_pm_avg: number | null;
+            /** Logged Days */
+            logged_days: number;
+            /** Moderate Min */
+            moderate_min: number;
+            /** Sleep Avg */
+            sleep_avg: number | null;
+            /** Sleep Debt */
+            sleep_debt: number;
+            /** Sleep Total */
+            sleep_total: number;
+            /** Vigorous Min */
+            vigorous_min: number;
+            /**
+             * Week End
+             * Format: date
+             */
+            week_end: string;
+            /**
+             * Week Start
+             * Format: date
+             */
+            week_start: string;
+            /** Who Target Met */
+            who_target_met: boolean;
         };
         /** Evaluation */
         Evaluation: {
@@ -4563,6 +5184,75 @@ export interface components {
             /** Weighted Pipeline */
             weighted_pipeline: string;
         };
+        /** KrSummary */
+        KrSummary: {
+            /** Baseline */
+            baseline: number;
+            /** Confidence */
+            confidence: number;
+            /** Current */
+            current: number;
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "up" | "down";
+            /** Id */
+            id: number;
+            /** Metric */
+            metric: string;
+            /** Score */
+            score: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "on_track" | "at_risk" | "off_track";
+            /** Target */
+            target: number;
+            /** Title */
+            title: string;
+            /** Weight */
+            weight: number;
+        };
+        /** KrUpdateIn */
+        KrUpdateIn: {
+            /** Current */
+            current: number;
+            /** Date */
+            date?: string | null;
+            /**
+             * Note
+             * @default
+             */
+            note?: string;
+        };
+        /** LanguageStats */
+        LanguageStats: {
+            /** Correct 30D */
+            correct_30d: number;
+            /** Due Next 7 */
+            due_next_7: components["schemas"]["DueDay"][];
+            /** Due Today */
+            due_today: number;
+            /** Retention 30D */
+            retention_30d: number | null;
+            /** Review Streak */
+            review_streak: number;
+            /** Reviews 30D */
+            reviews_30d: number;
+            /** Speaking */
+            speaking: components["schemas"]["SpeakingStat"][];
+            /**
+             * Today
+             * Format: date
+             */
+            today: string;
+            /** Total Cards */
+            total_cards: number;
+            /** Writing */
+            writing: components["schemas"]["WritingStat"][];
+        };
         /** LoginIn */
         LoginIn: {
             /** Email */
@@ -4591,6 +5281,39 @@ export interface components {
              * Format: date-time
              */
             last_seen_at: string;
+        };
+        /** LookupResult */
+        LookupResult: {
+            /** Attribution */
+            attribution: string;
+            /** Errors */
+            errors: string[];
+            /** Example */
+            example: string;
+            /** Found */
+            found: boolean;
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "en" | "hi";
+            /** Meaning */
+            meaning: string;
+            /** Phonetic */
+            phonetic: string;
+            /** Pos */
+            pos: string;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "dictionaryapi" | "wiktionary" | "manual";
+            /** Source Url */
+            source_url: string;
+            /** Synonyms */
+            synonyms: string[];
+            /** Word */
+            word: string;
         };
         /** LumpsumIn */
         "LumpsumIn-Input": {
@@ -4878,6 +5601,28 @@ export interface components {
             paper: string;
             /** Share */
             share: number;
+        };
+        /** NewBlip */
+        NewBlip: {
+            /**
+             * Horizon
+             * @default H1
+             * @enum {string}
+             */
+            horizon?: "H1" | "H2" | "H3";
+            /**
+             * Quadrant
+             * @enum {string}
+             */
+            quadrant: "techniques" | "tools" | "platforms" | "languages" | "region" | "theme";
+            /**
+             * Ring
+             * @default assess
+             * @enum {string}
+             */
+            ring?: "adopt" | "trial" | "assess" | "hold";
+            /** Title */
+            title: string;
         };
         /** NewsAnalyseResult */
         NewsAnalyseResult: {
@@ -5460,6 +6205,25 @@ export interface components {
             /** Unit */
             unit: string;
         };
+        /** ObjectiveSummary */
+        ObjectiveSummary: {
+            /** Area */
+            area: string;
+            /** Id */
+            id: number;
+            /** Key Results */
+            key_results: components["schemas"]["KrSummary"][];
+            /** Score */
+            score: number | null;
+            /** Status */
+            status: ("on_track" | "at_risk" | "off_track") | null;
+            /** Status Label */
+            status_label: string;
+            /** Title */
+            title: string;
+            /** Why */
+            why: string;
+        };
         /** ObservanceOut */
         ObservanceOut: {
             /**
@@ -5474,6 +6238,31 @@ export interface components {
              * @enum {string}
              */
             source: "fixed" | "owner";
+        };
+        /** OkrSummary */
+        OkrSummary: {
+            /** Days Left */
+            days_left: number;
+            /** Days Total */
+            days_total: number;
+            /** Elapsed */
+            elapsed: number;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Objectives */
+            objectives: components["schemas"]["ObjectiveSummary"][];
+            /** Quarter */
+            quarter: string;
+            /** Score */
+            score: number | null;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
         };
         /** PaperCoverage */
         PaperCoverage: {
@@ -5739,6 +6528,28 @@ export interface components {
             total_minutes: number;
             upsc: components["schemas"]["ProgressUpscWindow"];
         };
+        /** PromoteIn */
+        PromoteIn: {
+            /** Blip Id */
+            blip_id?: number | null;
+            new_blip?: components["schemas"]["NewBlip"] | null;
+            /** So What */
+            so_what?: string | null;
+        };
+        /** PromoteOut */
+        PromoteOut: {
+            blip: components["schemas"]["ItemOut"];
+            signal: components["schemas"]["ItemOut"];
+        };
+        /** ProposedAction */
+        ProposedAction: {
+            /** Action Type */
+            action_type: string;
+            /** Approval Id */
+            approval_id: number;
+            /** Status */
+            status: string;
+        };
         /** ProposeIn */
         ProposeIn: {
             /** Action Type */
@@ -5749,6 +6560,67 @@ export interface components {
             payload: {
                 [key: string]: unknown;
             };
+        };
+        /** RadarBlip */
+        RadarBlip: {
+            /** Days Since Review */
+            days_since_review: number;
+            /** Evidence */
+            evidence: string[];
+            /**
+             * Horizon
+             * @enum {string}
+             */
+            horizon: "H1" | "H2" | "H3";
+            /** Id */
+            id: number;
+            /**
+             * Last Reviewed
+             * Format: date
+             */
+            last_reviewed: string;
+            /** Moved */
+            moved: string;
+            /**
+             * Quadrant
+             * @enum {string}
+             */
+            quadrant: "techniques" | "tools" | "platforms" | "languages" | "region" | "theme";
+            /** Rationale */
+            rationale: string;
+            /**
+             * Ring
+             * @enum {string}
+             */
+            ring: "adopt" | "trial" | "assess" | "hold";
+            /** Stale */
+            stale: boolean;
+            /** Title */
+            title: string;
+        };
+        /** RadarOut */
+        RadarOut: {
+            /** Quadrants */
+            quadrants: components["schemas"]["RadarQuadrant"][];
+            /** Stale Count */
+            stale_count: number;
+            /**
+             * Today
+             * Format: date
+             */
+            today: string;
+            /** Total */
+            total: number;
+        };
+        /** RadarQuadrant */
+        RadarQuadrant: {
+            /** Blips */
+            blips: components["schemas"]["RadarBlip"][];
+            /**
+             * Quadrant
+             * @enum {string}
+             */
+            quadrant: "techniques" | "tools" | "platforms" | "languages" | "region" | "theme";
         };
         /** RadarScanResult */
         RadarScanResult: {
@@ -5835,6 +6707,19 @@ export interface components {
             /** Updated */
             updated: string[];
         };
+        /** RememberIn */
+        RememberIn: {
+            /** Text */
+            text: string;
+        };
+        /** RememberSignalIn */
+        RememberSignalIn: {
+            /**
+             * Note
+             * @default
+             */
+            note?: string;
+        };
         /** ReportSummary */
         ReportSummary: {
             /** Ai Connected */
@@ -5852,6 +6737,14 @@ export interface components {
             method: string;
             /** Question */
             question: string;
+        };
+        /** ResolveIn */
+        ResolveIn: {
+            /**
+             * Outcome
+             * @enum {integer}
+             */
+            outcome: 0 | 1;
         };
         /** Resume */
         Resume: {
@@ -5892,6 +6785,16 @@ export interface components {
         Revised: {
             /** Recall */
             recall: number;
+        };
+        /** ReviseIn */
+        ReviseIn: {
+            /**
+             * Due Date
+             * Format: date
+             */
+            due_date: string;
+            /** Subject */
+            subject: string;
         };
         /** RevisionIn */
         RevisionIn: {
@@ -5981,6 +6884,17 @@ export interface components {
             /** Revoked */
             revoked: number;
         };
+        /** SignalPull */
+        SignalPull: {
+            /** Added */
+            added: components["schemas"]["ItemOut"][];
+            /** Errors */
+            errors: string[];
+            /** Fetched */
+            fetched: number;
+            /** Message */
+            message: string;
+        };
         /** SipIn */
         "SipIn-Input": {
             /** Annual Return Percent */
@@ -6025,6 +6939,38 @@ export interface components {
              */
             url?: string;
         };
+        /** SpeakingStat */
+        SpeakingStat: {
+            /** Fillers Per 100 */
+            fillers_per_100: number | null;
+            /** Id */
+            id: number;
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "en" | "hi";
+            /** Title */
+            title: string;
+            /** Wpm */
+            wpm: number;
+        };
+        /** SuggestedBlock */
+        SuggestedBlock: {
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "deep" | "study" | "shallow" | "health" | "admin" | "break" | "creative";
+            /** End */
+            end: string;
+            /** Start */
+            start: string;
+            /** Task Id */
+            task_id: number | null;
+            /** Title */
+            title: string;
+        };
         /** SuggestedNodes */
         SuggestedNodes: {
             /** Codes */
@@ -6038,6 +6984,64 @@ export interface components {
             notice: string | null;
             /** Pyq Id */
             pyq_id: number;
+        };
+        /** SuggestIn */
+        SuggestIn: {
+            /** Date */
+            date?: string | null;
+            /**
+             * Day End
+             * @default 22:00
+             */
+            day_end?: string;
+            /**
+             * Day Start
+             * @default 06:00
+             */
+            day_start?: string;
+        };
+        /** SuggestOut */
+        SuggestOut: {
+            /** Ai */
+            ai: boolean;
+            /** Blocks */
+            blocks: components["schemas"]["SuggestedBlock"][];
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Summary */
+            summary: string;
+            /** Unscheduled */
+            unscheduled: number[];
+        };
+        /** TimeAudit */
+        TimeAudit: {
+            /** Adherence */
+            adherence: number | null;
+            /** Categories */
+            categories: components["schemas"]["CategoryMinutes"][];
+            /** Days */
+            days: components["schemas"]["AuditDay"][];
+            /** Deep Ratio */
+            deep_ratio: number | null;
+            /** Recorded Blocks */
+            recorded_blocks: number;
+            /** Total Actual */
+            total_actual: number;
+            /** Total Planned */
+            total_planned: number;
+            /**
+             * Week End
+             * Format: date
+             */
+            week_end: string;
+            /**
+             * Week Start
+             * Format: date
+             */
+            week_start: string;
         };
         /**
          * TocDraft
@@ -6356,6 +7360,44 @@ export interface components {
             /** Venture Id */
             venture_id: number;
         };
+        /** VocabIn */
+        VocabIn: {
+            /**
+             * Example
+             * @default
+             */
+            example?: string;
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "en" | "hi";
+            /** Meaning */
+            meaning: string;
+            /**
+             * Pos
+             * @default
+             */
+            pos?: string;
+            /**
+             * Source
+             * @default manual
+             * @enum {string}
+             */
+            source?: "dictionaryapi" | "wiktionary" | "manual";
+            /**
+             * Source Url
+             * @default
+             */
+            source_url?: string;
+            /** Word */
+            word: string;
+        };
+        /** VocabOut */
+        VocabOut: {
+            card: components["schemas"]["ItemOut"];
+            vocab: components["schemas"]["ItemOut"];
+        };
         /** VoiceIn */
         VoiceIn: {
             /** Samples */
@@ -6419,6 +7461,91 @@ export interface components {
              */
             speak_replies?: boolean;
         };
+        /** WeeklyBriefOut */
+        WeeklyBriefOut: {
+            /** Ai Connected */
+            ai_connected: boolean;
+            brief: components["schemas"]["ItemOut"] | null;
+            /** Message */
+            message: string;
+            /** Signals */
+            signals: number;
+        };
+        /** WeeklyDraft */
+        WeeklyDraft: {
+            /** Ai */
+            ai: boolean;
+            /** Big3 */
+            big3: string[];
+            /** Notice */
+            notice: string | null;
+            numbers: components["schemas"]["WeeklyNumbers"];
+            /** Questions */
+            questions: string[];
+            /**
+             * Week End
+             * Format: date
+             */
+            week_end: string;
+            /**
+             * Week Start
+             * Format: date
+             */
+            week_start: string;
+        };
+        /** WeeklyNumbers */
+        WeeklyNumbers: {
+            /** Card Retention */
+            card_retention: number | null;
+            /** Card Reviews */
+            card_reviews: number;
+            /** Deep Work Hours */
+            deep_work_hours: number;
+            /** Execution Pct */
+            execution_pct: number | null;
+            /** Habit Rate */
+            habit_rate: number | null;
+            /** Study Minutes */
+            study_minutes: number;
+            /** Tasks Done */
+            tasks_done: number;
+            /** Tasks Planned */
+            tasks_planned: number;
+        };
+        /** WeeklyReviewIn */
+        WeeklyReviewIn: {
+            /** Big3 Next */
+            big3_next?: string[];
+            /** Energy Avg */
+            energy_avg?: number | null;
+            /** Execution Pct */
+            execution_pct?: number | null;
+            /** Lessons */
+            lessons?: string[];
+            /** Misses */
+            misses?: string[];
+            /**
+             * Mood
+             * @default
+             */
+            mood?: string;
+            /** Numbers */
+            numbers?: {
+                [key: string]: number | null;
+            };
+            /**
+             * Title
+             * @default
+             */
+            title?: string;
+            /**
+             * Week Start
+             * Format: date
+             */
+            week_start: string;
+            /** Wins */
+            wins?: string[];
+        };
         /** WeekOut */
         WeekOut: {
             /** Posts */
@@ -6437,6 +7564,77 @@ export interface components {
             question: string;
             /** Sources */
             sources: components["schemas"]["SourceIn"][];
+        };
+        /** WritingFeedbackIn */
+        WritingFeedbackIn: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "essay" | "gs" | "sociology" | "paper_a" | "paper_b";
+            /**
+             * Language
+             * @default en
+             * @enum {string}
+             */
+            language?: "en" | "hi";
+            /** Limit Words */
+            limit_words: number;
+            /** Minutes */
+            minutes: number;
+            /**
+             * Prompt
+             * @default
+             */
+            prompt?: string;
+            /** Text */
+            text: string;
+            /** Time Limit Min */
+            time_limit_min?: number | null;
+        };
+        /** WritingFeedbackOut */
+        WritingFeedbackOut: {
+            /** Ai */
+            ai: boolean;
+            /** Checklist */
+            checklist: string[];
+            /** Feedback */
+            feedback: string;
+            /** Notice */
+            notice: string | null;
+            /** Over Limit */
+            over_limit: boolean;
+            /** Pace */
+            pace: number;
+            /** Required Pace */
+            required_pace: number | null;
+            /** Slow */
+            slow: boolean | null;
+            /** Words */
+            words: number;
+        };
+        /** WritingStat */
+        WritingStat: {
+            /** Id */
+            id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "essay" | "gs" | "sociology" | "paper_a" | "paper_b";
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "en" | "hi";
+            /** Pace */
+            pace: number;
+            /** Required Pace */
+            required_pace: number | null;
+            /** Slow */
+            slow: boolean | null;
+            /** Title */
+            title: string;
         };
         /** XirrIn */
         "XirrIn-Input": {
@@ -7520,6 +8718,101 @@ export interface operations {
             };
         };
     };
+    blocks_api_d_daily_life_blocks_get: {
+        parameters: {
+            query?: {
+                date?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlockOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    suggest_blocks_api_d_daily_life_blocks_suggest_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SuggestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuggestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    energy_weekly_api_d_daily_life_energy_weekly_get: {
+        parameters: {
+            query?: {
+                week_start?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnergyWeekly"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     check_in_api_d_daily_life_habits__item_id__check_in_post: {
         parameters: {
             query?: never;
@@ -7748,6 +9041,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DailyPlanOut"];
+                };
+            };
+        };
+    };
+    time_audit_api_d_daily_life_time_audit_get: {
+        parameters: {
+            query?: {
+                week_start?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TimeAudit"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -9212,6 +10536,81 @@ export interface operations {
             };
         };
     };
+    weekly_brief_api_d_global_intelligence_briefs_weekly_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyBriefOut"];
+                };
+            };
+        };
+    };
+    resolve_forecast_api_d_global_intelligence_forecasts__item_id__resolve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    calibration_api_d_global_intelligence_forecasts_calibration_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Calibration"];
+                };
+            };
+        };
+    };
     global_intelligence_list_items_api_d_global_intelligence_items_get: {
         parameters: {
             query?: {
@@ -9373,6 +10772,131 @@ export interface operations {
             };
         };
     };
+    radar_api_d_global_intelligence_radar_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RadarOut"];
+                };
+            };
+        };
+    };
+    promote_signal_api_d_global_intelligence_signals__item_id__promote_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PromoteIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromoteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remember_signal_api_d_global_intelligence_signals__item_id__remember_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RememberSignalIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProposedAction"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revise_signal_api_d_global_intelligence_signals__item_id__revise_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviseIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProposedAction"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     scan_api_d_global_intelligence_topics__item_id__scan_post: {
         parameters: {
             query?: never;
@@ -9391,6 +10915,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RadarScanResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pull_signals_api_d_global_intelligence_topics__item_id__signals_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignalPull"];
                 };
             };
             /** @description Validation Error */
@@ -9424,6 +10979,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CorrectReply"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    writing_feedback_api_d_languages_drills_feedback_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WritingFeedbackIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WritingFeedbackOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    drill_prompt_api_d_languages_drills_prompt_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DrillPromptIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DrillPromptOut"];
                 };
             };
             /** @description Validation Error */
@@ -9633,6 +11254,38 @@ export interface operations {
             };
         };
     };
+    lookup_word_api_d_languages_lookup_get: {
+        parameters: {
+            query: {
+                language?: "en" | "hi";
+                word: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LookupResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     review_api_d_languages_review_get: {
         parameters: {
             query?: {
@@ -9651,6 +11304,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReviewQueue"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    stats_api_d_languages_stats_get: {
+        parameters: {
+            query?: {
+                language?: ("en" | "hi") | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LanguageStats"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_vocab_api_d_languages_vocab_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VocabIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VocabOut"];
                 };
             };
             /** @description Validation Error */
@@ -10925,6 +12642,170 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_key_result_api_d_progress_krs__kr_id__update_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kr_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KrUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remember_lesson_api_d_progress_lessons_remember_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RememberIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProposedAction"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    okrs_summary_api_d_progress_okrs_summary_get: {
+        parameters: {
+            query?: {
+                /** @description YYYY-Qn */
+                quarter?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OkrSummary"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_weekly_review_api_d_progress_reviews_weekly_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WeeklyReviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    weekly_review_draft_api_d_progress_reviews_weekly_draft_get: {
+        parameters: {
+            query?: {
+                week_start?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyDraft"];
                 };
             };
             /** @description Validation Error */

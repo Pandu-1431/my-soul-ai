@@ -234,6 +234,30 @@
     "title": "AtRisk",
     "type": "object"
    },
+   "AuditDay": {
+    "properties": {
+     "actual_min": {
+      "title": "Actual Min",
+      "type": "integer"
+     },
+     "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+     },
+     "planned_min": {
+      "title": "Planned Min",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "date",
+     "planned_min",
+     "actual_min"
+    ],
+    "title": "AuditDay",
+    "type": "object"
+   },
    "AuditOut": {
     "properties": {
      "actor": {
@@ -279,6 +303,88 @@
      "created_at"
     ],
     "title": "AuditOut",
+    "type": "object"
+   },
+   "BlockOut": {
+    "properties": {
+     "actual_min": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Actual Min"
+     },
+     "category": {
+      "enum": [
+       "deep",
+       "study",
+       "shallow",
+       "health",
+       "admin",
+       "break",
+       "creative"
+      ],
+      "title": "Category",
+      "type": "string"
+     },
+     "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+     },
+     "done": {
+      "title": "Done",
+      "type": "boolean"
+     },
+     "end": {
+      "title": "End",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "planned_min": {
+      "title": "Planned Min",
+      "type": "integer"
+     },
+     "start": {
+      "title": "Start",
+      "type": "string"
+     },
+     "task_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Task Id"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "date",
+     "start",
+     "end",
+     "category",
+     "task_id",
+     "planned_min",
+     "actual_min",
+     "done"
+    ],
+    "title": "BlockOut",
     "type": "object"
    },
    "BriefDue": {
@@ -524,6 +630,91 @@
     "title": "CalendarOut",
     "type": "object"
    },
+   "Calibration": {
+    "properties": {
+     "bins": {
+      "items": {
+       "$ref": "#/components/schemas/CalibrationBin"
+      },
+      "title": "Bins",
+      "type": "array"
+     },
+     "brier": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Brier"
+     },
+     "open": {
+      "title": "Open",
+      "type": "integer"
+     },
+     "resolved": {
+      "title": "Resolved",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "resolved",
+     "open",
+     "brier",
+     "bins"
+    ],
+    "title": "Calibration",
+    "type": "object"
+   },
+   "CalibrationBin": {
+    "properties": {
+     "count": {
+      "title": "Count",
+      "type": "integer"
+     },
+     "lower": {
+      "title": "Lower",
+      "type": "number"
+     },
+     "mean_probability": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mean Probability"
+     },
+     "observed_rate": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Observed Rate"
+     },
+     "upper": {
+      "title": "Upper",
+      "type": "number"
+     }
+    },
+    "required": [
+     "lower",
+     "upper",
+     "count",
+     "mean_probability",
+     "observed_rate"
+    ],
+    "title": "CalibrationBin",
+    "type": "object"
+   },
    "CalibrationBucket": {
     "properties": {
      "band": {
@@ -659,6 +850,38 @@
      "amount"
     ],
     "title": "CashFlowIn",
+    "type": "object"
+   },
+   "CategoryMinutes": {
+    "properties": {
+     "actual_min": {
+      "title": "Actual Min",
+      "type": "integer"
+     },
+     "category": {
+      "enum": [
+       "deep",
+       "study",
+       "shallow",
+       "health",
+       "admin",
+       "break",
+       "creative"
+      ],
+      "title": "Category",
+      "type": "string"
+     },
+     "planned_min": {
+      "title": "Planned Min",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "category",
+     "planned_min",
+     "actual_min"
+    ],
+    "title": "CategoryMinutes",
     "type": "object"
    },
    "ChatMemoryOut": {
@@ -1636,6 +1859,108 @@
     "title": "Discovery",
     "type": "object"
    },
+   "DrillPromptIn": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "enum": [
+       "essay",
+       "gs",
+       "sociology",
+       "paper_a",
+       "paper_b",
+       "interview"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "language": {
+      "default": "en",
+      "enum": [
+       "en",
+       "hi"
+      ],
+      "title": "Language",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind"
+    ],
+    "title": "DrillPromptIn",
+    "type": "object"
+   },
+   "DrillPromptOut": {
+    "properties": {
+     "ai": {
+      "title": "Ai",
+      "type": "boolean"
+     },
+     "kind": {
+      "enum": [
+       "essay",
+       "gs",
+       "sociology",
+       "paper_a",
+       "paper_b",
+       "interview"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "language": {
+      "enum": [
+       "en",
+       "hi"
+      ],
+      "title": "Language",
+      "type": "string"
+     },
+     "notice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notice"
+     },
+     "prompt": {
+      "title": "Prompt",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "language",
+     "prompt",
+     "ai",
+     "notice"
+    ],
+    "title": "DrillPromptOut",
+    "type": "object"
+   },
+   "DueDay": {
+    "properties": {
+     "count": {
+      "title": "Count",
+      "type": "integer"
+     },
+     "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+     }
+    },
+    "required": [
+     "date",
+     "count"
+    ],
+    "title": "DueDay",
+    "type": "object"
+   },
    "DueNode": {
     "properties": {
      "code": {
@@ -1780,6 +2105,149 @@
      "formula"
     ],
     "title": "EmiOut",
+    "type": "object"
+   },
+   "EnergyDay": {
+    "properties": {
+     "activity_min": {
+      "title": "Activity Min",
+      "type": "integer"
+     },
+     "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+     },
+     "energy_am": {
+      "title": "Energy Am",
+      "type": "integer"
+     },
+     "energy_pm": {
+      "title": "Energy Pm",
+      "type": "integer"
+     },
+     "sleep_h": {
+      "title": "Sleep H",
+      "type": "number"
+     },
+     "sleep_quality": {
+      "title": "Sleep Quality",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "date",
+     "sleep_h",
+     "sleep_quality",
+     "energy_am",
+     "energy_pm",
+     "activity_min"
+    ],
+    "title": "EnergyDay",
+    "type": "object"
+   },
+   "EnergyWeekly": {
+    "properties": {
+     "activity_min": {
+      "title": "Activity Min",
+      "type": "integer"
+     },
+     "days": {
+      "items": {
+       "$ref": "#/components/schemas/EnergyDay"
+      },
+      "title": "Days",
+      "type": "array"
+     },
+     "disclaimer": {
+      "title": "Disclaimer",
+      "type": "string"
+     },
+     "energy_am_avg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Energy Am Avg"
+     },
+     "energy_pm_avg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Energy Pm Avg"
+     },
+     "logged_days": {
+      "title": "Logged Days",
+      "type": "integer"
+     },
+     "moderate_min": {
+      "title": "Moderate Min",
+      "type": "integer"
+     },
+     "sleep_avg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sleep Avg"
+     },
+     "sleep_debt": {
+      "title": "Sleep Debt",
+      "type": "number"
+     },
+     "sleep_total": {
+      "title": "Sleep Total",
+      "type": "number"
+     },
+     "vigorous_min": {
+      "title": "Vigorous Min",
+      "type": "integer"
+     },
+     "week_end": {
+      "format": "date",
+      "title": "Week End",
+      "type": "string"
+     },
+     "week_start": {
+      "format": "date",
+      "title": "Week Start",
+      "type": "string"
+     },
+     "who_target_met": {
+      "title": "Who Target Met",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "week_start",
+     "week_end",
+     "days",
+     "logged_days",
+     "sleep_total",
+     "sleep_avg",
+     "sleep_debt",
+     "moderate_min",
+     "vigorous_min",
+     "activity_min",
+     "who_target_met",
+     "energy_am_avg",
+     "energy_pm_avg",
+     "disclaimer"
+    ],
+    "title": "EnergyWeekly",
     "type": "object"
    },
    "Evaluation": {
@@ -4494,6 +4962,187 @@
     "title": "Kpis",
     "type": "object"
    },
+   "KrSummary": {
+    "properties": {
+     "baseline": {
+      "title": "Baseline",
+      "type": "number"
+     },
+     "confidence": {
+      "title": "Confidence",
+      "type": "integer"
+     },
+     "current": {
+      "title": "Current",
+      "type": "number"
+     },
+     "direction": {
+      "enum": [
+       "up",
+       "down"
+      ],
+      "title": "Direction",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "metric": {
+      "title": "Metric",
+      "type": "string"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     },
+     "status": {
+      "enum": [
+       "on_track",
+       "at_risk",
+       "off_track"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "target": {
+      "title": "Target",
+      "type": "number"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "weight": {
+      "title": "Weight",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "metric",
+     "baseline",
+     "target",
+     "current",
+     "direction",
+     "weight",
+     "confidence",
+     "score",
+     "status"
+    ],
+    "title": "KrSummary",
+    "type": "object"
+   },
+   "KrUpdateIn": {
+    "additionalProperties": false,
+    "properties": {
+     "current": {
+      "maximum": 1000000000.0,
+      "minimum": -1000000000.0,
+      "title": "Current",
+      "type": "number"
+     },
+     "date": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Date"
+     },
+     "note": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "required": [
+     "current"
+    ],
+    "title": "KrUpdateIn",
+    "type": "object"
+   },
+   "LanguageStats": {
+    "properties": {
+     "correct_30d": {
+      "title": "Correct 30D",
+      "type": "integer"
+     },
+     "due_next_7": {
+      "items": {
+       "$ref": "#/components/schemas/DueDay"
+      },
+      "title": "Due Next 7",
+      "type": "array"
+     },
+     "due_today": {
+      "title": "Due Today",
+      "type": "integer"
+     },
+     "retention_30d": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retention 30D"
+     },
+     "review_streak": {
+      "title": "Review Streak",
+      "type": "integer"
+     },
+     "reviews_30d": {
+      "title": "Reviews 30D",
+      "type": "integer"
+     },
+     "speaking": {
+      "items": {
+       "$ref": "#/components/schemas/SpeakingStat"
+      },
+      "title": "Speaking",
+      "type": "array"
+     },
+     "today": {
+      "format": "date",
+      "title": "Today",
+      "type": "string"
+     },
+     "total_cards": {
+      "title": "Total Cards",
+      "type": "integer"
+     },
+     "writing": {
+      "items": {
+       "$ref": "#/components/schemas/WritingStat"
+      },
+      "title": "Writing",
+      "type": "array"
+     }
+    },
+    "required": [
+     "today",
+     "total_cards",
+     "due_today",
+     "due_next_7",
+     "reviews_30d",
+     "correct_30d",
+     "retention_30d",
+     "review_streak",
+     "speaking",
+     "writing"
+    ],
+    "title": "LanguageStats",
+    "type": "object"
+   },
    "LoginIn": {
     "properties": {
      "email": {
@@ -4550,6 +5199,89 @@
      "current"
     ],
     "title": "LoginSessionOut",
+    "type": "object"
+   },
+   "LookupResult": {
+    "properties": {
+     "attribution": {
+      "title": "Attribution",
+      "type": "string"
+     },
+     "errors": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+     },
+     "example": {
+      "title": "Example",
+      "type": "string"
+     },
+     "found": {
+      "title": "Found",
+      "type": "boolean"
+     },
+     "language": {
+      "enum": [
+       "en",
+       "hi"
+      ],
+      "title": "Language",
+      "type": "string"
+     },
+     "meaning": {
+      "title": "Meaning",
+      "type": "string"
+     },
+     "phonetic": {
+      "title": "Phonetic",
+      "type": "string"
+     },
+     "pos": {
+      "title": "Pos",
+      "type": "string"
+     },
+     "source": {
+      "enum": [
+       "dictionaryapi",
+       "wiktionary",
+       "manual"
+      ],
+      "title": "Source",
+      "type": "string"
+     },
+     "source_url": {
+      "title": "Source Url",
+      "type": "string"
+     },
+     "synonyms": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Synonyms",
+      "type": "array"
+     },
+     "word": {
+      "title": "Word",
+      "type": "string"
+     }
+    },
+    "required": [
+     "word",
+     "language",
+     "found",
+     "meaning",
+     "pos",
+     "example",
+     "phonetic",
+     "synonyms",
+     "source",
+     "source_url",
+     "attribution",
+     "errors"
+    ],
+    "title": "LookupResult",
     "type": "object"
    },
    "LumpsumIn-Input": {
@@ -5506,6 +6238,56 @@
      "nodes"
     ],
     "title": "MonthlyPaper",
+    "type": "object"
+   },
+   "NewBlip": {
+    "additionalProperties": false,
+    "properties": {
+     "horizon": {
+      "default": "H1",
+      "enum": [
+       "H1",
+       "H2",
+       "H3"
+      ],
+      "title": "Horizon",
+      "type": "string"
+     },
+     "quadrant": {
+      "enum": [
+       "techniques",
+       "tools",
+       "platforms",
+       "languages",
+       "region",
+       "theme"
+      ],
+      "title": "Quadrant",
+      "type": "string"
+     },
+     "ring": {
+      "default": "assess",
+      "enum": [
+       "adopt",
+       "trial",
+       "assess",
+       "hold"
+      ],
+      "title": "Ring",
+      "type": "string"
+     },
+     "title": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "quadrant"
+    ],
+    "title": "NewBlip",
     "type": "object"
    },
    "NewsAnalyseResult": {
@@ -7242,6 +8024,76 @@
     "title": "NodeOut",
     "type": "object"
    },
+   "ObjectiveSummary": {
+    "properties": {
+     "area": {
+      "title": "Area",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "key_results": {
+      "items": {
+       "$ref": "#/components/schemas/KrSummary"
+      },
+      "title": "Key Results",
+      "type": "array"
+     },
+     "score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Score"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "enum": [
+         "on_track",
+         "at_risk",
+         "off_track"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status"
+     },
+     "status_label": {
+      "title": "Status Label",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "why": {
+      "title": "Why",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "area",
+     "why",
+     "status_label",
+     "score",
+     "status",
+     "key_results"
+    ],
+    "title": "ObjectiveSummary",
+    "type": "object"
+   },
    "ObservanceOut": {
     "properties": {
      "date": {
@@ -7268,6 +8120,66 @@
      "source"
     ],
     "title": "ObservanceOut",
+    "type": "object"
+   },
+   "OkrSummary": {
+    "properties": {
+     "days_left": {
+      "title": "Days Left",
+      "type": "integer"
+     },
+     "days_total": {
+      "title": "Days Total",
+      "type": "integer"
+     },
+     "elapsed": {
+      "title": "Elapsed",
+      "type": "number"
+     },
+     "end": {
+      "format": "date",
+      "title": "End",
+      "type": "string"
+     },
+     "objectives": {
+      "items": {
+       "$ref": "#/components/schemas/ObjectiveSummary"
+      },
+      "title": "Objectives",
+      "type": "array"
+     },
+     "quarter": {
+      "title": "Quarter",
+      "type": "string"
+     },
+     "score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Score"
+     },
+     "start": {
+      "format": "date",
+      "title": "Start",
+      "type": "string"
+     }
+    },
+    "required": [
+     "quarter",
+     "start",
+     "end",
+     "days_total",
+     "days_left",
+     "elapsed",
+     "score",
+     "objectives"
+    ],
+    "title": "OkrSummary",
     "type": "object"
    },
    "PaperCoverage": {
@@ -8060,6 +8972,63 @@
     "title": "ProgressWeeklyStudy",
     "type": "object"
    },
+   "PromoteIn": {
+    "additionalProperties": false,
+    "properties": {
+     "blip_id": {
+      "anyOf": [
+       {
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Blip Id"
+     },
+     "new_blip": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/NewBlip"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "so_what": {
+      "anyOf": [
+       {
+        "maxLength": 2000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "So What"
+     }
+    },
+    "title": "PromoteIn",
+    "type": "object"
+   },
+   "PromoteOut": {
+    "properties": {
+     "blip": {
+      "$ref": "#/components/schemas/ItemOut"
+     },
+     "signal": {
+      "$ref": "#/components/schemas/ItemOut"
+     }
+    },
+    "required": [
+     "signal",
+     "blip"
+    ],
+    "title": "PromoteOut",
+    "type": "object"
+   },
    "ProposeIn": {
     "additionalProperties": false,
     "properties": {
@@ -8091,6 +9060,176 @@
      "payload"
     ],
     "title": "ProposeIn",
+    "type": "object"
+   },
+   "ProposedAction": {
+    "properties": {
+     "action_type": {
+      "title": "Action Type",
+      "type": "string"
+     },
+     "approval_id": {
+      "title": "Approval Id",
+      "type": "integer"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "approval_id",
+     "status",
+     "action_type"
+    ],
+    "title": "ProposedAction",
+    "type": "object"
+   },
+   "RadarBlip": {
+    "properties": {
+     "days_since_review": {
+      "title": "Days Since Review",
+      "type": "integer"
+     },
+     "evidence": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence",
+      "type": "array"
+     },
+     "horizon": {
+      "enum": [
+       "H1",
+       "H2",
+       "H3"
+      ],
+      "title": "Horizon",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "last_reviewed": {
+      "format": "date",
+      "title": "Last Reviewed",
+      "type": "string"
+     },
+     "moved": {
+      "title": "Moved",
+      "type": "string"
+     },
+     "quadrant": {
+      "enum": [
+       "techniques",
+       "tools",
+       "platforms",
+       "languages",
+       "region",
+       "theme"
+      ],
+      "title": "Quadrant",
+      "type": "string"
+     },
+     "rationale": {
+      "title": "Rationale",
+      "type": "string"
+     },
+     "ring": {
+      "enum": [
+       "adopt",
+       "trial",
+       "assess",
+       "hold"
+      ],
+      "title": "Ring",
+      "type": "string"
+     },
+     "stale": {
+      "title": "Stale",
+      "type": "boolean"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "quadrant",
+     "ring",
+     "horizon",
+     "rationale",
+     "evidence",
+     "last_reviewed",
+     "days_since_review",
+     "stale",
+     "moved"
+    ],
+    "title": "RadarBlip",
+    "type": "object"
+   },
+   "RadarOut": {
+    "properties": {
+     "quadrants": {
+      "items": {
+       "$ref": "#/components/schemas/RadarQuadrant"
+      },
+      "title": "Quadrants",
+      "type": "array"
+     },
+     "stale_count": {
+      "title": "Stale Count",
+      "type": "integer"
+     },
+     "today": {
+      "format": "date",
+      "title": "Today",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "today",
+     "quadrants",
+     "total",
+     "stale_count"
+    ],
+    "title": "RadarOut",
+    "type": "object"
+   },
+   "RadarQuadrant": {
+    "properties": {
+     "blips": {
+      "items": {
+       "$ref": "#/components/schemas/RadarBlip"
+      },
+      "title": "Blips",
+      "type": "array"
+     },
+     "quadrant": {
+      "enum": [
+       "techniques",
+       "tools",
+       "platforms",
+       "languages",
+       "region",
+       "theme"
+      ],
+      "title": "Quadrant",
+      "type": "string"
+     }
+    },
+    "required": [
+     "quadrant",
+     "blips"
+    ],
+    "title": "RadarQuadrant",
     "type": "object"
    },
    "RadarScanResult": {
@@ -8312,6 +9451,35 @@
     "title": "RefreshOut",
     "type": "object"
    },
+   "RememberIn": {
+    "additionalProperties": false,
+    "properties": {
+     "text": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "title": "RememberIn",
+    "type": "object"
+   },
+   "RememberSignalIn": {
+    "additionalProperties": false,
+    "properties": {
+     "note": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "title": "RememberSignalIn",
+    "type": "object"
+   },
    "ReportSummary": {
     "properties": {
      "ai_connected": {
@@ -8356,6 +9524,24 @@
      "created_at"
     ],
     "title": "ReportSummary",
+    "type": "object"
+   },
+   "ResolveIn": {
+    "additionalProperties": false,
+    "properties": {
+     "outcome": {
+      "enum": [
+       0,
+       1
+      ],
+      "title": "Outcome",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "outcome"
+    ],
+    "title": "ResolveIn",
     "type": "object"
    },
    "Resume": {
@@ -8440,6 +9626,28 @@
      "cards"
     ],
     "title": "ReviewQueue",
+    "type": "object"
+   },
+   "ReviseIn": {
+    "additionalProperties": false,
+    "properties": {
+     "due_date": {
+      "format": "date",
+      "title": "Due Date",
+      "type": "string"
+     },
+     "subject": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Subject",
+      "type": "string"
+     }
+    },
+    "required": [
+     "subject",
+     "due_date"
+    ],
+    "title": "ReviseIn",
     "type": "object"
    },
    "Revised": {
@@ -8673,6 +9881,40 @@
     "title": "SessionsRevokedOut",
     "type": "object"
    },
+   "SignalPull": {
+    "properties": {
+     "added": {
+      "items": {
+       "$ref": "#/components/schemas/ItemOut"
+      },
+      "title": "Added",
+      "type": "array"
+     },
+     "errors": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+     },
+     "fetched": {
+      "title": "Fetched",
+      "type": "integer"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "added",
+     "fetched",
+     "errors",
+     "message"
+    ],
+    "title": "SignalPull",
+    "type": "object"
+   },
    "SipIn-Input": {
     "additionalProperties": false,
     "properties": {
@@ -8808,6 +10050,170 @@
     "title": "SourceIn",
     "type": "object"
    },
+   "SpeakingStat": {
+    "properties": {
+     "fillers_per_100": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fillers Per 100"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "language": {
+      "enum": [
+       "en",
+       "hi"
+      ],
+      "title": "Language",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "wpm": {
+      "title": "Wpm",
+      "type": "number"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "language",
+     "wpm",
+     "fillers_per_100"
+    ],
+    "title": "SpeakingStat",
+    "type": "object"
+   },
+   "SuggestIn": {
+    "additionalProperties": false,
+    "properties": {
+     "date": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Date"
+     },
+     "day_end": {
+      "default": "22:00",
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+      "title": "Day End",
+      "type": "string"
+     },
+     "day_start": {
+      "default": "06:00",
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+      "title": "Day Start",
+      "type": "string"
+     }
+    },
+    "title": "SuggestIn",
+    "type": "object"
+   },
+   "SuggestOut": {
+    "properties": {
+     "ai": {
+      "title": "Ai",
+      "type": "boolean"
+     },
+     "blocks": {
+      "items": {
+       "$ref": "#/components/schemas/SuggestedBlock"
+      },
+      "title": "Blocks",
+      "type": "array"
+     },
+     "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     },
+     "unscheduled": {
+      "items": {
+       "type": "integer"
+      },
+      "title": "Unscheduled",
+      "type": "array"
+     }
+    },
+    "required": [
+     "date",
+     "blocks",
+     "unscheduled",
+     "summary",
+     "ai"
+    ],
+    "title": "SuggestOut",
+    "type": "object"
+   },
+   "SuggestedBlock": {
+    "properties": {
+     "category": {
+      "enum": [
+       "deep",
+       "study",
+       "shallow",
+       "health",
+       "admin",
+       "break",
+       "creative"
+      ],
+      "title": "Category",
+      "type": "string"
+     },
+     "end": {
+      "title": "End",
+      "type": "string"
+     },
+     "start": {
+      "title": "Start",
+      "type": "string"
+     },
+     "task_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Task Id"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "start",
+     "end",
+     "category",
+     "task_id",
+     "title"
+    ],
+    "title": "SuggestedBlock",
+    "type": "object"
+   },
    "SuggestedNodes": {
     "properties": {
      "codes": {
@@ -8849,6 +10255,81 @@
      "notice"
     ],
     "title": "SuggestedNodes",
+    "type": "object"
+   },
+   "TimeAudit": {
+    "properties": {
+     "adherence": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Adherence"
+     },
+     "categories": {
+      "items": {
+       "$ref": "#/components/schemas/CategoryMinutes"
+      },
+      "title": "Categories",
+      "type": "array"
+     },
+     "days": {
+      "items": {
+       "$ref": "#/components/schemas/AuditDay"
+      },
+      "title": "Days",
+      "type": "array"
+     },
+     "deep_ratio": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deep Ratio"
+     },
+     "recorded_blocks": {
+      "title": "Recorded Blocks",
+      "type": "integer"
+     },
+     "total_actual": {
+      "title": "Total Actual",
+      "type": "integer"
+     },
+     "total_planned": {
+      "title": "Total Planned",
+      "type": "integer"
+     },
+     "week_end": {
+      "format": "date",
+      "title": "Week End",
+      "type": "string"
+     },
+     "week_start": {
+      "format": "date",
+      "title": "Week Start",
+      "type": "string"
+     }
+    },
+    "required": [
+     "week_start",
+     "week_end",
+     "categories",
+     "days",
+     "total_planned",
+     "total_actual",
+     "recorded_blocks",
+     "adherence",
+     "deep_ratio"
+    ],
+    "title": "TimeAudit",
     "type": "object"
    },
    "TocDraft": {
@@ -9711,6 +11192,83 @@
     "title": "VentureSummary",
     "type": "object"
    },
+   "VocabIn": {
+    "additionalProperties": false,
+    "properties": {
+     "example": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Example",
+      "type": "string"
+     },
+     "language": {
+      "enum": [
+       "en",
+       "hi"
+      ],
+      "title": "Language",
+      "type": "string"
+     },
+     "meaning": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Meaning",
+      "type": "string"
+     },
+     "pos": {
+      "default": "",
+      "maxLength": 40,
+      "title": "Pos",
+      "type": "string"
+     },
+     "source": {
+      "default": "manual",
+      "enum": [
+       "dictionaryapi",
+       "wiktionary",
+       "manual"
+      ],
+      "title": "Source",
+      "type": "string"
+     },
+     "source_url": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Source Url",
+      "type": "string"
+     },
+     "word": {
+      "maxLength": 60,
+      "minLength": 1,
+      "pattern": "[^\\W\\d_]",
+      "title": "Word",
+      "type": "string"
+     }
+    },
+    "required": [
+     "word",
+     "language",
+     "meaning"
+    ],
+    "title": "VocabIn",
+    "type": "object"
+   },
+   "VocabOut": {
+    "properties": {
+     "card": {
+      "$ref": "#/components/schemas/ItemOut"
+     },
+     "vocab": {
+      "$ref": "#/components/schemas/ItemOut"
+     }
+    },
+    "required": [
+     "vocab",
+     "card"
+    ],
+    "title": "VocabOut",
+    "type": "object"
+   },
    "VoiceIn": {
     "additionalProperties": false,
     "properties": {
@@ -9873,6 +11431,274 @@
     "title": "WeekOut",
     "type": "object"
    },
+   "WeeklyBriefOut": {
+    "properties": {
+     "ai_connected": {
+      "title": "Ai Connected",
+      "type": "boolean"
+     },
+     "brief": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ItemOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     },
+     "signals": {
+      "title": "Signals",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "brief",
+     "signals",
+     "ai_connected",
+     "message"
+    ],
+    "title": "WeeklyBriefOut",
+    "type": "object"
+   },
+   "WeeklyDraft": {
+    "properties": {
+     "ai": {
+      "title": "Ai",
+      "type": "boolean"
+     },
+     "big3": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Big3",
+      "type": "array"
+     },
+     "notice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notice"
+     },
+     "numbers": {
+      "$ref": "#/components/schemas/WeeklyNumbers"
+     },
+     "questions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Questions",
+      "type": "array"
+     },
+     "week_end": {
+      "format": "date",
+      "title": "Week End",
+      "type": "string"
+     },
+     "week_start": {
+      "format": "date",
+      "title": "Week Start",
+      "type": "string"
+     }
+    },
+    "required": [
+     "week_start",
+     "week_end",
+     "numbers",
+     "questions",
+     "big3",
+     "ai",
+     "notice"
+    ],
+    "title": "WeeklyDraft",
+    "type": "object"
+   },
+   "WeeklyNumbers": {
+    "properties": {
+     "card_retention": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Card Retention"
+     },
+     "card_reviews": {
+      "title": "Card Reviews",
+      "type": "integer"
+     },
+     "deep_work_hours": {
+      "title": "Deep Work Hours",
+      "type": "number"
+     },
+     "execution_pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Execution Pct"
+     },
+     "habit_rate": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Habit Rate"
+     },
+     "study_minutes": {
+      "title": "Study Minutes",
+      "type": "integer"
+     },
+     "tasks_done": {
+      "title": "Tasks Done",
+      "type": "integer"
+     },
+     "tasks_planned": {
+      "title": "Tasks Planned",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "tasks_planned",
+     "tasks_done",
+     "execution_pct",
+     "habit_rate",
+     "study_minutes",
+     "deep_work_hours",
+     "card_reviews",
+     "card_retention"
+    ],
+    "title": "WeeklyNumbers",
+    "type": "object"
+   },
+   "WeeklyReviewIn": {
+    "additionalProperties": false,
+    "properties": {
+     "big3_next": {
+      "items": {
+       "maxLength": 500,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 3,
+      "title": "Big3 Next",
+      "type": "array"
+     },
+     "energy_avg": {
+      "anyOf": [
+       {
+        "maximum": 5.0,
+        "minimum": 1.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Energy Avg"
+     },
+     "execution_pct": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Execution Pct"
+     },
+     "lessons": {
+      "items": {
+       "maxLength": 500,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Lessons",
+      "type": "array"
+     },
+     "misses": {
+      "items": {
+       "maxLength": 500,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Misses",
+      "type": "array"
+     },
+     "mood": {
+      "default": "",
+      "maxLength": 100,
+      "title": "Mood",
+      "type": "string"
+     },
+     "numbers": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "maxProperties": 30,
+      "title": "Numbers",
+      "type": "object"
+     },
+     "title": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Title",
+      "type": "string"
+     },
+     "week_start": {
+      "format": "date",
+      "title": "Week Start",
+      "type": "string"
+     },
+     "wins": {
+      "items": {
+       "maxLength": 500,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Wins",
+      "type": "array"
+     }
+    },
+    "required": [
+     "week_start"
+    ],
+    "title": "WeeklyReviewIn",
+    "type": "object"
+   },
    "WithSources": {
     "properties": {
      "department_id": {
@@ -9908,6 +11734,221 @@
      "sources"
     ],
     "title": "WithSources",
+    "type": "object"
+   },
+   "WritingFeedbackIn": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "enum": [
+       "essay",
+       "gs",
+       "sociology",
+       "paper_a",
+       "paper_b"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "language": {
+      "default": "en",
+      "enum": [
+       "en",
+       "hi"
+      ],
+      "title": "Language",
+      "type": "string"
+     },
+     "limit_words": {
+      "maximum": 5000.0,
+      "minimum": 1.0,
+      "title": "Limit Words",
+      "type": "integer"
+     },
+     "minutes": {
+      "exclusiveMinimum": 0.0,
+      "maximum": 600.0,
+      "title": "Minutes",
+      "type": "number"
+     },
+     "prompt": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Prompt",
+      "type": "string"
+     },
+     "text": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+     },
+     "time_limit_min": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 600.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Time Limit Min"
+     }
+    },
+    "required": [
+     "kind",
+     "text",
+     "minutes",
+     "limit_words"
+    ],
+    "title": "WritingFeedbackIn",
+    "type": "object"
+   },
+   "WritingFeedbackOut": {
+    "properties": {
+     "ai": {
+      "title": "Ai",
+      "type": "boolean"
+     },
+     "checklist": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Checklist",
+      "type": "array"
+     },
+     "feedback": {
+      "title": "Feedback",
+      "type": "string"
+     },
+     "notice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notice"
+     },
+     "over_limit": {
+      "title": "Over Limit",
+      "type": "boolean"
+     },
+     "pace": {
+      "title": "Pace",
+      "type": "number"
+     },
+     "required_pace": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Required Pace"
+     },
+     "slow": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Slow"
+     },
+     "words": {
+      "title": "Words",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "words",
+     "pace",
+     "required_pace",
+     "slow",
+     "over_limit",
+     "checklist",
+     "feedback",
+     "ai",
+     "notice"
+    ],
+    "title": "WritingFeedbackOut",
+    "type": "object"
+   },
+   "WritingStat": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "kind": {
+      "enum": [
+       "essay",
+       "gs",
+       "sociology",
+       "paper_a",
+       "paper_b"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "language": {
+      "enum": [
+       "en",
+       "hi"
+      ],
+      "title": "Language",
+      "type": "string"
+     },
+     "pace": {
+      "title": "Pace",
+      "type": "number"
+     },
+     "required_pace": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Required Pace"
+     },
+     "slow": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Slow"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "language",
+     "kind",
+     "pace",
+     "required_pace",
+     "slow"
+    ],
+    "title": "WritingStat",
     "type": "object"
    },
    "XirrIn-Input": {
@@ -11495,6 +13536,154 @@
     ]
    }
   },
+  "/api/d/daily_life/blocks": {
+   "get": {
+    "description": "The day's time blocks in time order (default: today, India time).",
+    "operationId": "blocks_api_d_daily_life_blocks_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "date",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/BlockOut"
+         },
+         "title": "Response Blocks Api D Daily Life Blocks Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Blocks",
+    "tags": [
+     "daily_life"
+    ]
+   }
+  },
+  "/api/d/daily_life/blocks/suggest": {
+   "post": {
+    "description": "A draft day plan (nothing is saved): open tasks due by the date fill the free time.\nThe AI may only re-order tasks within the deterministic slot grid.",
+    "operationId": "suggest_blocks_api_d_daily_life_blocks_suggest_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SuggestIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SuggestOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Suggest Blocks",
+    "tags": [
+     "daily_life"
+    ]
+   }
+  },
+  "/api/d/daily_life/energy/weekly": {
+   "get": {
+    "description": "Sleep, energy and activity for the week; the newest log wins for a repeated date.",
+    "operationId": "energy_weekly_api_d_daily_life_energy_weekly_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "week_start",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Week Start"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EnergyWeekly"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Energy Weekly",
+    "tags": [
+     "daily_life"
+    ]
+   }
+  },
   "/api/d/daily_life/habits/streaks": {
    "get": {
     "operationId": "habit_streaks_api_d_daily_life_habits_streaks_get",
@@ -11825,6 +14014,57 @@
      }
     },
     "summary": "Plan Day",
+    "tags": [
+     "daily_life"
+    ]
+   }
+  },
+  "/api/d/daily_life/time-audit": {
+   "get": {
+    "description": "Planned vs actual minutes by category for the week (Monday to Sunday).",
+    "operationId": "time_audit_api_d_daily_life_time_audit_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "week_start",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Week Start"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TimeAudit"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Time Audit",
     "tags": [
      "daily_life"
     ]
@@ -13862,6 +16102,103 @@
     ]
    }
   },
+  "/api/d/global_intelligence/briefs/weekly": {
+   "post": {
+    "description": "A one-page BLUF brief from the last 7 days' signals (not dismissed), cited [S#].",
+    "operationId": "weekly_brief_api_d_global_intelligence_briefs_weekly_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WeeklyBriefOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Weekly Brief",
+    "tags": [
+     "global_intelligence"
+    ]
+   }
+  },
+  "/api/d/global_intelligence/forecasts/calibration": {
+   "get": {
+    "description": "Brier score of resolved forecasts and how often events happened per 10% bin.",
+    "operationId": "calibration_api_d_global_intelligence_forecasts_calibration_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Calibration"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Calibration",
+    "tags": [
+     "global_intelligence"
+    ]
+   }
+  },
+  "/api/d/global_intelligence/forecasts/{item_id}/resolve": {
+   "post": {
+    "description": "Record what happened (1) or did not (0). A forecast resolves once (409 after).",
+    "operationId": "resolve_forecast_api_d_global_intelligence_forecasts__item_id__resolve_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResolveIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Resolve Forecast",
+    "tags": [
+     "global_intelligence"
+    ]
+   }
+  },
   "/api/d/global_intelligence/items": {
    "get": {
     "operationId": "global_intelligence_list_items_api_d_global_intelligence_items_get",
@@ -14107,6 +16444,187 @@
     ]
    }
   },
+  "/api/d/global_intelligence/radar": {
+   "get": {
+    "description": "Blips by quadrant; a blip not reviewed for more than 90 days is stale.",
+    "operationId": "radar_api_d_global_intelligence_radar_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RadarOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Radar",
+    "tags": [
+     "global_intelligence"
+    ]
+   }
+  },
+  "/api/d/global_intelligence/signals/{item_id}/promote": {
+   "post": {
+    "description": "Attach a signal to a radar blip (existing or new) as evidence.",
+    "operationId": "promote_signal_api_d_global_intelligence_signals__item_id__promote_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PromoteIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PromoteOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Promote Signal",
+    "tags": [
+     "global_intelligence"
+    ]
+   }
+  },
+  "/api/d/global_intelligence/signals/{item_id}/remember": {
+   "post": {
+    "description": "Ask the owner (Approvals inbox) to save this signal as an insight in memory.",
+    "operationId": "remember_signal_api_d_global_intelligence_signals__item_id__remember_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RememberSignalIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProposedAction"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Remember Signal",
+    "tags": [
+     "global_intelligence"
+    ]
+   }
+  },
+  "/api/d/global_intelligence/signals/{item_id}/revise": {
+   "post": {
+    "description": "Ask the owner (Approvals inbox) to schedule a UPSC revision of this signal.",
+    "operationId": "revise_signal_api_d_global_intelligence_signals__item_id__revise_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReviseIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProposedAction"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Revise Signal",
+    "tags": [
+     "global_intelligence"
+    ]
+   }
+  },
   "/api/d/global_intelligence/topics/{item_id}/scan": {
    "post": {
     "description": "Scan the topic's feeds and research sources, then save a cited brief.",
@@ -14150,6 +16668,49 @@
     ]
    }
   },
+  "/api/d/global_intelligence/topics/{item_id}/signals": {
+   "post": {
+    "description": "Pull the topic's feeds and JSON sources, score each item and save the 20 best new\nones (by URL) to the signal inbox.",
+    "operationId": "pull_signals_api_d_global_intelligence_topics__item_id__signals_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SignalPull"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Pull Signals",
+    "tags": [
+     "global_intelligence"
+    ]
+   }
+  },
   "/api/d/languages/correct": {
    "post": {
     "description": "AI grammar correction, saved as a `practice` record either way.",
@@ -14187,6 +16748,90 @@
      }
     },
     "summary": "Correct",
+    "tags": [
+     "languages"
+    ]
+   }
+  },
+  "/api/d/languages/drills/feedback": {
+   "post": {
+    "description": "Word count, pace against the UPSC time limit and structure feedback. The text is\nsent to the AI only when a real provider is connected; nothing is saved.",
+    "operationId": "writing_feedback_api_d_languages_drills_feedback_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WritingFeedbackIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WritingFeedbackOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Writing Feedback",
+    "tags": [
+     "languages"
+    ]
+   }
+  },
+  "/api/d/languages/drills/prompt": {
+   "post": {
+    "description": "One practice prompt: an essay, GS/Sociology question, Paper A/B task or interview\nquestion. Mock AI: a fixed bank, rotating by day.",
+    "operationId": "drill_prompt_api_d_languages_drills_prompt_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DrillPromptIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DrillPromptOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Drill Prompt",
     "tags": [
      "languages"
     ]
@@ -14489,6 +17134,65 @@
     ]
    }
   },
+  "/api/d/languages/lookup": {
+   "get": {
+    "description": "Dictionary lookup (network only, nothing saved). Shows the source and its licence.",
+    "operationId": "lookup_word_api_d_languages_lookup_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "word",
+      "required": true,
+      "schema": {
+       "maxLength": 60,
+       "minLength": 1,
+       "title": "Word",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "language",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "en",
+        "hi"
+       ],
+       "title": "Language",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LookupResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Lookup Word",
+    "tags": [
+     "languages"
+    ]
+   }
+  },
   "/api/d/languages/review": {
    "get": {
     "description": "Flashcards due today (India) or earlier, oldest due first.",
@@ -14538,6 +17242,102 @@
      }
     },
     "summary": "Review",
+    "tags": [
+     "languages"
+    ]
+   }
+  },
+  "/api/d/languages/stats": {
+   "get": {
+    "description": "Cards due, 30-day retention (target 85-90%), review streak and recent drill measures.",
+    "operationId": "stats_api_d_languages_stats_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "language",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "en",
+          "hi"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Language"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LanguageStats"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Stats",
+    "tags": [
+     "languages"
+    ]
+   }
+  },
+  "/api/d/languages/vocab": {
+   "post": {
+    "description": "Save a word and its flashcard together (one word per language).",
+    "operationId": "save_vocab_api_d_languages_vocab_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VocabIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VocabOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Save Vocab",
     "tags": [
      "languages"
     ]
@@ -16313,7 +19113,7 @@
   },
   "/api/d/progress/items/{item_id}": {
    "delete": {
-    "description": "Delete one record; deleting a goal also deletes the owner's check-ins for it.",
+    "description": "Delete one record; deleting a goal (objective) also deletes the owner's check-ins\n(key results) for it.",
     "operationId": "progress_delete_item_api_d_progress_items__item_id__delete",
     "parameters": [
      {
@@ -16432,6 +19232,247 @@
      }
     },
     "summary": "Progress Update Item",
+    "tags": [
+     "progress"
+    ]
+   }
+  },
+  "/api/d/progress/krs/{kr_id}/update": {
+   "post": {
+    "description": "Set a key result's current value and append it to the KR's log (newest kept).",
+    "operationId": "update_key_result_api_d_progress_krs__kr_id__update_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "kr_id",
+      "required": true,
+      "schema": {
+       "title": "Kr Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/KrUpdateIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Key Result",
+    "tags": [
+     "progress"
+    ]
+   }
+  },
+  "/api/d/progress/lessons/remember": {
+   "post": {
+    "description": "Ask the owner (Approvals inbox) to save a review lesson to memory.",
+    "operationId": "remember_lesson_api_d_progress_lessons_remember_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RememberIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProposedAction"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Remember Lesson",
+    "tags": [
+     "progress"
+    ]
+   }
+  },
+  "/api/d/progress/okrs/summary": {
+   "get": {
+    "description": "Scores and status of the quarter's objectives (default: the current quarter).",
+    "operationId": "okrs_summary_api_d_progress_okrs_summary_get",
+    "parameters": [
+     {
+      "description": "YYYY-Qn",
+      "in": "query",
+      "name": "quarter",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^\\d{4}-Q[1-4]$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "YYYY-Qn",
+       "title": "Quarter"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OkrSummary"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Okrs Summary",
+    "tags": [
+     "progress"
+    ]
+   }
+  },
+  "/api/d/progress/reviews/weekly": {
+   "post": {
+    "description": "Save a weekly review; the week always starts on Monday.",
+    "operationId": "save_weekly_review_api_d_progress_reviews_weekly_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WeeklyReviewIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ItemOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Save Weekly Review",
+    "tags": [
+     "progress"
+    ]
+   }
+  },
+  "/api/d/progress/reviews/weekly/draft": {
+   "get": {
+    "description": "The week's numbers (Monday to Sunday, India time), three reflection questions and a\nsuggested Big 3. Mock AI: fixed questions and the KRs furthest behind pace.",
+    "operationId": "weekly_review_draft_api_d_progress_reviews_weekly_draft_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "week_start",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Week Start"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WeeklyDraft"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Weekly Review Draft",
     "tags": [
      "progress"
     ]

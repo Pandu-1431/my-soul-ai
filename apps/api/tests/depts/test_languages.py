@@ -105,10 +105,17 @@ def test_new_card_defaults_and_grading_sequence(client: TestClient) -> None:
         "interval_days": 0,
         "repetitions": 0,
         "due": "2026-11-19",
+        "history": [],
     }
     cid = created["id"]
     # today stays 2026-11-19, so due = 19 Nov + interval
-    expected = {"repetitions": 1, "interval_days": 1, "ease": 2.6, "due": "2026-11-20"}
+    expected = {
+        "repetitions": 1,
+        "interval_days": 1,
+        "ease": 2.6,
+        "due": "2026-11-20",
+        "history": [{"d": "2026-11-19", "q": 5}],
+    }
     assert grade(client, cid, 5) == {**created["data"], **expected}
     assert grade(client, cid, 5)["due"] == "2026-11-25"  # +6
     third = grade(client, cid, 4)

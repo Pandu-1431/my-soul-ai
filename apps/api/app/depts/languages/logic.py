@@ -54,3 +54,49 @@ def sm2(quality: int, repetitions: int, interval_days: int, ease: float) -> Sche
 
 def next_due(today: date, interval_days: int) -> date:
     return today + timedelta(days=interval_days)
+
+
+# Retention and drill measures (M9b P1-3)
+
+UPSC_TIME_LIMITS = {150: 7.0, 250: 11.0}  # words -> minutes per answer
+
+
+def retention(qualities: list[int]) -> float | None:
+    """Reviews with q >= 3 / all reviews; None without reviews."""
+    if not qualities:
+        return None
+    return sum(q >= 3 for q in qualities) / len(qualities)
+
+
+def words_per_minute(words: int, seconds: float) -> float:
+    """WPM = words / (seconds / 60)."""
+    return words / (seconds / 60)
+
+
+def fillers_per_100(fillers: int, words: int) -> float | None:
+    return None if words == 0 else fillers / words * 100
+
+
+def writing_pace(words: int, minutes: float) -> float:
+    return words / minutes
+
+
+def required_pace(limit_words: int, time_limit_min: float | None) -> float | None:
+    """Words per minute needed to write `limit_words` in the time limit (UPSC: 150 words in
+    7 minutes, 250 in 11); None when no limit is known."""
+    limit = time_limit_min or UPSC_TIME_LIMITS.get(limit_words)
+    return None if limit is None else limit_words / limit
+
+
+def review_streak(days: set[date], on: date) -> int:
+    """Consecutive review days ending today, or yesterday while today is still open."""
+    cursor = on if on in days else on - timedelta(days=1)
+    streak = 0
+    while cursor in days:
+        streak += 1
+        cursor -= timedelta(days=1)
+    return streak
+
+
+def count_words(text: str) -> int:
+    return len(text.split())

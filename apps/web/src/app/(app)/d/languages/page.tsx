@@ -8,6 +8,7 @@ import { ApiError } from "@/lib/api";
 import { deptApi, type DeptItem } from "@/lib/dept";
 import { useApi } from "@/lib/use-api";
 
+import { DrillCard, LookupCard, StatsRow } from "./vocab-panel";
 import {
   type FlashcardData,
   GRADES,
@@ -338,14 +339,19 @@ export default function LanguagesPage() {
   const bump = () => setVersion((v) => v + 1);
   return (
     <>
-      <PageHeader title="Languages" subtitle="English and Hindi flashcards with spaced repetition, plus a grammar coach." />
+      <PageHeader title="Languages" subtitle="English and Hindi: dictionary lookups into flashcards, spaced repetition, timed UPSC drills and a grammar coach." />
       <div className="flex flex-col gap-4 px-4 pb-8 md:px-8">
+        <StatsRow version={version} />
         <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
           <ReviewSession version={version} onGraded={bump} />
           <Card title="Add a flashcard" className="self-start">
             <AddCard onAdded={bump} />
             <CardList version={version} onChanged={bump} />
           </Card>
+        </div>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <LookupCard onSaved={bump} />
+          <DrillCard onSaved={bump} />
         </div>
         <GrammarChecker />
       </div>

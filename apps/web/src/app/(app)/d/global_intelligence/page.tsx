@@ -9,7 +9,8 @@ import { api, ApiError, type Schemas, unwrap } from "@/lib/api";
 import { shortTime } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
 
-import { briefData, briefsFor, originLabel, parseKeywords, RADAR_FEEDS, type RadarFeedId, safeUrl, topicData } from "./radar";
+import { IntelPanels } from "./intel-panels";
+import { briefData, briefsFor, JSON_SOURCES, type JsonSourceId, originLabel, parseKeywords, RADAR_FEEDS, type RadarFeedId, safeUrl, topicData } from "./radar";
 
 type Item = Schemas["ItemOut"];
 type ScanOutcome = { topicId: number; message: string; errors: string[]; mock: boolean };
@@ -24,6 +25,7 @@ function TopicForm({ onCreated }: { onCreated: () => void }) {
   const [title, setTitle] = useState("");
   const [keywords, setKeywords] = useState("");
   const [feeds, setFeeds] = useState<RadarFeedId[]>(["bbc_world"]);
+  const [jsonSources, setJsonSources] = useState<JsonSourceId[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -41,7 +43,7 @@ function TopicForm({ onCreated }: { onCreated: () => void }) {
     try {
       await unwrap(
         api.POST(ITEMS, {
-          body: { kind: "topic", title: title.trim() || parsed.keywords.join(", "), data: { keywords: parsed.keywords, feeds } },
+          body: { kind: "topic", title: title.trim() || parsed.keywords.join(", "), data: { keywords: parsed.keywords, feeds, json_sources: jsonSources } },
         }),
       );
       setTitle("");
@@ -69,6 +71,19 @@ function TopicForm({ onCreated }: { onCreated: () => void }) {
             <label key={feed.id} className="flex items-center gap-2">
               <input type="checkbox" checked={feeds.includes(feed.id)} onChange={() => toggle(feed.id)} />
               {feed.label}
+            </label>
+          ))}
+        </fieldset>
+        <fieldset className="flex flex-col gap-2 text-sm">
+          <legend className="mb-1 text-muted">Signal sources (used by Pull signals)</legend>
+          {JSON_SOURCES.map((source) => (
+            <label key={source.id} className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={jsonSources.includes(source.id)}
+                onChange={() => setJsonSources((c) => (c.includes(source.id) ? c.filter((x) => x !== source.id) : [...c, source.id]))}
+              />
+              {source.label}
             </label>
           ))}
         </fieldset>
@@ -224,7 +239,7 @@ export default function GlobalIntelligencePage() {
 
   return (
     <>
-      <PageHeader title="Global Intelligence" subtitle="Technology radar: watch topics across BBC World and arXiv AI research." />
+      <PageHeader title="Global Intelligence" subtitle="Technology and geopolitics radar: topics, signals, a weekly BLUF brief and forecasts." />
       <div className="grid gap-4 px-4 pb-8 md:px-8 lg:grid-cols-[22rem_1fr]">
         <div className="flex min-w-0 flex-col gap-4">
           <TopicForm onCreated={topics.reload} />
@@ -284,6 +299,9 @@ export default function GlobalIntelligencePage() {
           {shown.map((b) => (
             <BriefCard key={b.id} brief={b} topicName={names.get(briefData(b.data).topic_id)} />
           ))}
+        </div>
+        <div className="min-w-0 lg:col-span-2">
+          <IntelPanels topics={topics.data ?? []} onBrief={briefs.reload} />
         </div>
       </div>
     </>

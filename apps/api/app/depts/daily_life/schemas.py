@@ -1,7 +1,14 @@
 import datetime as dt
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+    model_validator,
+)
 from pydantic_core import PydanticCustomError
 
 from app.depts.daily_life import logic
@@ -107,3 +114,149 @@ class AiPlan(BaseModel):
 
     order: list[int]
     summary: str = Field(default="", max_length=1000)
+
+
+# Time-blocking, time audit and energy (M9b P1-2)
+
+Category = Literal["deep", "study", "shallow", "health", "admin", "break", "creative"]
+CATEGORIES: tuple[Category, ...] = (
+    "deep", "study", "shallow", "health", "admin", "break", "creative",
+)  # fmt: skip
+HHMM = Annotated[str, StringConstraints(pattern=r"^([01]\d|2[0-3]):[0-5]\d$")]
+
+
+class TimeBlock(BaseModel):
+    """A planned block on one day. Blocks never cross midnight and never overlap on the
+    same date (touching edges such as 10:00-11:00 and 11:00-12:00 are fine)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    date: dt.date
+    start: HHMM
+    end: HHMM
+    category: Category
+    task_id: int | None = Field(default=None, ge=1)
+    actual_min: int | None = Field(default=None, ge=0, le=1440)
+    done: bool = False
+
+    @model_validator(mode="after")
+    def end_after_start(self) -> "TimeBlock":
+        if self.end <= self.start:  # zero-padded HH:MM compares like times
+            raise PydanticCustomError(
+                "end_before_start", "end must be after start on the same day (no midnight)"
+            )
+        return self
+
+
+class EnergyLog(BaseModel):
+    """Sleep, energy and activity for one day. Reference bands only, not medical advice."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    date: dt.date
+    sleep_h: float = Field(ge=0, le=24)
+    sleep_quality: int = Field(ge=1, le=5)
+    energy_am: int = Field(ge=1, le=5)
+    energy_pm: int = Field(ge=1, le=5)
+    moderate_min: int = Field(default=0, ge=0, le=1440)
+    vigorous_min: int = Field(default=0, ge=0, le=1440)
+    steps: int | None = Field(default=None, ge=0, le=200_000)
+
+
+class BlockOut(BaseModel):
+    id: int
+    title: str
+    date: dt.date
+    start: str
+    end: str
+    category: Category
+    task_id: int | None
+    planned_min: int
+    actual_min: int | None
+    done: bool
+
+
+class SuggestIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    date: dt.date | None = None  # default: today (India time)
+    day_start: HHMM = "06:00"
+    day_end: HHMM = "22:00"
+
+    @model_validator(mode="after")
+    def end_after_start(self) -> "SuggestIn":
+        if self.day_end <= self.day_start:
+            raise PydanticCustomError("end_before_start", "day_end must be after day_start")
+        return self
+
+
+class SuggestedBlock(BaseModel):
+    start: str
+    end: str
+    category: Category
+    task_id: int | None
+    title: str
+
+
+class SuggestOut(BaseModel):
+    date: dt.date
+    blocks: list[SuggestedBlock]  # a draft: nothing is saved
+    unscheduled: list[int]  # task ids that did not fit
+    summary: str
+    ai: bool
+
+
+class AiBlockOrder(BaseModel):
+    """What the AI must return: every scheduled task id exactly once."""
+
+    order: list[int]
+
+
+class CategoryMinutes(BaseModel):
+    category: Category
+    planned_min: int
+    actual_min: int
+
+
+class AuditDay(BaseModel):
+    date: dt.date
+    planned_min: int
+    actual_min: int
+
+
+class TimeAudit(BaseModel):
+    week_start: dt.date
+    week_end: dt.date
+    categories: list[CategoryMinutes]
+    days: list[AuditDay]
+    total_planned: int
+    total_actual: int
+    recorded_blocks: int  # blocks with an actual time entered
+    adherence: float | None  # sum(min(actual, planned)) / sum(planned), recorded blocks only
+    deep_ratio: float | None  # (deep + study) / total planned
+
+
+class EnergyDay(BaseModel):
+    date: dt.date
+    sleep_h: float
+    sleep_quality: int
+    energy_am: int
+    energy_pm: int
+    activity_min: int
+
+
+class EnergyWeekly(BaseModel):
+    week_start: dt.date
+    week_end: dt.date
+    days: list[EnergyDay]
+    logged_days: int
+    sleep_total: float
+    sleep_avg: float | None
+    sleep_debt: float  # max(0, 7.5 * n - sum(sleep_h))
+    moderate_min: int
+    vigorous_min: int
+    activity_min: int  # moderate + 2 * vigorous
+    who_target_met: bool  # activity_min >= 150
+    energy_am_avg: float | None
+    energy_pm_avg: float | None
+    disclaimer: str

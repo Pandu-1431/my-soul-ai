@@ -21,7 +21,7 @@ describe("parseKeywords", () => {
 
 describe("record readers", () => {
   it("reads topics defensively", () => {
-    expect(topicData({ keywords: ["AI", 4], feeds: ["bbc_world", "pib"] })).toEqual({
+    expect(topicData({ keywords: ["AI", 4], feeds: ["bbc_world", "pib_hindi"] })).toEqual({
       keywords: ["AI"],
       feeds: ["bbc_world"],
       last_scanned_at: null,

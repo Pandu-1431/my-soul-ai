@@ -117,7 +117,7 @@ def test_topic_validation(client: TestClient) -> None:
         {"keywords": [], "feeds": ["bbc_world"]},
         {"keywords": [f"k{i}" for i in range(11)], "feeds": ["bbc_world"]},
         {"keywords": ["AI"], "feeds": []},
-        {"keywords": ["AI"], "feeds": ["pib"]},
+        {"keywords": ["AI"], "feeds": ["pib_hindi"]},
         {"keywords": ["!!!"], "feeds": ["arxiv_ai"]},
         {"keywords": ["x" * 61], "feeds": ["arxiv_ai"]},
         {"keywords": ["AI"], "feeds": ["arxiv_ai"], "extra": True},
