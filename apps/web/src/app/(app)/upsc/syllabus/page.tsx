@@ -291,7 +291,7 @@ export default function SyllabusPage() {
             </Button>
           </Card>
         )}
-        <div className="grid gap-4 xl:grid-cols-3">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[repeat(3,minmax(0,1fr))]">
           {current && (
             <Card
               title={`${PAPER_LABELS[paper]} · ${current.node_count} lines`}
