@@ -56,3 +56,59 @@ describe("volunteers", () => {
     expect(matchesVolunteer(asha, "", true)).toBe(true);
   });
 });
+
+import { ageOn, byMonth, daysLabel, minorCheck, nextDue, parseOutputs, pct, reminderText } from "./logic";
+
+describe("M9b helpers", () => {
+  it("computes age like the API", () => {
+    expect(ageOn("2010-03-01", "2027-02-28")).toBe(16);
+    expect(ageOn("2009-03-01", "2027-03-01")).toBe(18);
+  });
+
+  it("applies the minor rules", () => {
+    const teen = { dob: "2010-03-01", guardian_consent_on: null };
+    expect(minorCheck(teen, "blood_camp", "2027-02-28T09:00:00+05:30")).toBe("minor_blocked");
+    expect(minorCheck(teen, "awareness", "2027-02-28T09:00:00+05:30")).toBe("minor_needs_consent");
+    expect(minorCheck({ ...teen, guardian_consent_on: "2027-01-01" }, "awareness", "2027-02-28T09:00:00+05:30")).toBe("minor_ok");
+    expect(minorCheck({ dob: "1990-01-01" }, "blood_camp", "2027-02-28T09:00:00+05:30")).toBe("adult");
+    expect(minorCheck({}, "other", "2027-02-28T09:00:00+05:30")).toBe("unknown");
+  });
+
+  it("formats percentages and days", () => {
+    expect(pct("80.00")).toBe("80%");
+    expect(pct("87.50")).toBe("87.5%");
+    expect(pct(null)).toBe("—");
+    expect(daysLabel(11)).toBe("in 11 days");
+    expect(daysLabel(0)).toBe("today");
+    expect(daysLabel(-1)).toBe("1 day late");
+  });
+
+  it("lists the next unfiled dues and groups by month", () => {
+    const rows = [
+      { due: "2027-07-31", state: "upcoming" },
+      { due: "2027-05-31", state: "due_soon" },
+      { due: "2027-05-07", state: "filed" },
+      { due: "2027-04-30", state: "overdue" },
+    ];
+    expect(nextDue(rows, 2).map((r) => r.due)).toEqual(["2027-04-30", "2027-05-31"]);
+    expect(byMonth(rows).map(([k, label, list]) => [k, label, list.length])).toEqual([
+      ["2027-04", "Apr 2027", 1],
+      ["2027-05", "May 2027", 2],
+      ["2027-07", "Jul 2027", 1],
+    ]);
+  });
+
+  it("parses outputs per event type", () => {
+    expect(parseOutputs("beach_cleanup", { waste_kg: " 120.5 ", bags: "14", plastic_kg: "" })).toEqual({
+      waste_kg: "120.5",
+      bags: 14,
+    });
+    expect(parseOutputs("blood_camp", {})).toBeNull();
+  });
+
+  it("builds a reminder in India time", () => {
+    expect(reminderText("Asha", "Clean-up", "RK Beach", "2026-12-05T07:00:00+05:30")).toBe(
+      "Hi Asha, a reminder: Clean-up at RK Beach on Sat 05/12/2026, 07:00. Please reply to confirm. Thank you!",
+    );
+  });
+});

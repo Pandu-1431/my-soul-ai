@@ -1,8 +1,12 @@
 """Vizag Volunteers & NGO Management: /api/d/ngo/...
 
-Records (kit items): volunteer, event, csr_proposal. On top of the kit's CRUD:
-- an event's volunteer_ids must be this user's own NGO volunteers, without duplicates;
-  a volunteer still on an event roster cannot be deleted;
+Records (kit items): volunteer, event, csr_proposal, attendance, setup_step, statutory_id,
+legal_form_choice, obligation, programme, indicator, indicator_reading. On top of the kit's CRUD:
+- every id inside a record (volunteer, event, programme, indicator) must be the user's own;
+- under-18 volunteers never go on blood camps and need guardian consent for other events;
+- a volunteer still on an event roster cannot be deleted; deleting a volunteer or event also
+  deletes its attendance records, deleting an indicator its readings; a programme with
+  indicators cannot be deleted;
 - rosters (assigned vs needed), assign/unassign, an impact summary;
 - an AI-drafted CSR proposal (a fill-in-the-blanks template with the mock AI), saved
   as a csr_proposal draft. Nothing is sent to the company.
@@ -12,18 +16,21 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import ValidationError
-from sqlalchemy import func, select
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.deps import CurrentUser, DbSession
 from app.depts import kit
-from app.depts.ngo import clock, logic
+from app.depts.ngo import clock, logic, routes_events, routes_plan, store
 from app.depts.ngo.schemas import (
     KINDS,
+    Attendance,
     CsrProposal,
     DraftSource,
     Event,
+    Indicator,
+    IndicatorReading,
     NgoAssignIn,
     NgoCsrDraftIn,
     NgoCsrDraftOut,
@@ -33,8 +40,8 @@ from app.depts.ngo.schemas import (
 )
 from app.models import DepartmentItem, User
 
-DEPARTMENT = "ngo"
-PREFIX = f"/api/d/{DEPARTMENT}"
+DEPARTMENT = store.DEPARTMENT
+PREFIX = store.PREFIX
 
 CSR_SYSTEM = (
     "You write CSR (Corporate Social Responsibility) funding proposals for a small "
@@ -47,35 +54,9 @@ CSR_SYSTEM = (
 )
 
 
-def _all(session: Session, user: User, kind: str) -> list[DepartmentItem]:
-    return list(
-        session.scalars(
-            select(DepartmentItem)
-            .where(
-                DepartmentItem.user_id == user.id,
-                DepartmentItem.department_id == DEPARTMENT,
-                DepartmentItem.kind == kind,
-            )
-            .order_by(DepartmentItem.id)
-        )
-    )
-
-
-def _get_kind(session: Session, user: User, kind: str, item_id: int) -> DepartmentItem:
-    item = kit.get_item(session, user, DEPARTMENT, item_id)
-    if item.kind != kind:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, f"{kind.capitalize()} not found")
-    return item
-
-
-def _check_volunteers(session: Session, user: User, ids: list[int]) -> None:
-    own = {v.id for v in _all(session, user, "volunteer")}
-    unknown = [i for i in ids if i not in own]
-    if unknown:
-        raise HTTPException(
-            status.HTTP_422_UNPROCESSABLE_CONTENT,
-            f"volunteer_ids: not your volunteers: {unknown}",
-        )
+_all = store.all_items
+_get_kind = store.get_kind
+_check_volunteers = store.check_volunteers
 
 
 def _validate(kind: Any, data: Any) -> Any:
@@ -102,32 +83,34 @@ async def _json_body(request: Request) -> Any:
         return None
 
 
-def _guard(
-    request: Request,
-    body: Annotated[Any, Depends(_json_body)],
-    session: DbSession,
-    user: CurrentUser,
+def _check_refs(
+    session: Session, user: User, parsed: Any, self_id: int | None, previous: dict[str, Any]
 ) -> None:
-    """Runs before the kit's item endpoints: own volunteers only, safe deletes."""
-    path = getattr(request.scope.get("route"), "path", "")
-    if path == f"{PREFIX}/items" and request.method == "POST" and isinstance(body, dict):
-        parsed = _validate(body.get("kind"), body.get("data"))
-        if isinstance(parsed, Event):
-            _check_volunteers(session, user, parsed.volunteer_ids)
-        return
-    if path != f"{PREFIX}/items/{{item_id}}":
-        return
-    try:
-        item_id = int(request.path_params["item_id"])
-    except (KeyError, ValueError):
-        return
-    item = kit.get_item(session, user, DEPARTMENT, item_id)
-    if request.method == "PATCH" and isinstance(body, dict) and isinstance(body.get("data"), dict):
-        parsed = _validate(item.kind, {**item.data, **body["data"]})
-        if isinstance(parsed, Event):
-            added = [i for i in parsed.volunteer_ids if i not in item.data.get("volunteer_ids", [])]
-            _check_volunteers(session, user, added)
-    elif request.method == "DELETE" and item.kind == "volunteer":
+    """Cross-record rules for a validated record about to be created (or edited)."""
+    if isinstance(parsed, Event):
+        before = previous.get("volunteer_ids", [])
+        _check_volunteers(session, user, [i for i in parsed.volunteer_ids if i not in before])
+        store.check_minors(session, user, parsed, parsed.volunteer_ids)
+        if parsed.programme_id is not None:
+            store.check_own(session, user, "programme", [parsed.programme_id], "programme_id")
+    elif isinstance(parsed, Attendance):
+        event_item = store.get_kind(session, user, "event", parsed.event_id)
+        _check_volunteers(session, user, [parsed.volunteer_id])
+        if parsed.volunteer_id not in event_item.data.get("volunteer_ids", []):
+            raise store.unprocessable("volunteer_id: not on this event's roster")
+        for other in _all(session, user, "attendance"):
+            same = (other.data.get("event_id"), other.data.get("volunteer_id"))
+            if other.id != self_id and same == (parsed.event_id, parsed.volunteer_id):
+                raise HTTPException(status.HTTP_409_CONFLICT, "Attendance already recorded")
+    elif isinstance(parsed, Indicator):
+        store.check_own(session, user, "programme", [parsed.programme_id], "programme_id")
+    elif isinstance(parsed, IndicatorReading):
+        store.check_own(session, user, "indicator", [parsed.indicator_id], "indicator_id")
+
+
+def _cascade_delete(session: Session, user: User, item: DepartmentItem) -> None:
+    """Refuse unsafe deletes; remove records that only make sense with this one."""
+    if item.kind == "volunteer":
         events = [
             e.title
             for e in _all(session, user, "event")
@@ -138,6 +121,48 @@ def _guard(
                 status.HTTP_409_CONFLICT,
                 f"This volunteer is on {len(events)} event roster(s); unassign them first",
             )
+    if item.kind == "programme":
+        if any(i.data.get("programme_id") == item.id for i in _all(session, user, "indicator")):
+            raise HTTPException(
+                status.HTTP_409_CONFLICT, "Delete this programme's indicators first"
+            )
+    dependants = {
+        "volunteer": ("attendance", "volunteer_id"),
+        "event": ("attendance", "event_id"),
+        "indicator": ("indicator_reading", "indicator_id"),
+    }.get(item.kind)
+    if dependants:
+        kind, field = dependants
+        for other in _all(session, user, kind):
+            if other.data.get(field) == item.id:
+                session.delete(other)
+        session.flush()
+
+
+def _guard(
+    request: Request,
+    body: Annotated[Any, Depends(_json_body)],
+    session: DbSession,
+    user: CurrentUser,
+) -> None:
+    """Runs before the kit's item endpoints: own references only, safe deletes."""
+    path = getattr(request.scope.get("route"), "path", "")
+    if path == f"{PREFIX}/items" and request.method == "POST" and isinstance(body, dict):
+        parsed = _validate(body.get("kind"), body.get("data"))
+        _check_refs(session, user, parsed, None, {})
+        return
+    if path != f"{PREFIX}/items/{{item_id}}":
+        return
+    try:
+        item_id = int(request.path_params["item_id"])
+    except (KeyError, ValueError):
+        return
+    item = kit.get_item(session, user, DEPARTMENT, item_id)
+    if request.method == "PATCH" and isinstance(body, dict) and isinstance(body.get("data"), dict):
+        parsed = _validate(item.kind, {**item.data, **body["data"]})
+        _check_refs(session, user, parsed, item.id, item.data)
+    elif request.method == "DELETE":
+        _cascade_delete(session, user, item)
 
 
 items = kit.items_router(DEPARTMENT, KINDS)
@@ -175,6 +200,7 @@ def assign(event_id: int, body: NgoAssignIn, session: DbSession, user: CurrentUs
     """Add volunteers to an event (they must be yours and not already assigned)."""
     event_item = _get_kind(session, user, "event", event_id)
     _check_volunteers(session, user, body.volunteer_ids)
+    store.check_minors(session, user, Event.model_validate(event_item.data), body.volunteer_ids)
     current: list[int] = list(event_item.data.get("volunteer_ids", []))
     already = [i for i in body.volunteer_ids if i in current]
     if already:
@@ -196,7 +222,11 @@ def unassign(event_id: int, body: NgoAssignIn, session: DbSession, user: Current
 def impact(session: DbSession, user: CurrentUser) -> NgoImpact:
     now = clock.now()
     events = [(item, Event.model_validate(item.data)) for item in _all(session, user, "event")]
-    past = [e for _, e in events if logic.is_past(e, now)]
+    past_pairs = [(item, e) for item, e in events if logic.is_past(e, now)]
+    past = [e for _, e in past_pairs]
+    attended, results = routes_events.overall_results(
+        past_pairs, routes_events.attendance_by_event(session, user)
+    )
     upcoming = sorted(
         ((item, e) for item, e in events if not logic.is_past(e, now)),
         key=lambda pair: pair[1].starts_at,
@@ -207,6 +237,7 @@ def impact(session: DbSession, user: CurrentUser) -> NgoImpact:
     return NgoImpact(
         events_held=len(past),
         volunteer_hours=logic.volunteer_hours(past, now),
+        attended_hours=attended,
         held_by_type=held_by_type,
         volunteers=len(_all(session, user, "volunteer")),
         upcoming_events=len(upcoming),
@@ -224,6 +255,7 @@ def impact(session: DbSession, user: CurrentUser) -> NgoImpact:
             for item, e in upcoming
             if logic.shortfall(e) > 0
         ],
+        results=results,
     )
 
 
@@ -275,3 +307,5 @@ def csr_draft(body: NgoCsrDraftIn, session: DbSession, user: CurrentUser) -> Ngo
 
 router = APIRouter(dependencies=[Depends(_guard)])
 router.include_router(items)
+router.include_router(routes_events.router)
+router.include_router(routes_plan.router)

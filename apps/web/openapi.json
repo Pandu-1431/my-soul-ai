@@ -103,24 +103,6 @@
     "title": "ApprovalOut",
     "type": "object"
    },
-   "ApprovalRef": {
-    "properties": {
-     "approval_id": {
-      "title": "Approval Id",
-      "type": "integer"
-     },
-     "status": {
-      "title": "Status",
-      "type": "string"
-     }
-    },
-    "required": [
-     "approval_id",
-     "status"
-    ],
-    "title": "ApprovalRef",
-    "type": "object"
-   },
    "ApproveIn": {
     "properties": {
      "fingerprint": {
@@ -282,143 +264,6 @@
      "formula"
     ],
     "title": "CagrOut",
-    "type": "object"
-   },
-   "CalibrationBucket": {
-    "properties": {
-     "band": {
-      "title": "Band",
-      "type": "string"
-     },
-     "hit_rate_percent": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Hit Rate Percent"
-     },
-     "mean_confidence_percent": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Mean Confidence Percent"
-     },
-     "n": {
-      "title": "N",
-      "type": "integer"
-     }
-    },
-    "required": [
-     "band",
-     "n",
-     "hit_rate_percent",
-     "mean_confidence_percent"
-    ],
-    "title": "CalibrationBucket",
-    "type": "object"
-   },
-   "CalibrationOut": {
-    "properties": {
-     "brier": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Brier"
-     },
-     "buckets": {
-      "items": {
-       "$ref": "#/components/schemas/CalibrationBucket"
-      },
-      "title": "Buckets",
-      "type": "array"
-     },
-     "formula": {
-      "title": "Formula",
-      "type": "string"
-     },
-     "grid": {
-      "additionalProperties": {
-       "type": "integer"
-      },
-      "title": "Grid",
-      "type": "object"
-     },
-     "n": {
-      "title": "N",
-      "type": "integer"
-     }
-    },
-    "required": [
-     "n",
-     "brier",
-     "buckets",
-     "grid",
-     "formula"
-    ],
-    "title": "CalibrationOut",
-    "type": "object"
-   },
-   "CashFlowIn-Input": {
-    "additionalProperties": false,
-    "properties": {
-     "amount": {
-      "anyOf": [
-       {
-        "maximum": 1000000000000.0,
-        "minimum": -1000000000000.0,
-        "type": "number"
-       },
-       {
-        "type": "string"
-       }
-      ],
-      "title": "Amount"
-     },
-     "on": {
-      "format": "date",
-      "title": "On",
-      "type": "string"
-     }
-    },
-    "required": [
-     "on",
-     "amount"
-    ],
-    "title": "CashFlowIn",
-    "type": "object"
-   },
-   "CashFlowIn-Output": {
-    "additionalProperties": false,
-    "properties": {
-     "amount": {
-      "title": "Amount",
-      "type": "string"
-     },
-     "on": {
-      "format": "date",
-      "title": "On",
-      "type": "string"
-     }
-    },
-    "required": [
-     "on",
-     "amount"
-    ],
-    "title": "CashFlowIn",
     "type": "object"
    },
    "ChatMemoryOut": {
@@ -662,47 +507,6 @@
      "language"
     ],
     "title": "CorrectRequest",
-    "type": "object"
-   },
-   "CritiqueItem": {
-    "properties": {
-     "assumption": {
-      "maxLength": 1000,
-      "title": "Assumption",
-      "type": "string"
-     },
-     "cheapest_test": {
-      "maxLength": 1000,
-      "title": "Cheapest Test",
-      "type": "string"
-     }
-    },
-    "required": [
-     "assumption",
-     "cheapest_test"
-    ],
-    "title": "CritiqueItem",
-    "type": "object"
-   },
-   "CritiqueOut": {
-    "properties": {
-     "connected": {
-      "title": "Connected",
-      "type": "boolean"
-     },
-     "items": {
-      "items": {
-       "$ref": "#/components/schemas/CritiqueItem"
-      },
-      "title": "Items",
-      "type": "array"
-     }
-    },
-    "required": [
-     "items",
-     "connected"
-    ],
-    "title": "CritiqueOut",
     "type": "object"
    },
    "DailyHabitStreak": {
@@ -1027,56 +831,6 @@
     "title": "DepartmentOut",
     "type": "object"
    },
-   "DevilIn": {
-    "additionalProperties": false,
-    "properties": {
-     "thesis": {
-      "maxLength": 5000,
-      "minLength": 1,
-      "title": "Thesis",
-      "type": "string"
-     }
-    },
-    "required": [
-     "thesis"
-    ],
-    "title": "DevilIn",
-    "type": "object"
-   },
-   "DevilOut": {
-    "properties": {
-     "base_rate_questions": {
-      "items": {
-       "type": "string"
-      },
-      "title": "Base Rate Questions",
-      "type": "array"
-     },
-     "connected": {
-      "title": "Connected",
-      "type": "boolean"
-     },
-     "counter_arguments": {
-      "items": {
-       "type": "string"
-      },
-      "title": "Counter Arguments",
-      "type": "array"
-     },
-     "disclaimer": {
-      "title": "Disclaimer",
-      "type": "string"
-     }
-    },
-    "required": [
-     "counter_arguments",
-     "base_rate_questions",
-     "connected",
-     "disclaimer"
-    ],
-    "title": "DevilOut",
-    "type": "object"
-   },
    "Discovery": {
     "properties": {
      "department_id": {
@@ -1211,6 +965,145 @@
      "formula"
     ],
     "title": "EmiOut",
+    "type": "object"
+   },
+   "EventOutputs": {
+    "additionalProperties": false,
+    "description": "Measured results, logged after the event. Every field is optional.",
+    "properties": {
+     "bags": {
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bags"
+     },
+     "donors_deferred": {
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Donors Deferred"
+     },
+     "donors_registered": {
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Donors Registered"
+     },
+     "km_cleaned": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Km Cleaned"
+     },
+     "max_score": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Score"
+     },
+     "participants": {
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Participants"
+     },
+     "plastic_kg": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plastic Kg"
+     },
+     "post_avg": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Post Avg"
+     },
+     "pre_avg": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pre Avg"
+     },
+     "units_collected": {
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Units Collected"
+     },
+     "waste_kg": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Waste Kg"
+     }
+    },
+    "title": "EventOutputs",
     "type": "object"
    },
    "ExplainIn": {
@@ -1543,6 +1436,49 @@
     "title": "FdOut",
     "type": "object"
    },
+   "FormWeights": {
+    "additionalProperties": false,
+    "description": "How much each criterion matters to the owner (0 = ignore, 10 = decisive).",
+    "properties": {
+     "change": {
+      "default": 0,
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "Change",
+      "type": "integer"
+     },
+     "compliance": {
+      "default": 0,
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "Compliance",
+      "type": "integer"
+     },
+     "cost": {
+      "default": 0,
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "Cost",
+      "type": "integer"
+     },
+     "credibility": {
+      "default": 0,
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "Credibility",
+      "type": "integer"
+     },
+     "flexibility": {
+      "default": 0,
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "Flexibility",
+      "type": "integer"
+     }
+    },
+    "title": "FormWeights",
+    "type": "object"
+   },
    "GenerateIn": {
     "additionalProperties": false,
     "properties": {
@@ -1655,117 +1591,6 @@
      }
     },
     "title": "HTTPValidationError",
-    "type": "object"
-   },
-   "Holding": {
-    "properties": {
-     "asset_type": {
-      "title": "Asset Type",
-      "type": "string"
-     },
-     "avg_cost": {
-      "title": "Avg Cost",
-      "type": "string"
-     },
-     "cost": {
-      "title": "Cost",
-      "type": "string"
-     },
-     "key": {
-      "title": "Key",
-      "type": "string"
-     },
-     "label": {
-      "title": "Label",
-      "type": "string"
-     },
-     "last_price": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Last Price"
-     },
-     "market_value": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Market Value"
-     },
-     "price_as_of": {
-      "anyOf": [
-       {
-        "format": "date",
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Price As Of"
-     },
-     "price_source": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Price Source"
-     },
-     "units": {
-      "title": "Units",
-      "type": "string"
-     },
-     "unrealised": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Unrealised"
-     },
-     "weight_percent": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Weight Percent"
-     }
-    },
-    "required": [
-     "key",
-     "asset_type",
-     "label",
-     "units",
-     "avg_cost",
-     "cost",
-     "last_price",
-     "price_as_of",
-     "price_source",
-     "market_value",
-     "unrealised",
-     "weight_percent"
-    ],
-    "title": "Holding",
     "type": "object"
    },
    "ItemCreate": {
@@ -2123,151 +1948,6 @@
     "title": "LumpsumOut",
     "type": "object"
    },
-   "MarketOut": {
-    "properties": {
-     "as_of": {
-      "anyOf": [
-       {
-        "format": "date",
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "As Of"
-     },
-     "available": {
-      "title": "Available",
-      "type": "boolean"
-     },
-     "caption": {
-      "title": "Caption",
-      "type": "string"
-     },
-     "close": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Close"
-     },
-     "div_yield": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Div Yield"
-     },
-     "earnings_yield_percent": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Earnings Yield Percent"
-     },
-     "formulas": {
-      "additionalProperties": {
-       "type": "string"
-      },
-      "title": "Formulas",
-      "type": "object"
-     },
-     "gsec_yield_percent": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Gsec Yield Percent"
-     },
-     "history_n": {
-      "title": "History N",
-      "type": "integer"
-     },
-     "index": {
-      "title": "Index",
-      "type": "string"
-     },
-     "pb": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Pb"
-     },
-     "pe": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Pe"
-     },
-     "pe_percentile": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Pe Percentile"
-     },
-     "yield_gap": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Yield Gap"
-     }
-    },
-    "required": [
-     "index",
-     "available",
-     "close",
-     "as_of",
-     "pe",
-     "pb",
-     "div_yield",
-     "earnings_yield_percent",
-     "gsec_yield_percent",
-     "yield_gap",
-     "pe_percentile",
-     "history_n",
-     "caption",
-     "formulas"
-    ],
-    "title": "MarketOut",
-    "type": "object"
-   },
    "MemoryCreate": {
     "properties": {
      "category": {
@@ -2605,58 +2285,6 @@
     "title": "MessageOut",
     "type": "object"
    },
-   "MonthlyNode": {
-    "properties": {
-     "node_code": {
-      "title": "Node Code",
-      "type": "string"
-     },
-     "notes": {
-      "items": {
-       "$ref": "#/components/schemas/ItemOut"
-      },
-      "title": "Notes",
-      "type": "array"
-     }
-    },
-    "required": [
-     "node_code",
-     "notes"
-    ],
-    "title": "MonthlyNode",
-    "type": "object"
-   },
-   "MonthlyPaper": {
-    "properties": {
-     "count": {
-      "title": "Count",
-      "type": "integer"
-     },
-     "nodes": {
-      "items": {
-       "$ref": "#/components/schemas/MonthlyNode"
-      },
-      "title": "Nodes",
-      "type": "array"
-     },
-     "paper": {
-      "title": "Paper",
-      "type": "string"
-     },
-     "share": {
-      "title": "Share",
-      "type": "number"
-     }
-    },
-    "required": [
-     "paper",
-     "count",
-     "share",
-     "nodes"
-    ],
-    "title": "MonthlyPaper",
-    "type": "object"
-   },
    "NewsAnalyseResult": {
     "properties": {
      "ai_connected": {
@@ -2798,17 +2426,11 @@
          "enum": [
           "pib",
           "the_hindu_national",
-          "pib_hindi",
-          "pib_features",
-          "the_hindu_editorial",
-          "the_hindu_lead",
-          "the_hindu_ap",
-          "ie_explained",
-          "rbi"
+          "pib_hindi"
          ],
          "type": "string"
         },
-        "maxItems": 8,
+        "maxItems": 2,
         "minItems": 1,
         "type": "array"
        },
@@ -2854,84 +2476,6 @@
     "title": "NewsFetchResult",
     "type": "object"
    },
-   "NewsMonthlyOut": {
-    "properties": {
-     "ca_coverage": {
-      "anyOf": [
-       {
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Ca Coverage"
-     },
-     "days_fetched": {
-      "title": "Days Fetched",
-      "type": "integer"
-     },
-     "month": {
-      "title": "Month",
-      "type": "string"
-     },
-     "papers": {
-      "items": {
-       "$ref": "#/components/schemas/MonthlyPaper"
-      },
-      "title": "Papers",
-      "type": "array"
-     },
-     "total_notes": {
-      "title": "Total Notes",
-      "type": "integer"
-     },
-     "warnings": {
-      "items": {
-       "type": "string"
-      },
-      "title": "Warnings",
-      "type": "array"
-     }
-    },
-    "required": [
-     "month",
-     "total_notes",
-     "days_fetched",
-     "ca_coverage",
-     "papers",
-     "warnings"
-    ],
-    "title": "NewsMonthlyOut",
-    "type": "object"
-   },
-   "NewsNoteResult": {
-    "properties": {
-     "ai_connected": {
-      "title": "Ai Connected",
-      "type": "boolean"
-     },
-     "created": {
-      "title": "Created",
-      "type": "boolean"
-     },
-     "message": {
-      "title": "Message",
-      "type": "string"
-     },
-     "note": {
-      "$ref": "#/components/schemas/ItemOut"
-     }
-    },
-    "required": [
-     "note",
-     "created",
-     "ai_connected",
-     "message"
-    ],
-    "title": "NewsNoteResult",
-    "type": "object"
-   },
    "NgoAssignIn": {
     "additionalProperties": false,
     "properties": {
@@ -2950,6 +2494,275 @@
      "volunteer_ids"
     ],
     "title": "NgoAssignIn",
+    "type": "object"
+   },
+   "NgoAttendanceEntry": {
+    "additionalProperties": false,
+    "properties": {
+     "checked_in": {
+      "title": "Checked In",
+      "type": "boolean"
+     },
+     "hours": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 72.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hours"
+     },
+     "volunteer_id": {
+      "minimum": 1.0,
+      "title": "Volunteer Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "volunteer_id",
+     "checked_in"
+    ],
+    "title": "NgoAttendanceEntry",
+    "type": "object"
+   },
+   "NgoAttendanceIn": {
+    "additionalProperties": false,
+    "properties": {
+     "entries": {
+      "items": {
+       "$ref": "#/components/schemas/NgoAttendanceEntry"
+      },
+      "maxItems": 1000,
+      "minItems": 1,
+      "title": "Entries",
+      "type": "array"
+     }
+    },
+    "required": [
+     "entries"
+    ],
+    "title": "NgoAttendanceIn",
+    "type": "object"
+   },
+   "NgoAttendanceRow": {
+    "properties": {
+     "checked_in": {
+      "title": "Checked In",
+      "type": "boolean"
+     },
+     "hours": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Override; null means the event's hours",
+      "title": "Hours"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "recorded": {
+      "title": "Recorded",
+      "type": "boolean"
+     },
+     "volunteer_id": {
+      "title": "Volunteer Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "volunteer_id",
+     "name",
+     "recorded",
+     "checked_in",
+     "hours"
+    ],
+    "title": "NgoAttendanceRow",
+    "type": "object"
+   },
+   "NgoCalendar": {
+    "properties": {
+     "fy": {
+      "title": "Fy",
+      "type": "integer"
+     },
+     "fy_label": {
+      "title": "Fy Label",
+      "type": "string"
+     },
+     "occurrences": {
+      "items": {
+       "$ref": "#/components/schemas/NgoOccurrence"
+      },
+      "title": "Occurrences",
+      "type": "array"
+     },
+     "today": {
+      "format": "date",
+      "title": "Today",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fy",
+     "fy_label",
+     "today",
+     "occurrences"
+    ],
+    "title": "NgoCalendar",
+    "type": "object"
+   },
+   "NgoConditions": {
+    "properties": {
+     "approximate_location": {
+      "title": "Approximate Location",
+      "type": "boolean"
+     },
+     "attribution": {
+      "title": "Attribution",
+      "type": "string"
+     },
+     "day": {
+      "format": "date",
+      "title": "Day",
+      "type": "string"
+     },
+     "event_id": {
+      "title": "Event Id",
+      "type": "integer"
+     },
+     "lat": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lat"
+     },
+     "lon": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lon"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     },
+     "precipitation_probability_max": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Precipitation Probability Max"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "unavailable",
+       "out_of_range"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "temperature_max": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Temperature Max"
+     },
+     "uv_index_max": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Uv Index Max"
+     },
+     "verdict": {
+      "anyOf": [
+       {
+        "enum": [
+         "go",
+         "caution",
+         "no-go"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Verdict"
+     },
+     "wave_height_max": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wave Height Max"
+     }
+    },
+    "required": [
+     "event_id",
+     "status",
+     "message",
+     "day",
+     "verdict",
+     "reasons",
+     "precipitation_probability_max",
+     "temperature_max",
+     "uv_index_max",
+     "wave_height_max",
+     "lat",
+     "lon",
+     "approximate_location",
+     "attribution"
+    ],
+    "title": "NgoConditions",
     "type": "object"
    },
    "NgoCsrDraftIn": {
@@ -3066,8 +2879,268 @@
     "title": "NgoEventGap",
     "type": "object"
    },
+   "NgoEventResults": {
+    "properties": {
+     "assigned": {
+      "title": "Assigned",
+      "type": "integer"
+     },
+     "attendance": {
+      "items": {
+       "$ref": "#/components/schemas/NgoAttendanceRow"
+      },
+      "title": "Attendance",
+      "type": "array"
+     },
+     "attended_hours": {
+      "title": "Attended Hours",
+      "type": "string"
+     },
+     "checked_in": {
+      "title": "Checked In",
+      "type": "integer"
+     },
+     "collection_rate_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Collection Rate Pct"
+     },
+     "deferral_rate_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deferral Rate Pct"
+     },
+     "event_id": {
+      "title": "Event Id",
+      "type": "integer"
+     },
+     "kg_per_volunteer_hour": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kg Per Volunteer Hour"
+     },
+     "normalised_gain": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Normalised Gain"
+     },
+     "outputs": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EventOutputs"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "plastic_share_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plastic Share Pct"
+     },
+     "show_rate_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Show Rate Pct"
+     }
+    },
+    "required": [
+     "event_id",
+     "assigned",
+     "checked_in",
+     "attended_hours",
+     "show_rate_pct",
+     "attendance",
+     "outputs",
+     "kg_per_volunteer_hour",
+     "plastic_share_pct",
+     "deferral_rate_pct",
+     "collection_rate_pct",
+     "normalised_gain"
+    ],
+    "title": "NgoEventResults",
+    "type": "object"
+   },
+   "NgoFiledIn": {
+    "additionalProperties": false,
+    "properties": {
+     "ack_no": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ack No"
+     },
+     "due": {
+      "format": "date",
+      "title": "Due",
+      "type": "string"
+     },
+     "filed_on": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "null removes the filing record",
+      "title": "Filed On"
+     }
+    },
+    "required": [
+     "due",
+     "filed_on"
+    ],
+    "title": "NgoFiledIn",
+    "type": "object"
+   },
+   "NgoFormScoreIn": {
+    "additionalProperties": false,
+    "properties": {
+     "chosen": {
+      "anyOf": [
+       {
+        "enum": [
+         "trust",
+         "society",
+         "section8"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Override the top score when saving",
+      "title": "Chosen"
+     },
+     "reasons": {
+      "anyOf": [
+       {
+        "maxLength": 2000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reasons"
+     },
+     "save": {
+      "default": false,
+      "title": "Save",
+      "type": "boolean"
+     },
+     "weights": {
+      "$ref": "#/components/schemas/FormWeights"
+     }
+    },
+    "required": [
+     "weights"
+    ],
+    "title": "NgoFormScoreIn",
+    "type": "object"
+   },
+   "NgoFormScoreOut": {
+    "properties": {
+     "best": {
+      "description": "Highest total (more than one on a tie)",
+      "items": {
+       "type": "string"
+      },
+      "title": "Best",
+      "type": "array"
+     },
+     "criteria": {
+      "additionalProperties": {
+       "additionalProperties": {
+        "type": "integer"
+       },
+       "type": "object"
+      },
+      "description": "Static 1-5 scores per criterion",
+      "title": "Criteria",
+      "type": "object"
+     },
+     "saved": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ItemOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "scores": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Scores",
+      "type": "object"
+     }
+    },
+    "required": [
+     "scores",
+     "best",
+     "criteria",
+     "saved"
+    ],
+    "title": "NgoFormScoreOut",
+    "type": "object"
+   },
    "NgoImpact": {
     "properties": {
+     "attended_hours": {
+      "description": "Checked-in hours, past events with attendance",
+      "title": "Attended Hours",
+      "type": "string"
+     },
      "events_held": {
       "description": "Events whose start time is in the past",
       "title": "Events Held",
@@ -3079,6 +3152,9 @@
       },
       "title": "Held By Type",
       "type": "object"
+     },
+     "results": {
+      "$ref": "#/components/schemas/NgoResults"
      },
      "upcoming_events": {
       "title": "Upcoming Events",
@@ -3105,12 +3181,437 @@
     "required": [
      "events_held",
      "volunteer_hours",
+     "attended_hours",
      "held_by_type",
      "volunteers",
      "upcoming_events",
-     "upcoming_with_shortfall"
+     "upcoming_with_shortfall",
+     "results"
     ],
     "title": "NgoImpact",
+    "type": "object"
+   },
+   "NgoIndicatorRow": {
+    "properties": {
+     "actual": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Actual"
+     },
+     "expected_pct": {
+      "title": "Expected Pct",
+      "type": "string"
+     },
+     "indicator": {
+      "$ref": "#/components/schemas/ItemOut"
+     },
+     "progress_display_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Clamped 0-100",
+      "title": "Progress Display Pct"
+     },
+     "progress_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Raw, may be below 0 or above 100",
+      "title": "Progress Pct"
+     },
+     "rag": {
+      "anyOf": [
+       {
+        "enum": [
+         "green",
+         "amber",
+         "red"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rag"
+     },
+     "readings": {
+      "title": "Readings",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "indicator",
+     "actual",
+     "progress_pct",
+     "progress_display_pct",
+     "expected_pct",
+     "rag",
+     "readings"
+    ],
+    "title": "NgoIndicatorRow",
+    "type": "object"
+   },
+   "NgoLogframe": {
+    "properties": {
+     "programme": {
+      "$ref": "#/components/schemas/ItemOut"
+     },
+     "rows": {
+      "description": "Ordered goal, outcome, output",
+      "items": {
+       "$ref": "#/components/schemas/NgoIndicatorRow"
+      },
+      "title": "Rows",
+      "type": "array"
+     }
+    },
+    "required": [
+     "programme",
+     "rows"
+    ],
+    "title": "NgoLogframe",
+    "type": "object"
+   },
+   "NgoOccurrence": {
+    "properties": {
+     "ack_no": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ack No"
+     },
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "days_left": {
+      "title": "Days Left",
+      "type": "integer"
+     },
+     "due": {
+      "format": "date",
+      "title": "Due",
+      "type": "string"
+     },
+     "filed_on": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Filed On"
+     },
+     "frequency": {
+      "title": "Frequency",
+      "type": "string"
+     },
+     "law_ref": {
+      "title": "Law Ref",
+      "type": "string"
+     },
+     "obligation_id": {
+      "title": "Obligation Id",
+      "type": "integer"
+     },
+     "period": {
+      "title": "Period",
+      "type": "string"
+     },
+     "provisional": {
+      "description": "Due date depends on an AGM not yet recorded as held",
+      "title": "Provisional",
+      "type": "boolean"
+     },
+     "source_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Url"
+     },
+     "state": {
+      "enum": [
+       "overdue",
+       "due_soon",
+       "upcoming",
+       "filed"
+      ],
+      "title": "State",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "obligation_id",
+     "code",
+     "title",
+     "law_ref",
+     "source_url",
+     "frequency",
+     "period",
+     "due",
+     "days_left",
+     "state",
+     "filed_on",
+     "ack_no",
+     "provisional"
+    ],
+    "title": "NgoOccurrence",
+    "type": "object"
+   },
+   "NgoResults": {
+    "description": "Totals of measured outputs over past events (null = nothing logged).",
+    "properties": {
+     "average_gain": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Mean normalised gain of awareness sessions",
+      "title": "Average Gain"
+     },
+     "bags": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bags"
+     },
+     "collection_rate_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Collection Rate Pct"
+     },
+     "deferral_rate_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deferral Rate Pct"
+     },
+     "donors_deferred": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Donors Deferred"
+     },
+     "donors_registered": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Donors Registered"
+     },
+     "events_with_outputs": {
+      "title": "Events With Outputs",
+      "type": "integer"
+     },
+     "kg_per_volunteer_hour": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "waste_kg / attended hours, over events with both",
+      "title": "Kg Per Volunteer Hour"
+     },
+     "km_cleaned": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Km Cleaned"
+     },
+     "participants": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Participants"
+     },
+     "plastic_kg": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plastic Kg"
+     },
+     "plastic_share_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plastic Share Pct"
+     },
+     "units_collected": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Units Collected"
+     },
+     "waste_kg": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Waste Kg"
+     }
+    },
+    "required": [
+     "events_with_outputs",
+     "waste_kg",
+     "plastic_kg",
+     "bags",
+     "km_cleaned",
+     "donors_registered",
+     "donors_deferred",
+     "units_collected",
+     "participants",
+     "kg_per_volunteer_hour",
+     "plastic_share_pct",
+     "deferral_rate_pct",
+     "collection_rate_pct",
+     "average_gain"
+    ],
+    "title": "NgoResults",
+    "type": "object"
+   },
+   "NgoRoadmap": {
+    "properties": {
+     "done": {
+      "title": "Done",
+      "type": "integer"
+     },
+     "legal_form": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ItemOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "progress_pct": {
+      "title": "Progress Pct",
+      "type": "integer"
+     },
+     "statutory_ids": {
+      "items": {
+       "$ref": "#/components/schemas/NgoStatutoryState"
+      },
+      "title": "Statutory Ids",
+      "type": "array"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/NgoStepState"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "steps",
+     "done",
+     "total",
+     "progress_pct",
+     "statutory_ids",
+     "legal_form"
+    ],
+    "title": "NgoRoadmap",
     "type": "object"
    },
    "NgoRoster": {
@@ -3156,6 +3657,213 @@
     "title": "NgoRoster",
     "type": "object"
    },
+   "NgoStatutoryState": {
+    "properties": {
+     "days_to_expiry": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Days To Expiry"
+     },
+     "item": {
+      "$ref": "#/components/schemas/ItemOut"
+     },
+     "renew_by": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "12A/80G: valid_until minus 6 months",
+      "title": "Renew By"
+     },
+     "state": {
+      "enum": [
+       "no_expiry",
+       "ok",
+       "renew_soon",
+       "expiring",
+       "expired"
+      ],
+      "title": "State",
+      "type": "string"
+     }
+    },
+    "required": [
+     "item",
+     "days_to_expiry",
+     "renew_by",
+     "state"
+    ],
+    "title": "NgoStatutoryState",
+    "type": "object"
+   },
+   "NgoStepState": {
+    "properties": {
+     "blocked_by": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Blocked By",
+      "type": "array"
+     },
+     "state": {
+      "enum": [
+       "done",
+       "ready",
+       "blocked"
+      ],
+      "title": "State",
+      "type": "string"
+     },
+     "step": {
+      "$ref": "#/components/schemas/ItemOut"
+     }
+    },
+    "required": [
+     "step",
+     "state",
+     "blocked_by"
+    ],
+    "title": "NgoStepState",
+    "type": "object"
+   },
+   "NgoText": {
+    "properties": {
+     "source": {
+      "description": "ai: connected AI; mock/unavailable: built-in text",
+      "enum": [
+       "ai",
+       "mock",
+       "unavailable"
+      ],
+      "title": "Source",
+      "type": "string"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "source"
+    ],
+    "title": "NgoText",
+    "type": "object"
+   },
+   "NgoTocDraftOut": {
+    "properties": {
+     "draft": {
+      "$ref": "#/components/schemas/TocDraft"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "source": {
+      "enum": [
+       "ai",
+       "example"
+      ],
+      "title": "Source",
+      "type": "string"
+     }
+    },
+    "required": [
+     "source",
+     "draft",
+     "note"
+    ],
+    "title": "NgoTocDraftOut",
+    "type": "object"
+   },
+   "NgoVolunteerMetrics": {
+    "properties": {
+     "active_current_90d": {
+      "title": "Active Current 90D",
+      "type": "integer"
+     },
+     "active_previous_90d": {
+      "title": "Active Previous 90D",
+      "type": "integer"
+     },
+     "attended_hours": {
+      "title": "Attended Hours",
+      "type": "string"
+     },
+     "by_stage": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "By Stage",
+      "type": "object"
+     },
+     "minors": {
+      "description": "Under 18 today (by date of birth)",
+      "title": "Minors",
+      "type": "integer"
+     },
+     "missing_consent": {
+      "title": "Missing Consent",
+      "type": "integer"
+     },
+     "missing_emergency_contact": {
+      "title": "Missing Emergency Contact",
+      "type": "integer"
+     },
+     "retention_90d_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retention 90D Pct"
+     },
+     "show_rate_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Checked in / assigned over past events with attendance recorded",
+      "title": "Show Rate Pct"
+     },
+     "volunteers": {
+      "title": "Volunteers",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "volunteers",
+     "by_stage",
+     "minors",
+     "missing_consent",
+     "missing_emergency_contact",
+     "attended_hours",
+     "show_rate_pct",
+     "active_current_90d",
+     "active_previous_90d",
+     "retention_90d_pct"
+    ],
+    "title": "NgoVolunteerMetrics",
+    "type": "object"
+   },
    "Pipeline": {
     "properties": {
      "applied_or_later": {
@@ -3197,132 +3905,6 @@
      "response_rate"
     ],
     "title": "Pipeline",
-    "type": "object"
-   },
-   "PortfolioOut": {
-    "properties": {
-     "disclaimer": {
-      "title": "Disclaimer",
-      "type": "string"
-     },
-     "formulas": {
-      "additionalProperties": {
-       "type": "string"
-      },
-      "title": "Formulas",
-      "type": "object"
-     },
-     "holdings": {
-      "items": {
-       "$ref": "#/components/schemas/Holding"
-      },
-      "title": "Holdings",
-      "type": "array"
-     },
-     "prices_as_of": {
-      "anyOf": [
-       {
-        "format": "date",
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Prices As Of"
-     },
-     "stale_days": {
-      "anyOf": [
-       {
-        "type": "integer"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Stale Days"
-     },
-     "totals": {
-      "$ref": "#/components/schemas/PortfolioTotals"
-     },
-     "unpriced": {
-      "items": {
-       "type": "string"
-      },
-      "title": "Unpriced",
-      "type": "array"
-     },
-     "xirr_note": {
-      "title": "Xirr Note",
-      "type": "string"
-     },
-     "xirr_percent": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Xirr Percent"
-     }
-    },
-    "required": [
-     "holdings",
-     "totals",
-     "xirr_percent",
-     "xirr_note",
-     "prices_as_of",
-     "stale_days",
-     "unpriced",
-     "formulas",
-     "disclaimer"
-    ],
-    "title": "PortfolioOut",
-    "type": "object"
-   },
-   "PortfolioTotals": {
-    "properties": {
-     "charges": {
-      "title": "Charges",
-      "type": "string"
-     },
-     "cost": {
-      "title": "Cost",
-      "type": "string"
-     },
-     "dividends": {
-      "title": "Dividends",
-      "type": "string"
-     },
-     "market_value": {
-      "title": "Market Value",
-      "type": "string"
-     },
-     "priced_cost": {
-      "title": "Priced Cost",
-      "type": "string"
-     },
-     "realised": {
-      "title": "Realised",
-      "type": "string"
-     },
-     "unrealised": {
-      "title": "Unrealised",
-      "type": "string"
-     }
-    },
-    "required": [
-     "cost",
-     "priced_cost",
-     "market_value",
-     "unrealised",
-     "realised",
-     "dividends",
-     "charges"
-    ],
-    "title": "PortfolioTotals",
     "type": "object"
    },
    "PracticeIn": {
@@ -3860,178 +4442,6 @@
     "title": "RadarScanResult",
     "type": "object"
    },
-   "RealisedLot": {
-    "properties": {
-     "buy_date": {
-      "format": "date",
-      "title": "Buy Date",
-      "type": "string"
-     },
-     "cost": {
-      "title": "Cost",
-      "type": "string"
-     },
-     "gain": {
-      "title": "Gain",
-      "type": "string"
-     },
-     "held_days": {
-      "title": "Held Days",
-      "type": "integer"
-     },
-     "key": {
-      "title": "Key",
-      "type": "string"
-     },
-     "label": {
-      "title": "Label",
-      "type": "string"
-     },
-     "proceeds": {
-      "title": "Proceeds",
-      "type": "string"
-     },
-     "sell_date": {
-      "format": "date",
-      "title": "Sell Date",
-      "type": "string"
-     },
-     "term": {
-      "anyOf": [
-       {
-        "enum": [
-         "short",
-         "long"
-        ],
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Term"
-     },
-     "units": {
-      "title": "Units",
-      "type": "string"
-     }
-    },
-    "required": [
-     "key",
-     "label",
-     "buy_date",
-     "sell_date",
-     "units",
-     "cost",
-     "proceeds",
-     "gain",
-     "held_days",
-     "term"
-    ],
-    "title": "RealisedLot",
-    "type": "object"
-   },
-   "RealisedOut": {
-    "properties": {
-     "dividends": {
-      "title": "Dividends",
-      "type": "string"
-     },
-     "end": {
-      "format": "date",
-      "title": "End",
-      "type": "string"
-     },
-     "fy": {
-      "title": "Fy",
-      "type": "string"
-     },
-     "long_term_gain": {
-      "title": "Long Term Gain",
-      "type": "string"
-     },
-     "lots": {
-      "items": {
-       "$ref": "#/components/schemas/RealisedLot"
-      },
-      "title": "Lots",
-      "type": "array"
-     },
-     "note": {
-      "title": "Note",
-      "type": "string"
-     },
-     "other_gain": {
-      "title": "Other Gain",
-      "type": "string"
-     },
-     "short_term_gain": {
-      "title": "Short Term Gain",
-      "type": "string"
-     },
-     "start": {
-      "format": "date",
-      "title": "Start",
-      "type": "string"
-     }
-    },
-    "required": [
-     "fy",
-     "start",
-     "end",
-     "lots",
-     "short_term_gain",
-     "long_term_gain",
-     "other_gain",
-     "dividends",
-     "note"
-    ],
-    "title": "RealisedOut",
-    "type": "object"
-   },
-   "RefreshOut": {
-    "properties": {
-     "as_of": {
-      "additionalProperties": {
-       "format": "date",
-       "type": "string"
-      },
-      "title": "As Of",
-      "type": "object"
-     },
-     "message": {
-      "title": "Message",
-      "type": "string"
-     },
-     "missing": {
-      "items": {
-       "type": "string"
-      },
-      "title": "Missing",
-      "type": "array"
-     },
-     "refreshed": {
-      "title": "Refreshed",
-      "type": "boolean"
-     },
-     "updated": {
-      "items": {
-       "type": "string"
-      },
-      "title": "Updated",
-      "type": "array"
-     }
-    },
-    "required": [
-     "refreshed",
-     "message",
-     "updated",
-     "missing",
-     "as_of"
-    ],
-    "title": "RefreshOut",
-    "type": "object"
-   },
    "ReportSummary": {
     "properties": {
      "ai_connected": {
@@ -4094,40 +4504,6 @@
      "section_count"
     ],
     "title": "Resume",
-    "type": "object"
-   },
-   "ReviewIn": {
-    "additionalProperties": false,
-    "properties": {
-     "lesson": {
-      "default": "",
-      "maxLength": 5000,
-      "title": "Lesson",
-      "type": "string"
-     },
-     "outcome_score": {
-      "maximum": 5.0,
-      "minimum": 1.0,
-      "title": "Outcome Score",
-      "type": "integer"
-     },
-     "outcome_true": {
-      "title": "Outcome True",
-      "type": "boolean"
-     },
-     "process_score": {
-      "maximum": 5.0,
-      "minimum": 1.0,
-      "title": "Process Score",
-      "type": "integer"
-     }
-    },
-    "required": [
-     "outcome_true",
-     "process_score",
-     "outcome_score"
-    ],
-    "title": "ReviewIn",
     "type": "object"
    },
    "ReviewQueue": {
@@ -4374,6 +4750,82 @@
     "title": "SourceIn",
     "type": "object"
    },
+   "TocDraft": {
+    "description": "What the AI may propose: statements only; baselines and targets come from the owner.",
+    "properties": {
+     "assumptions": {
+      "items": {
+       "maxLength": 300,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 10,
+      "title": "Assumptions",
+      "type": "array"
+     },
+     "indicators": {
+      "items": {
+       "$ref": "#/components/schemas/TocIndicatorDraft"
+      },
+      "maxItems": 20,
+      "title": "Indicators",
+      "type": "array"
+     },
+     "outcomes": {
+      "items": {
+       "maxLength": 500,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 10,
+      "title": "Outcomes",
+      "type": "array"
+     }
+    },
+    "required": [
+     "outcomes",
+     "indicators"
+    ],
+    "title": "TocDraft",
+    "type": "object"
+   },
+   "TocIndicatorDraft": {
+    "properties": {
+     "level": {
+      "enum": [
+       "goal",
+       "outcome",
+       "output"
+      ],
+      "title": "Level",
+      "type": "string"
+     },
+     "means_of_verification": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Means Of Verification",
+      "type": "string"
+     },
+     "statement": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Statement",
+      "type": "string"
+     },
+     "unit": {
+      "default": "",
+      "maxLength": 40,
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "level",
+     "statement"
+    ],
+    "title": "TocIndicatorDraft",
+    "type": "object"
+   },
    "TopicIn": {
     "properties": {
      "confidence": {
@@ -4523,444 +4975,6 @@
     "title": "ValidationError",
     "type": "object"
    },
-   "Venture": {
-    "additionalProperties": false,
-    "properties": {
-     "capital_cap": {
-      "title": "Capital Cap",
-      "type": "string"
-     },
-     "customer": {
-      "default": "",
-      "maxLength": 5000,
-      "title": "Customer",
-      "type": "string"
-     },
-     "kill_criteria": {
-      "default": "",
-      "maxLength": 5000,
-      "title": "Kill Criteria",
-      "type": "string"
-     },
-     "legal_form": {
-      "anyOf": [
-       {
-        "enum": [
-         "none",
-         "proprietorship",
-         "llp",
-         "pvt_ltd",
-         "section8",
-         "trust",
-         "society"
-        ],
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Legal Form"
-     },
-     "problem": {
-      "default": "",
-      "maxLength": 5000,
-      "title": "Problem",
-      "type": "string"
-     },
-     "riskiest_assumption": {
-      "default": "",
-      "maxLength": 5000,
-      "title": "Riskiest Assumption",
-      "type": "string"
-     },
-     "stage": {
-      "default": "idea",
-      "enum": [
-       "idea",
-       "validating",
-       "mvp",
-       "traction",
-       "scale",
-       "stopped"
-      ],
-      "title": "Stage",
-      "type": "string"
-     },
-     "uvp": {
-      "default": "",
-      "maxLength": 5000,
-      "title": "Uvp",
-      "type": "string"
-     },
-     "vtype": {
-      "enum": [
-       "ai_agent",
-       "app",
-       "startup",
-       "ngo",
-       "school"
-      ],
-      "title": "Vtype",
-      "type": "string"
-     }
-    },
-    "required": [
-     "vtype",
-     "capital_cap"
-    ],
-    "title": "Venture",
-    "type": "object"
-   },
-   "VentureCalcOut": {
-    "properties": {
-     "break_even_units": {
-      "anyOf": [
-       {
-        "type": "integer"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Break Even Units"
-     },
-     "cac_payback_months": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Cac Payback Months"
-     },
-     "contribution_margin": {
-      "title": "Contribution Margin",
-      "type": "string"
-     },
-     "contribution_margin_percent": {
-      "title": "Contribution Margin Percent",
-      "type": "string"
-     },
-     "default_alive": {
-      "title": "Default Alive",
-      "type": "boolean"
-     },
-     "formulas": {
-      "additionalProperties": {
-       "type": "string"
-      },
-      "title": "Formulas",
-      "type": "object"
-     },
-     "inputs": {
-      "$ref": "#/components/schemas/VentureModelIn-Output"
-     },
-     "ltv": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Ltv"
-     },
-     "ltv_to_cac": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Ltv To Cac"
-     },
-     "net_burn": {
-      "title": "Net Burn",
-      "type": "string"
-     },
-     "notes": {
-      "items": {
-       "type": "string"
-      },
-      "title": "Notes",
-      "type": "array"
-     },
-     "runway_months": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Runway Months"
-     }
-    },
-    "required": [
-     "inputs",
-     "contribution_margin",
-     "contribution_margin_percent",
-     "break_even_units",
-     "ltv",
-     "ltv_to_cac",
-     "cac_payback_months",
-     "net_burn",
-     "runway_months",
-     "default_alive",
-     "notes",
-     "formulas"
-    ],
-    "title": "VentureCalcOut",
-    "type": "object"
-   },
-   "VentureModelIn-Input": {
-    "additionalProperties": false,
-    "description": "Unit-economics and runway inputs (also the stateless /venture/calc body).",
-    "properties": {
-     "cac": {
-      "anyOf": [
-       {
-        "maximum": 1000000000000.0,
-        "minimum": 0.0,
-        "type": "number"
-       },
-       {
-        "type": "string"
-       }
-      ],
-      "title": "Cac"
-     },
-     "cash": {
-      "anyOf": [
-       {
-        "maximum": 1000000000000.0,
-        "minimum": 0.0,
-        "type": "number"
-       },
-       {
-        "type": "string"
-       }
-      ],
-      "title": "Cash"
-     },
-     "cost_month": {
-      "anyOf": [
-       {
-        "maximum": 1000000000000.0,
-        "minimum": 0.0,
-        "type": "number"
-       },
-       {
-        "type": "string"
-       }
-      ],
-      "title": "Cost Month"
-     },
-     "fixed_cost_month": {
-      "anyOf": [
-       {
-        "maximum": 1000000000000.0,
-        "minimum": 0.0,
-        "type": "number"
-       },
-       {
-        "type": "string"
-       }
-      ],
-      "title": "Fixed Cost Month"
-     },
-     "monthly_churn_pct": {
-      "anyOf": [
-       {
-        "maximum": 100.0,
-        "minimum": 0.0,
-        "type": "number"
-       },
-       {
-        "type": "string"
-       }
-      ],
-      "title": "Monthly Churn Pct"
-     },
-     "price": {
-      "anyOf": [
-       {
-        "exclusiveMinimum": 0.0,
-        "maximum": 1000000000000.0,
-        "type": "number"
-       },
-       {
-        "type": "string"
-       }
-      ],
-      "title": "Price"
-     },
-     "revenue_month": {
-      "anyOf": [
-       {
-        "maximum": 1000000000000.0,
-        "minimum": 0.0,
-        "type": "number"
-       },
-       {
-        "type": "string"
-       }
-      ],
-      "title": "Revenue Month"
-     },
-     "variable_cost": {
-      "anyOf": [
-       {
-        "maximum": 1000000000000.0,
-        "minimum": 0.0,
-        "type": "number"
-       },
-       {
-        "type": "string"
-       }
-      ],
-      "title": "Variable Cost"
-     }
-    },
-    "required": [
-     "price",
-     "variable_cost",
-     "fixed_cost_month",
-     "cac",
-     "monthly_churn_pct",
-     "cash",
-     "revenue_month",
-     "cost_month"
-    ],
-    "title": "VentureModelIn",
-    "type": "object"
-   },
-   "VentureModelIn-Output": {
-    "additionalProperties": false,
-    "description": "Unit-economics and runway inputs (also the stateless /venture/calc body).",
-    "properties": {
-     "cac": {
-      "title": "Cac",
-      "type": "string"
-     },
-     "cash": {
-      "title": "Cash",
-      "type": "string"
-     },
-     "cost_month": {
-      "title": "Cost Month",
-      "type": "string"
-     },
-     "fixed_cost_month": {
-      "title": "Fixed Cost Month",
-      "type": "string"
-     },
-     "monthly_churn_pct": {
-      "title": "Monthly Churn Pct",
-      "type": "string"
-     },
-     "price": {
-      "title": "Price",
-      "type": "string"
-     },
-     "revenue_month": {
-      "title": "Revenue Month",
-      "type": "string"
-     },
-     "variable_cost": {
-      "title": "Variable Cost",
-      "type": "string"
-     }
-    },
-    "required": [
-     "price",
-     "variable_cost",
-     "fixed_cost_month",
-     "cac",
-     "monthly_churn_pct",
-     "cash",
-     "revenue_month",
-     "cost_month"
-    ],
-    "title": "VentureModelIn",
-    "type": "object"
-   },
-   "VentureSummary": {
-    "properties": {
-     "capital_used_percent": {
-      "title": "Capital Used Percent",
-      "type": "string"
-     },
-     "experiments": {
-      "items": {
-       "additionalProperties": true,
-       "type": "object"
-      },
-      "title": "Experiments",
-      "type": "array"
-     },
-     "model": {
-      "anyOf": [
-       {
-        "$ref": "#/components/schemas/VentureCalcOut"
-       },
-       {
-        "type": "null"
-       }
-      ]
-     },
-     "model_item_id": {
-      "anyOf": [
-       {
-        "type": "integer"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Model Item Id"
-     },
-     "spend": {
-      "title": "Spend",
-      "type": "string"
-     },
-     "spend_note": {
-      "title": "Spend Note",
-      "type": "string"
-     },
-     "title": {
-      "title": "Title",
-      "type": "string"
-     },
-     "venture": {
-      "$ref": "#/components/schemas/Venture"
-     },
-     "venture_id": {
-      "title": "Venture Id",
-      "type": "integer"
-     }
-    },
-    "required": [
-     "venture_id",
-     "title",
-     "venture",
-     "model_item_id",
-     "model",
-     "experiments",
-     "spend",
-     "capital_used_percent",
-     "spend_note"
-    ],
-    "title": "VentureSummary",
-    "type": "object"
-   },
    "VoicePref": {
     "additionalProperties": false,
     "properties": {
@@ -5073,66 +5087,6 @@
      "sources"
     ],
     "title": "WithSources",
-    "type": "object"
-   },
-   "XirrIn-Input": {
-    "additionalProperties": false,
-    "properties": {
-     "flows": {
-      "items": {
-       "$ref": "#/components/schemas/CashFlowIn-Input"
-      },
-      "maxItems": 2000,
-      "minItems": 2,
-      "title": "Flows",
-      "type": "array"
-     }
-    },
-    "required": [
-     "flows"
-    ],
-    "title": "XirrIn",
-    "type": "object"
-   },
-   "XirrIn-Output": {
-    "additionalProperties": false,
-    "properties": {
-     "flows": {
-      "items": {
-       "$ref": "#/components/schemas/CashFlowIn-Output"
-      },
-      "maxItems": 2000,
-      "minItems": 2,
-      "title": "Flows",
-      "type": "array"
-     }
-    },
-    "required": [
-     "flows"
-    ],
-    "title": "XirrIn",
-    "type": "object"
-   },
-   "XirrOut": {
-    "properties": {
-     "formula": {
-      "title": "Formula",
-      "type": "string"
-     },
-     "inputs": {
-      "$ref": "#/components/schemas/XirrIn-Output"
-     },
-     "xirr_percent": {
-      "title": "Xirr Percent",
-      "type": "string"
-     }
-    },
-    "required": [
-     "inputs",
-     "xirr_percent",
-     "formula"
-    ],
-    "title": "XirrOut",
     "type": "object"
    }
   }
@@ -7177,229 +7131,6 @@
     ]
    }
   },
-  "/api/d/finance/calc/xirr": {
-   "post": {
-    "operationId": "finance_calc_xirr_api_d_finance_calc_xirr_post",
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/XirrIn-Input"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/XirrOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Finance Calc Xirr",
-    "tags": [
-     "finance"
-    ]
-   }
-  },
-  "/api/d/finance/decisions/calibration": {
-   "get": {
-    "operationId": "finance_decisions_calibration_api_d_finance_decisions_calibration_get",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/CalibrationOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Finance Decisions Calibration",
-    "tags": [
-     "finance"
-    ]
-   }
-  },
-  "/api/d/finance/decisions/devils-advocate": {
-   "post": {
-    "operationId": "finance_devils_advocate_api_d_finance_decisions_devils_advocate_post",
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/DevilIn"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/DevilOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Finance Devils Advocate",
-    "tags": [
-     "finance"
-    ]
-   }
-  },
-  "/api/d/finance/decisions/due": {
-   "get": {
-    "operationId": "finance_decisions_due_api_d_finance_decisions_due_get",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "items": {
-          "$ref": "#/components/schemas/ItemOut"
-         },
-         "title": "Response Finance Decisions Due Api D Finance Decisions Due Get",
-         "type": "array"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Finance Decisions Due",
-    "tags": [
-     "finance"
-    ]
-   }
-  },
-  "/api/d/finance/decisions/{item_id}/lesson-to-memory": {
-   "post": {
-    "description": "Propose saving the lesson as a memory; it lands in the Approvals inbox.",
-    "operationId": "finance_decision_lesson_to_memory_api_d_finance_decisions__item_id__lesson_to_memory_post",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "201": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/ApprovalRef"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Finance Decision Lesson To Memory",
-    "tags": [
-     "finance"
-    ]
-   }
-  },
-  "/api/d/finance/decisions/{item_id}/review": {
-   "post": {
-    "operationId": "finance_decision_review_api_d_finance_decisions__item_id__review_post",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/ReviewIn"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/ItemOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Finance Decision Review",
-    "tags": [
-     "finance"
-    ]
-   }
-  },
   "/api/d/finance/explain": {
    "post": {
     "operationId": "finance_explain_api_d_finance_explain_post",
@@ -7681,293 +7412,6 @@
      }
     },
     "summary": "Finance Update Item",
-    "tags": [
-     "finance"
-    ]
-   }
-  },
-  "/api/d/finance/market": {
-   "get": {
-    "operationId": "finance_market_api_d_finance_market_get",
-    "parameters": [
-     {
-      "in": "query",
-      "name": "gsec_yield",
-      "required": false,
-      "schema": {
-       "anyOf": [
-        {
-         "maximum": 100.0,
-         "minimum": 0.0,
-         "type": "number"
-        },
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "title": "Gsec Yield"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/MarketOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Finance Market",
-    "tags": [
-     "finance"
-    ]
-   }
-  },
-  "/api/d/finance/portfolio": {
-   "get": {
-    "operationId": "finance_portfolio_api_d_finance_portfolio_get",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/PortfolioOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Finance Portfolio",
-    "tags": [
-     "finance"
-    ]
-   }
-  },
-  "/api/d/finance/portfolio/realised": {
-   "get": {
-    "operationId": "finance_portfolio_realised_api_d_finance_portfolio_realised_get",
-    "parameters": [
-     {
-      "in": "query",
-      "name": "fy",
-      "required": true,
-      "schema": {
-       "pattern": "^\\d{4}-\\d{2}$",
-       "title": "Fy",
-       "type": "string"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/RealisedOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Finance Portfolio Realised",
-    "tags": [
-     "finance"
-    ]
-   }
-  },
-  "/api/d/finance/prices/refresh": {
-   "post": {
-    "description": "Fetch end-of-day prices for the keys in your ledger and watchlist (plus the Nifty 50).\nAt most once a day; by default at most once a week unless `force`.",
-    "operationId": "finance_prices_refresh_api_d_finance_prices_refresh_post",
-    "parameters": [
-     {
-      "in": "query",
-      "name": "force",
-      "required": false,
-      "schema": {
-       "default": false,
-       "title": "Force",
-       "type": "boolean"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/RefreshOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Finance Prices Refresh",
-    "tags": [
-     "finance"
-    ]
-   }
-  },
-  "/api/d/finance/venture/calc": {
-   "post": {
-    "operationId": "finance_venture_calc_api_d_finance_venture_calc_post",
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/VentureModelIn-Input"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/VentureCalcOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Finance Venture Calc",
-    "tags": [
-     "finance"
-    ]
-   }
-  },
-  "/api/d/finance/ventures/{item_id}/critique": {
-   "post": {
-    "operationId": "finance_venture_critique_api_d_finance_ventures__item_id__critique_post",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/CritiqueOut"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Finance Venture Critique",
-    "tags": [
-     "finance"
-    ]
-   }
-  },
-  "/api/d/finance/ventures/{item_id}/summary": {
-   "get": {
-    "operationId": "finance_venture_summary_api_d_finance_ventures__item_id__summary_get",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/VentureSummary"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Finance Venture Summary",
     "tags": [
      "finance"
     ]
@@ -8697,49 +8141,6 @@
     ]
    }
   },
-  "/api/d/newspaper/articles/{item_id}/to-note": {
-   "post": {
-    "description": "Turn an article into a short syllabus-tagged note (one note per article).\n\nWith AI: points, a data point, a probable question, GS papers and node codes\npicked from the owner's syllabus. Without AI: the first 3 sentences, nodes by\nkeyword overlap and GS papers from the article's earlier analysis.",
-    "operationId": "to_note_api_d_newspaper_articles__item_id__to_note_post",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "item_id",
-      "required": true,
-      "schema": {
-       "title": "Item Id",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/NewsNoteResult"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "To Note",
-    "tags": [
-     "newspaper"
-    ]
-   }
-  },
   "/api/d/newspaper/digest": {
    "get": {
     "description": "Articles fetched on a day (India time; default today), grouped by source.",
@@ -9078,26 +8479,48 @@
     ]
    }
   },
-  "/api/d/newspaper/monthly": {
+  "/api/d/ngo/compliance/calendar": {
    "get": {
-    "description": "The month's notes (include_in_monthly) grouped by GS paper, then syllabus node,\nwith ca_coverage = notes / distinct days on which news was fetched.",
-    "operationId": "monthly_api_d_newspaper_monthly_get",
+    "description": "Every filing due within the financial year (default: the current one), soonest first.",
+    "operationId": "ngo_compliance_calendar_api_d_ngo_compliance_calendar_get",
     "parameters": [
      {
       "in": "query",
-      "name": "month",
+      "name": "fy",
       "required": false,
       "schema": {
        "anyOf": [
         {
-         "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+         "maximum": 2100,
+         "minimum": 2000,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Fy"
+      }
+     },
+     {
+      "in": "query",
+      "name": "form",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "trust",
+          "society",
+          "section8"
+         ],
          "type": "string"
         },
         {
          "type": "null"
         }
        ],
-       "title": "Month"
+       "title": "Form"
       }
      }
     ],
@@ -9106,7 +8529,7 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/NewsMonthlyOut"
+         "$ref": "#/components/schemas/NgoCalendar"
         }
        }
       },
@@ -9123,9 +8546,130 @@
       "description": "Validation Error"
      }
     },
-    "summary": "Monthly",
+    "summary": "Ngo Compliance Calendar",
     "tags": [
-     "newspaper"
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/compliance/seed": {
+   "post": {
+    "description": "Add the standard obligations for a legal form (+ TDS / FCRA if they apply).",
+    "operationId": "ngo_compliance_seed_api_d_ngo_compliance_seed_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "form",
+      "required": true,
+      "schema": {
+       "enum": [
+        "trust",
+        "society",
+        "section8"
+       ],
+       "title": "Form",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "tds",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Tds",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "fcra",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Fcra",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoCalendar"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Compliance Seed",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/compliance/{obligation_id}/filed": {
+   "post": {
+    "description": "Record (or with filed_on null, remove) the owner's filing of one due date.",
+    "operationId": "ngo_compliance_filed_api_d_ngo_compliance__obligation_id__filed_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "obligation_id",
+      "required": true,
+      "schema": {
+       "title": "Obligation Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NgoFiledIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoCalendar"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Compliance Filed",
+    "tags": [
+     "ngo"
     ]
    }
   },
@@ -9224,6 +8768,145 @@
     ]
    }
   },
+  "/api/d/ngo/events/{event_id}/attendance": {
+   "post": {
+    "description": "Bulk check-in: one entry per rostered volunteer (creates or replaces their record).",
+    "operationId": "ngo_event_attendance_api_d_ngo_events__event_id__attendance_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_id",
+      "required": true,
+      "schema": {
+       "title": "Event Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NgoAttendanceIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoEventResults"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Event Attendance",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/events/{event_id}/conditions": {
+   "get": {
+    "description": "Advisory weather go/no-go for an upcoming event (Open-Meteo; never stored).",
+    "operationId": "ngo_event_conditions_api_d_ngo_events__event_id__conditions_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_id",
+      "required": true,
+      "schema": {
+       "title": "Event Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoConditions"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Event Conditions",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/events/{event_id}/results": {
+   "get": {
+    "description": "Attendance (check-ins, true hours, show rate) and output rates for one event.",
+    "operationId": "ngo_event_results_api_d_ngo_events__event_id__results_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_id",
+      "required": true,
+      "schema": {
+       "title": "Event Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoEventResults"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Event Results",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
   "/api/d/ngo/events/{event_id}/roster": {
    "get": {
     "operationId": "ngo_event_roster_api_d_ngo_events__event_id__roster_get",
@@ -9261,6 +8944,49 @@
      }
     },
     "summary": "Ngo Event Roster",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/events/{event_id}/summary": {
+   "post": {
+    "description": "After-action summary from recorded numbers (a built-in sentence without real AI).",
+    "operationId": "ngo_event_summary_api_d_ngo_events__event_id__summary_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_id",
+      "required": true,
+      "schema": {
+       "title": "Event Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoText"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Event Summary",
     "tags": [
      "ngo"
     ]
@@ -9580,6 +9306,268 @@
      }
     },
     "summary": "Ngo Update Item",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/programmes/{programme_id}/logframe": {
+   "get": {
+    "description": "Indicators by level with actual, progress (raw and 0-100) and RAG against pace.",
+    "operationId": "ngo_programme_logframe_api_d_ngo_programmes__programme_id__logframe_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "programme_id",
+      "required": true,
+      "schema": {
+       "title": "Programme Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoLogframe"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Programme Logframe",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/programmes/{programme_id}/toc-draft": {
+   "post": {
+    "description": "Draft outcomes and indicator statements to accept or edit (nothing is saved).\nWithout real AI, a fixed example for the programme's event type, labelled 'example'.",
+    "operationId": "ngo_programme_toc_draft_api_d_ngo_programmes__programme_id__toc_draft_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "programme_id",
+      "required": true,
+      "schema": {
+       "title": "Programme Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoTocDraftOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Programme Toc Draft",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/setup/form-score": {
+   "post": {
+    "description": "Weighted legal-form score: sum of weight x static 1-5 score per criterion.",
+    "operationId": "ngo_setup_form_score_api_d_ngo_setup_form_score_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NgoFormScoreIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoFormScoreOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Setup Form Score",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/setup/roadmap": {
+   "get": {
+    "description": "Registration steps with ready/blocked state, progress, and statutory IDs.",
+    "operationId": "ngo_setup_roadmap_api_d_ngo_setup_roadmap_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoRoadmap"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Ngo Setup Roadmap",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/setup/seed": {
+   "post": {
+    "description": "Add the canonical steps for a legal form (steps already present are kept as they are).",
+    "operationId": "ngo_setup_seed_api_d_ngo_setup_seed_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "form",
+      "required": true,
+      "schema": {
+       "enum": [
+        "trust",
+        "society",
+        "section8"
+       ],
+       "title": "Form",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoRoadmap"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Setup Seed",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/setup/steps/{step_id}/explain": {
+   "post": {
+    "description": "Plain-words explanation of a step (its stored description without real AI).",
+    "operationId": "ngo_setup_explain_api_d_ngo_setup_steps__step_id__explain_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "step_id",
+      "required": true,
+      "schema": {
+       "title": "Step Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoText"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ngo Setup Explain",
+    "tags": [
+     "ngo"
+    ]
+   }
+  },
+  "/api/d/ngo/volunteers/metrics": {
+   "get": {
+    "operationId": "ngo_volunteer_metrics_api_d_ngo_volunteers_metrics_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NgoVolunteerMetrics"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Ngo Volunteer Metrics",
     "tags": [
      "ngo"
     ]

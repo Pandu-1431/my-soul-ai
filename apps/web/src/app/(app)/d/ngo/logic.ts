@@ -92,3 +92,138 @@ export function matchesVolunteer(v: VolunteerLike, query: string, weekendsOnly: 
   if (!q) return true;
   return v.data.name.toLowerCase().includes(q) || v.data.skills.some((s) => s.toLowerCase().includes(q));
 }
+
+// M9b: consent, compliance, outputs and logframe helpers
+
+/** Completed years on a date (both "YYYY-MM-DD"): 2010-03-01 on 2027-02-28 -> 16. */
+export function ageOn(dob: string, on: string): number {
+  const [by, bm, bd] = dob.split("-").map(Number);
+  const [y, m, d] = on.split("-").map(Number);
+  return y - by - (m < bm || (m === bm && d < bd) ? 1 : 0);
+}
+
+/** India calendar date "YYYY-MM-DD" of an ISO time. */
+export function indiaDate(iso: string): string {
+  return isoToIndiaInput(iso).slice(0, 10);
+}
+
+export type MinorCheck = "adult" | "unknown" | "minor_ok" | "minor_blocked" | "minor_needs_consent";
+
+/** Mirrors the API rule: under-18s never on blood camps; other events need guardian consent. */
+export function minorCheck(
+  v: { dob?: string | null; guardian_consent_on?: string | null },
+  eventType: EventType,
+  eventIso: string,
+): MinorCheck {
+  if (!v.dob) return "unknown";
+  if (ageOn(v.dob, indiaDate(eventIso)) >= 18) return "adult";
+  if (eventType === "blood_camp") return "minor_blocked";
+  return v.guardian_consent_on ? "minor_ok" : "minor_needs_consent";
+}
+
+/** "80.00" -> "80%", "87.50" -> "87.5%", null -> "—". */
+export function pct(value: string | number | null | undefined): string {
+  if (value === null || value === undefined) return "—";
+  return `${Number(value).toLocaleString("en-IN", { maximumFractionDigits: 2 })}%`;
+}
+
+export function num(value: string | number | null | undefined, unit = ""): string {
+  if (value === null || value === undefined) return "—";
+  return `${Number(value).toLocaleString("en-IN", { maximumFractionDigits: 2 })}${unit}`;
+}
+
+export const STATE_CLASS: Record<string, string> = {
+  overdue: "text-danger",
+  due_soon: "text-warning",
+  upcoming: "text-muted",
+  filed: "text-success",
+  done: "text-success",
+  ready: "text-accent",
+  blocked: "text-muted",
+  green: "text-success",
+  amber: "text-warning",
+  red: "text-danger",
+  go: "text-success",
+  caution: "text-warning",
+  "no-go": "text-danger",
+  ok: "text-success",
+  no_expiry: "text-muted",
+  renew_soon: "text-warning",
+  expiring: "text-warning",
+  expired: "text-danger",
+};
+
+/** "in 11 days" / "today" / "3 days late". */
+export function daysLabel(days: number): string {
+  if (days === 0) return "today";
+  if (days > 0) return `in ${days} day${days === 1 ? "" : "s"}`;
+  return `${-days} day${days === -1 ? "" : "s"} late`;
+}
+
+type Dated = { due: string; state: string };
+
+/** The next n filings not yet filed, soonest first (overdue ones included). */
+export function nextDue<T extends Dated>(rows: T[], n = 5): T[] {
+  return rows
+    .filter((r) => r.state !== "filed")
+    .sort((a, b) => a.due.localeCompare(b.due))
+    .slice(0, n);
+}
+
+/** Group by due month: [["2027-05", "May 2027", rows], ...] in date order. */
+export function byMonth<T extends { due: string }>(rows: T[]): [string, string, T[]][] {
+  const groups = new Map<string, T[]>();
+  for (const r of [...rows].sort((a, b) => a.due.localeCompare(b.due))) {
+    const key = r.due.slice(0, 7);
+    groups.set(key, [...(groups.get(key) ?? []), r]);
+  }
+  const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return [...groups].map(([key, list]) => [key, `${names[Number(key.slice(5)) - 1]} ${key.slice(0, 4)}`, list]);
+}
+
+/** Current Indian financial year (April-March) for a date. */
+export function currentFy(now: Date = new Date()): number {
+  const [y, m] = indiaDate(now.toISOString()).split("-").map(Number);
+  return m >= 4 ? y : y - 1;
+}
+
+/** Plain reminder text to copy into WhatsApp/SMS (sending waits for the Approvals connectors). */
+export function reminderText(name: string, eventTitle: string, location: string, startsIso: string): string {
+  return `Hi ${name}, a reminder: ${eventTitle} at ${location} on ${indiaLabel(startsIso)}. Please reply to confirm. Thank you!`;
+}
+
+/** Which output fields to ask for after each type of event. */
+export const OUTPUT_FIELDS: Record<EventType, { key: string; label: string; decimal?: boolean }[]> = {
+  beach_cleanup: [
+    { key: "waste_kg", label: "Waste (kg)", decimal: true },
+    { key: "plastic_kg", label: "Plastic (kg)", decimal: true },
+    { key: "bags", label: "Bags" },
+    { key: "km_cleaned", label: "Km cleaned", decimal: true },
+  ],
+  blood_camp: [
+    { key: "donors_registered", label: "Donors registered" },
+    { key: "donors_deferred", label: "Donors deferred" },
+    { key: "units_collected", label: "Units collected" },
+  ],
+  awareness: [
+    { key: "participants", label: "Participants" },
+    { key: "pre_avg", label: "Pre-test average", decimal: true },
+    { key: "post_avg", label: "Post-test average", decimal: true },
+    { key: "max_score", label: "Maximum score", decimal: true },
+  ],
+  other: [{ key: "participants", label: "Participants" }],
+};
+
+/** Form strings -> outputs object: blanks dropped, integers for counts. Null if all blank. */
+export function parseOutputs(
+  type: EventType,
+  values: Record<string, string>,
+): Record<string, string | number> | null {
+  const out: Record<string, string | number> = {};
+  for (const f of OUTPUT_FIELDS[type]) {
+    const raw = (values[f.key] ?? "").trim();
+    if (raw === "") continue;
+    out[f.key] = f.decimal ? raw : Math.trunc(Number(raw));
+  }
+  return Object.keys(out).length ? out : null;
+}
