@@ -8,6 +8,7 @@ import { api, unwrap } from "@/lib/api";
 import { percent, plural } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
 
+import { CountdownStrip, PriorityNodes } from "./countdown";
 import { PracticeForm, RevisionForm, TopicForm } from "./forms";
 
 // The UPSC read endpoints return free-form JSON; these mirror app/upsc/*.py.
@@ -68,6 +69,7 @@ export default function UpscPage() {
     <>
       <PageHeader title="UPSC CSE 2027" subtitle="Prelims, CSAT, Mains and Sociology optional." />
       <div className="grid gap-4 px-4 pb-8 md:px-8 xl:grid-cols-3">
+        <CountdownStrip onChanged={refresh} />
         {overview.loading && !data && <Spinner />}
         <ErrorText>{overview.error}</ErrorText>
         {data && (
@@ -149,6 +151,8 @@ export default function UpscPage() {
                 ))}
               </ol>
             </Card>
+
+            <PriorityNodes />
 
             <Card title="Revisions due">
               {data.progress.pending_revisions.length === 0 ? (
