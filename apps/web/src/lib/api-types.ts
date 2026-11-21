@@ -264,6 +264,145 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/creative/brand/{item_id}/matrix": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Creative Brand Matrix */
+        get: operations["creative_brand_matrix_api_d_creative_brand__item_id__matrix_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/creative/brand/{item_id}/voice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Creative Brand Voice */
+        post: operations["creative_brand_voice_api_d_creative_brand__item_id__voice_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/creative/briefs/{item_id}/variants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Creative Brief Variants */
+        post: operations["creative_brief_variants_api_d_creative_briefs__item_id__variants_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/creative/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Creative Calendar */
+        get: operations["creative_calendar_api_d_creative_calendar_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/creative/calendar/ideas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creative Calendar Ideas
+         * @description Suggestions only: nothing is saved until the owner ticks ideas in the UI.
+         */
+        post: operations["creative_calendar_ideas_api_d_creative_calendar_ideas_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/creative/contrast": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Creative Contrast */
+        post: operations["creative_contrast_api_d_creative_contrast_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/creative/designs/{item_id}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Creative Design Check */
+        post: operations["creative_design_check_api_d_creative_designs__item_id__check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/creative/designs/fill": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Creative Design Fill */
+        post: operations["creative_design_fill_api_d_creative_designs_fill_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/creative/generate": {
         parameters: {
             query?: never;
@@ -1703,6 +1842,23 @@ export interface components {
             /** Fingerprint */
             fingerprint: string;
         };
+        /** AtRisk */
+        AtRisk: {
+            /**
+             * Due At
+             * Format: date-time
+             */
+            due_at: string;
+            /** Id */
+            id: number;
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "idea" | "brief" | "draft" | "design" | "review" | "scheduled" | "published";
+            /** Title */
+            title: string;
+        };
         /** AuditOut */
         AuditOut: {
             /** Actor */
@@ -1722,6 +1878,35 @@ export interface components {
             event: string;
             /** Id */
             id: number;
+        };
+        /** BriefDue */
+        BriefDue: {
+            /**
+             * Brief Due
+             * Format: date
+             */
+            brief_due: string;
+            /** Post Id */
+            post_id: number;
+        };
+        /** CadenceGap */
+        CadenceGap: {
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "instagram" | "linkedin" | "x" | "youtube_shorts" | "facebook" | "whatsapp_status";
+            /** Count */
+            count: number;
+            /** Gap */
+            gap: number;
+            /** Target */
+            target: number;
+            /**
+             * Week Start
+             * Format: date
+             */
+            week_start: string;
         };
         /** CagrIn */
         "CagrIn-Input": {
@@ -1750,6 +1935,34 @@ export interface components {
             /** Formula */
             formula: string;
             inputs: components["schemas"]["CagrIn-Output"];
+        };
+        /** CalendarOut */
+        CalendarOut: {
+            /** At Risk */
+            at_risk: components["schemas"]["AtRisk"][];
+            /** Brief Due */
+            brief_due: components["schemas"]["BriefDue"][];
+            /** Cadence Gaps */
+            cadence_gaps: components["schemas"]["CadenceGap"][];
+            consistency: components["schemas"]["Consistency"];
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Observances */
+            observances: components["schemas"]["ObservanceOut"][];
+            /** Pillar Mix */
+            pillar_mix: components["schemas"]["PillarMix"][];
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /** Unscheduled */
+            unscheduled: components["schemas"]["ItemOut"][];
+            /** Weeks */
+            weeks: components["schemas"]["WeekOut"][];
         };
         /** ChatMemoryOut */
         ChatMemoryOut: {
@@ -1798,6 +2011,44 @@ export interface components {
             /** Status */
             status: string;
             user_message: components["schemas"]["MessageOut"];
+        };
+        /** CheckOut */
+        CheckOut: {
+            /** Contrast */
+            contrast: number;
+            /** Headline Lines */
+            headline_lines: number;
+            /** Issues */
+            issues: components["schemas"]["Issue"][];
+            /** Max Lines */
+            max_lines: number;
+        };
+        /** Consistency */
+        Consistency: {
+            /** Share */
+            share: number | null;
+            /** Weeks */
+            weeks: number;
+            /** Weeks Met */
+            weeks_met: number;
+        };
+        /** ContrastIn */
+        ContrastIn: {
+            /** Bg */
+            bg: string;
+            /** Fg */
+            fg: string;
+        };
+        /** ContrastOut */
+        ContrastOut: {
+            /** Aa Large */
+            aa_large: boolean;
+            /** Aa Normal */
+            aa_normal: boolean;
+            /** Aaa Normal */
+            aaa_normal: boolean;
+            /** Ratio */
+            ratio: number;
         };
         /** ConversationCreate */
         ConversationCreate: {
@@ -1985,6 +2236,44 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** DesignFields */
+        DesignFields: {
+            /**
+             * Body
+             * @default
+             */
+            body?: string;
+            /**
+             * Cta
+             * @default
+             */
+            cta?: string;
+            /**
+             * Date
+             * @default
+             */
+            date?: string;
+            /**
+             * Footer
+             * @default
+             */
+            footer?: string;
+            /**
+             * Headline
+             * @default
+             */
+            headline?: string;
+            /**
+             * Subhead
+             * @default
+             */
+            subhead?: string;
+            /**
+             * Venue
+             * @default
+             */
+            venue?: string;
+        };
         /** Discovery */
         Discovery: {
             /** Department Id */
@@ -2149,6 +2438,28 @@ export interface components {
             /** Total Invested */
             total_invested: string;
         };
+        /** FillIn */
+        FillIn: {
+            /** Brief Id */
+            brief_id: number;
+            /**
+             * Template
+             * @default event_poster
+             * @enum {string}
+             */
+            template?: "event_poster" | "quote_card" | "announcement" | "carousel_slide" | "yt_thumbnail" | "story" | "certificate";
+        };
+        /** FillOut */
+        FillOut: {
+            /** Connected */
+            connected: boolean;
+            fields: components["schemas"]["DesignFields"];
+            /**
+             * Note
+             * @default
+             */
+            note?: string;
+        };
         /** GenerateIn */
         GenerateIn: {
             /** Brief */
@@ -2198,6 +2509,66 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** Idea */
+        Idea: {
+            /**
+             * Channel
+             * @default instagram
+             * @enum {string}
+             */
+            channel?: "instagram" | "linkedin" | "x" | "youtube_shorts" | "facebook" | "whatsapp_status";
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /**
+             * Pillar
+             * @default
+             */
+            pillar?: string;
+            /** Title */
+            title: string;
+        };
+        /** IdeasIn */
+        IdeasIn: {
+            /** Brand Id */
+            brand_id: number;
+            /** Month */
+            month: string;
+            /**
+             * N
+             * @default 6
+             */
+            n?: number;
+        };
+        /** IdeasOut */
+        IdeasOut: {
+            /** Connected */
+            connected: boolean;
+            /** Ideas */
+            ideas: components["schemas"]["Idea"][];
+            /**
+             * Note
+             * @default
+             */
+            note?: string;
+        };
+        /** Issue */
+        Issue: {
+            /**
+             * Code
+             * @enum {string}
+             */
+            code: "low_contrast" | "missing_alt_text" | "headline_too_long" | "license_not_commercial" | "ai_label_missing" | "minor_without_consent";
+            /** Message */
+            message: string;
+            /**
+             * Severity
+             * @enum {string}
+             */
+            severity: "error" | "warning";
         };
         /** ItemCreate */
         ItemCreate: {
@@ -2326,6 +2697,32 @@ export interface components {
             inputs: components["schemas"]["LumpsumIn-Output"];
             /** Total Invested */
             total_invested: string;
+        };
+        /** MatrixCell */
+        MatrixCell: {
+            /** Aa Large */
+            aa_large: boolean;
+            /** Aa Normal */
+            aa_normal: boolean;
+            /** Aaa Normal */
+            aaa_normal: boolean;
+            /** Bg Hex */
+            bg_hex: string;
+            /** Bg Name */
+            bg_name: string;
+            /** Fg Hex */
+            fg_hex: string;
+            /** Fg Name */
+            fg_name: string;
+            /** Ratio */
+            ratio: number;
+        };
+        /** MatrixOut */
+        MatrixOut: {
+            /** Cells */
+            cells: components["schemas"]["MatrixCell"][];
+            /** Type Scale */
+            type_scale: number[];
         };
         /** MemoryCreate */
         MemoryCreate: {
@@ -2603,6 +3000,36 @@ export interface components {
              * @description Assigned volunteers, in assignment order
              */
             volunteers: components["schemas"]["ItemOut"][];
+        };
+        /** ObservanceOut */
+        ObservanceOut: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Name */
+            name: string;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "fixed" | "owner";
+        };
+        /** PillarMix */
+        PillarMix: {
+            /** Count */
+            count: number;
+            /** Deviation */
+            deviation: number | null;
+            /** Flagged */
+            flagged: boolean;
+            /** Pillar */
+            pillar: string;
+            /** Share */
+            share: number;
+            /** Target */
+            target: number | null;
         };
         /** Pipeline */
         Pipeline: {
@@ -2970,6 +3397,92 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /** Variant */
+        Variant: {
+            /**
+             * Alt Text
+             * @default
+             */
+            alt_text?: string;
+            /**
+             * Body
+             * @default
+             */
+            body?: string;
+            /**
+             * Cta
+             * @default
+             */
+            cta?: string;
+            /** Hashtags */
+            hashtags?: string[];
+            /**
+             * Headline
+             * @default
+             */
+            headline?: string;
+            /**
+             * Label
+             * @default
+             */
+            label?: string;
+            /** Missing Mandatories */
+            missing_mandatories?: string[];
+        };
+        /** VariantsIn */
+        VariantsIn: {
+            /**
+             * Format
+             * @default caption
+             * @enum {string}
+             */
+            format?: "caption" | "poster_text" | "certificate" | "presentation_outline" | "poem" | "email_copy";
+            /**
+             * N
+             * @default 3
+             */
+            n?: number;
+            /**
+             * Save
+             * @default false
+             */
+            save?: boolean;
+        };
+        /** VariantsOut */
+        VariantsOut: {
+            /** Connected */
+            connected: boolean;
+            /** Items */
+            items?: components["schemas"]["ItemOut"][];
+            /**
+             * Note
+             * @default
+             */
+            note?: string;
+            /** Variants */
+            variants: components["schemas"]["Variant"][];
+        };
+        /** VoiceIn */
+        VoiceIn: {
+            /** Samples */
+            samples: string[];
+        };
+        /** VoiceOut */
+        VoiceOut: {
+            /** Adjectives */
+            adjectives?: string[];
+            /** Connected */
+            connected: boolean;
+            /** Do */
+            do?: string[];
+            /** Dont */
+            dont?: string[];
+            /**
+             * Note
+             * @default
+             */
+            note?: string;
+        };
         /** VoicePref */
         VoicePref: {
             /**
@@ -3011,6 +3524,16 @@ export interface components {
              * @default false
              */
             speak_replies?: boolean;
+        };
+        /** WeekOut */
+        WeekOut: {
+            /** Posts */
+            posts: components["schemas"]["ItemOut"][];
+            /**
+             * Week Start
+             * Format: date
+             */
+            week_start: string;
         };
         /** WithSources */
         WithSources: {
@@ -3623,6 +4146,270 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Resume"];
+                };
+            };
+        };
+    };
+    creative_brand_matrix_api_d_creative_brand__item_id__matrix_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatrixOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_brand_voice_api_d_creative_brand__item_id__voice_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoiceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_brief_variants_api_d_creative_briefs__item_id__variants_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VariantsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VariantsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_calendar_api_d_creative_calendar_get: {
+        parameters: {
+            query?: {
+                brand_id?: number | null;
+                from?: string | null;
+                to?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_calendar_ideas_api_d_creative_calendar_ideas_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdeasIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IdeasOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_contrast_api_d_creative_contrast_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContrastIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContrastOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_design_check_api_d_creative_designs__item_id__check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    creative_design_fill_api_d_creative_designs_fill_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FillIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FillOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
