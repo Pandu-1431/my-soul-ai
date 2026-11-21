@@ -4,11 +4,13 @@ from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
+from typing import Literal
 from zoneinfo import ZoneInfo
 
 from app.config import get_settings
 
 WINDOW_DAYS = 7
+KrStatus = Literal["on_track", "at_risk", "off_track"]
 
 
 def zone() -> ZoneInfo:
@@ -107,3 +109,70 @@ def minutes_by_day_and_subject(
             per_subject[subject] += minutes
     subjects = sorted(per_subject.items(), key=lambda s: (-s[1], s[0]))
     return per_day, subjects
+
+
+# OKRs and the weekly scorecard (M9b P1-1)
+
+EPSILON = 1e-9
+
+
+def quarter_of(day: date) -> str:
+    return f"{day.year}-Q{(day.month - 1) // 3 + 1}"
+
+
+def quarter_bounds(quarter: str) -> tuple[date, date]:
+    """'2026-Q4' -> (2026-10-01, 2026-12-31). ValueError for anything else."""
+    year_text, _, q_text = quarter.partition("-Q")
+    if not (year_text.isdigit() and len(year_text) == 4 and q_text in {"1", "2", "3", "4"}):
+        raise ValueError(f"not a quarter: {quarter!r}")
+    year, q = int(year_text), int(q_text)
+    start = date(year, 3 * (q - 1) + 1, 1)
+    end = date(year + 1, 1, 1) if q == 4 else date(year, 3 * q + 1, 1)
+    return start, end - timedelta(days=1)
+
+
+def quarter_elapsed(start: date, end: date, on: date) -> float:
+    """e = (on - start + 1) / (end - start + 1), clamped to 0..1 (today counts as elapsed)."""
+    span = (end - start).days + 1
+    return min(max(((on - start).days + 1) / span, 0.0), 1.0)
+
+
+def kr_score(baseline: float, target: float, current: float) -> float:
+    """clamp((current - baseline) / (target - baseline), 0, 1). Works for "down" KRs too
+    because numerator and denominator are then both negative."""
+    if target == baseline:
+        raise ValueError("target must differ from baseline")
+    return min(max((current - baseline) / (target - baseline), 0.0), 1.0)
+
+
+def kr_status(score: float, elapsed: float) -> KrStatus:
+    """on_track if s >= e - 0.10, at_risk if s >= e - 0.25, else off_track."""
+    if score + EPSILON >= elapsed - 0.10:
+        return "on_track"
+    if score + EPSILON >= elapsed - 0.25:
+        return "at_risk"
+    return "off_track"
+
+
+def objective_score(weighted: Iterable[tuple[int, float]]) -> float | None:
+    """sum(w * s) / sum(w); None without key results."""
+    pairs = list(weighted)
+    total_weight = sum(w for w, _ in pairs)
+    if total_weight <= 0:
+        return None
+    return sum(w * s for w, s in pairs) / total_weight
+
+
+def habit_rate(habits: Iterable[tuple[int, int]]) -> float | None:
+    """sum(min(this_week, target)) / sum(target) for (this_week, target) pairs."""
+    pairs = list(habits)
+    total = sum(target for _, target in pairs)
+    if total <= 0:
+        return None
+    return sum(min(done, target) for done, target in pairs) / total
+
+
+def lowest_ratio_first(krs: Iterable[tuple[str, float]], elapsed: float) -> list[str]:
+    """KR titles ordered by s/e (worst first); with e == 0, by s."""
+    scored = [(s / elapsed if elapsed > 0 else s, i, title) for i, (title, s) in enumerate(krs)]
+    return [title for _, _, title in sorted(scored)]
