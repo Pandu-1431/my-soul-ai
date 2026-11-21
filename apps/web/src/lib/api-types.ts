@@ -606,6 +606,111 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/finance/calc/xirr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Calc Xirr */
+        post: operations["finance_calc_xirr_api_d_finance_calc_xirr_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/decisions/{item_id}/lesson-to-memory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Finance Decision Lesson To Memory
+         * @description Propose saving the lesson as a memory; it lands in the Approvals inbox.
+         */
+        post: operations["finance_decision_lesson_to_memory_api_d_finance_decisions__item_id__lesson_to_memory_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/decisions/{item_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Decision Review */
+        post: operations["finance_decision_review_api_d_finance_decisions__item_id__review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/decisions/calibration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finance Decisions Calibration */
+        get: operations["finance_decisions_calibration_api_d_finance_decisions_calibration_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/decisions/devils-advocate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Devils Advocate */
+        post: operations["finance_devils_advocate_api_d_finance_decisions_devils_advocate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/decisions/due": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finance Decisions Due */
+        get: operations["finance_decisions_due_api_d_finance_decisions_due_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/finance/explain": {
         parameters: {
             query?: never;
@@ -658,6 +763,129 @@ export interface paths {
         head?: never;
         /** Finance Update Item */
         patch: operations["finance_update_item_api_d_finance_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/d/finance/market": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finance Market */
+        get: operations["finance_market_api_d_finance_market_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/portfolio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finance Portfolio */
+        get: operations["finance_portfolio_api_d_finance_portfolio_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/portfolio/realised": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finance Portfolio Realised */
+        get: operations["finance_portfolio_realised_api_d_finance_portfolio_realised_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/prices/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Finance Prices Refresh
+         * @description Fetch end-of-day prices for the keys in your ledger and watchlist (plus the Nifty 50).
+         *     At most once a day; by default at most once a week unless `force`.
+         */
+        post: operations["finance_prices_refresh_api_d_finance_prices_refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/venture/calc": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Venture Calc */
+        post: operations["finance_venture_calc_api_d_finance_venture_calc_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/ventures/{item_id}/critique": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finance Venture Critique */
+        post: operations["finance_venture_critique_api_d_finance_ventures__item_id__critique_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/finance/ventures/{item_id}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finance Venture Summary */
+        get: operations["finance_venture_summary_api_d_finance_ventures__item_id__summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/d/global_intelligence/items": {
@@ -1743,6 +1971,13 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** ApprovalRef */
+        ApprovalRef: {
+            /** Approval Id */
+            approval_id: number;
+            /** Status */
+            status: string;
+        };
         /** ApproveIn */
         ApproveIn: {
             /** Fingerprint */
@@ -1795,6 +2030,52 @@ export interface components {
             /** Formula */
             formula: string;
             inputs: components["schemas"]["CagrIn-Output"];
+        };
+        /** CalibrationBucket */
+        CalibrationBucket: {
+            /** Band */
+            band: string;
+            /** Hit Rate Percent */
+            hit_rate_percent: string | null;
+            /** Mean Confidence Percent */
+            mean_confidence_percent: string | null;
+            /** N */
+            n: number;
+        };
+        /** CalibrationOut */
+        CalibrationOut: {
+            /** Brier */
+            brier: string | null;
+            /** Buckets */
+            buckets: components["schemas"]["CalibrationBucket"][];
+            /** Formula */
+            formula: string;
+            /** Grid */
+            grid: {
+                [key: string]: number;
+            };
+            /** N */
+            n: number;
+        };
+        /** CashFlowIn */
+        "CashFlowIn-Input": {
+            /** Amount */
+            amount: number | string;
+            /**
+             * On
+             * Format: date
+             */
+            on: string;
+        };
+        /** CashFlowIn */
+        "CashFlowIn-Output": {
+            /** Amount */
+            amount: string;
+            /**
+             * On
+             * Format: date
+             */
+            on: string;
         };
         /** ChatMemoryOut */
         ChatMemoryOut: {
@@ -1892,6 +2173,20 @@ export interface components {
             language: "en" | "hi";
             /** Text */
             text: string;
+        };
+        /** CritiqueItem */
+        CritiqueItem: {
+            /** Assumption */
+            assumption: string;
+            /** Cheapest Test */
+            cheapest_test: string;
+        };
+        /** CritiqueOut */
+        CritiqueOut: {
+            /** Connected */
+            connected: boolean;
+            /** Items */
+            items: components["schemas"]["CritiqueItem"][];
         };
         /** DailyHabitStreak */
         DailyHabitStreak: {
@@ -2029,6 +2324,22 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+        };
+        /** DevilIn */
+        DevilIn: {
+            /** Thesis */
+            thesis: string;
+        };
+        /** DevilOut */
+        DevilOut: {
+            /** Base Rate Questions */
+            base_rate_questions: string[];
+            /** Connected */
+            connected: boolean;
+            /** Counter Arguments */
+            counter_arguments: string[];
+            /** Disclaimer */
+            disclaimer: string;
         };
         /** Discovery */
         Discovery: {
@@ -2239,6 +2550,33 @@ export interface components {
             /** Quality */
             quality: number;
         };
+        /** Holding */
+        Holding: {
+            /** Asset Type */
+            asset_type: string;
+            /** Avg Cost */
+            avg_cost: string;
+            /** Cost */
+            cost: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Last Price */
+            last_price: string | null;
+            /** Market Value */
+            market_value: string | null;
+            /** Price As Of */
+            price_as_of: string | null;
+            /** Price Source */
+            price_source: string | null;
+            /** Units */
+            units: string;
+            /** Unrealised */
+            unrealised: string | null;
+            /** Weight Percent */
+            weight_percent: string | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -2371,6 +2709,39 @@ export interface components {
             inputs: components["schemas"]["LumpsumIn-Output"];
             /** Total Invested */
             total_invested: string;
+        };
+        /** MarketOut */
+        MarketOut: {
+            /** As Of */
+            as_of: string | null;
+            /** Available */
+            available: boolean;
+            /** Caption */
+            caption: string;
+            /** Close */
+            close: string | null;
+            /** Div Yield */
+            div_yield: string | null;
+            /** Earnings Yield Percent */
+            earnings_yield_percent: string | null;
+            /** Formulas */
+            formulas: {
+                [key: string]: string;
+            };
+            /** Gsec Yield Percent */
+            gsec_yield_percent: string | null;
+            /** History N */
+            history_n: number;
+            /** Index */
+            index: string;
+            /** Pb */
+            pb: string | null;
+            /** Pe */
+            pe: string | null;
+            /** Pe Percentile */
+            pe_percentile: string | null;
+            /** Yield Gap */
+            yield_gap: string | null;
         };
         /** MemoryCreate */
         MemoryCreate: {
@@ -2707,6 +3078,45 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** PortfolioOut */
+        PortfolioOut: {
+            /** Disclaimer */
+            disclaimer: string;
+            /** Formulas */
+            formulas: {
+                [key: string]: string;
+            };
+            /** Holdings */
+            holdings: components["schemas"]["Holding"][];
+            /** Prices As Of */
+            prices_as_of: string | null;
+            /** Stale Days */
+            stale_days: number | null;
+            totals: components["schemas"]["PortfolioTotals"];
+            /** Unpriced */
+            unpriced: string[];
+            /** Xirr Note */
+            xirr_note: string;
+            /** Xirr Percent */
+            xirr_percent: string | null;
+        };
+        /** PortfolioTotals */
+        PortfolioTotals: {
+            /** Charges */
+            charges: string;
+            /** Cost */
+            cost: string;
+            /** Dividends */
+            dividends: string;
+            /** Market Value */
+            market_value: string;
+            /** Priced Cost */
+            priced_cost: string;
+            /** Realised */
+            realised: string;
+            /** Unrealised */
+            unrealised: string;
+        };
         /** PracticeIn */
         PracticeIn: {
             /**
@@ -2890,6 +3300,77 @@ export interface components {
             /** Research Sources */
             research_sources: number;
         };
+        /** RealisedLot */
+        RealisedLot: {
+            /**
+             * Buy Date
+             * Format: date
+             */
+            buy_date: string;
+            /** Cost */
+            cost: string;
+            /** Gain */
+            gain: string;
+            /** Held Days */
+            held_days: number;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Proceeds */
+            proceeds: string;
+            /**
+             * Sell Date
+             * Format: date
+             */
+            sell_date: string;
+            /** Term */
+            term: ("short" | "long") | null;
+            /** Units */
+            units: string;
+        };
+        /** RealisedOut */
+        RealisedOut: {
+            /** Dividends */
+            dividends: string;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Fy */
+            fy: string;
+            /** Long Term Gain */
+            long_term_gain: string;
+            /** Lots */
+            lots: components["schemas"]["RealisedLot"][];
+            /** Note */
+            note: string;
+            /** Other Gain */
+            other_gain: string;
+            /** Short Term Gain */
+            short_term_gain: string;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+        };
+        /** RefreshOut */
+        RefreshOut: {
+            /** As Of */
+            as_of: {
+                [key: string]: string;
+            };
+            /** Message */
+            message: string;
+            /** Missing */
+            missing: string[];
+            /** Refreshed */
+            refreshed: boolean;
+            /** Updated */
+            updated: string[];
+        };
         /** ReportSummary */
         ReportSummary: {
             /** Ai Connected */
@@ -2914,6 +3395,20 @@ export interface components {
             markdown: string;
             /** Section Count */
             section_count: number;
+        };
+        /** ReviewIn */
+        ReviewIn: {
+            /**
+             * Lesson
+             * @default
+             */
+            lesson?: string;
+            /** Outcome Score */
+            outcome_score: number;
+            /** Outcome True */
+            outcome_true: boolean;
+            /** Process Score */
+            process_score: number;
         };
         /** ReviewQueue */
         ReviewQueue: {
@@ -3058,6 +3553,142 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /** Venture */
+        Venture: {
+            /** Capital Cap */
+            capital_cap: string;
+            /**
+             * Customer
+             * @default
+             */
+            customer?: string;
+            /**
+             * Kill Criteria
+             * @default
+             */
+            kill_criteria?: string;
+            /** Legal Form */
+            legal_form?: ("none" | "proprietorship" | "llp" | "pvt_ltd" | "section8" | "trust" | "society") | null;
+            /**
+             * Problem
+             * @default
+             */
+            problem?: string;
+            /**
+             * Riskiest Assumption
+             * @default
+             */
+            riskiest_assumption?: string;
+            /**
+             * Stage
+             * @default idea
+             * @enum {string}
+             */
+            stage?: "idea" | "validating" | "mvp" | "traction" | "scale" | "stopped";
+            /**
+             * Uvp
+             * @default
+             */
+            uvp?: string;
+            /**
+             * Vtype
+             * @enum {string}
+             */
+            vtype: "ai_agent" | "app" | "startup" | "ngo" | "school";
+        };
+        /** VentureCalcOut */
+        VentureCalcOut: {
+            /** Break Even Units */
+            break_even_units: number | null;
+            /** Cac Payback Months */
+            cac_payback_months: string | null;
+            /** Contribution Margin */
+            contribution_margin: string;
+            /** Contribution Margin Percent */
+            contribution_margin_percent: string;
+            /** Default Alive */
+            default_alive: boolean;
+            /** Formulas */
+            formulas: {
+                [key: string]: string;
+            };
+            inputs: components["schemas"]["VentureModelIn-Output"];
+            /** Ltv */
+            ltv: string | null;
+            /** Ltv To Cac */
+            ltv_to_cac: string | null;
+            /** Net Burn */
+            net_burn: string;
+            /** Notes */
+            notes: string[];
+            /** Runway Months */
+            runway_months: string | null;
+        };
+        /**
+         * VentureModelIn
+         * @description Unit-economics and runway inputs (also the stateless /venture/calc body).
+         */
+        "VentureModelIn-Input": {
+            /** Cac */
+            cac: number | string;
+            /** Cash */
+            cash: number | string;
+            /** Cost Month */
+            cost_month: number | string;
+            /** Fixed Cost Month */
+            fixed_cost_month: number | string;
+            /** Monthly Churn Pct */
+            monthly_churn_pct: number | string;
+            /** Price */
+            price: number | string;
+            /** Revenue Month */
+            revenue_month: number | string;
+            /** Variable Cost */
+            variable_cost: number | string;
+        };
+        /**
+         * VentureModelIn
+         * @description Unit-economics and runway inputs (also the stateless /venture/calc body).
+         */
+        "VentureModelIn-Output": {
+            /** Cac */
+            cac: string;
+            /** Cash */
+            cash: string;
+            /** Cost Month */
+            cost_month: string;
+            /** Fixed Cost Month */
+            fixed_cost_month: string;
+            /** Monthly Churn Pct */
+            monthly_churn_pct: string;
+            /** Price */
+            price: string;
+            /** Revenue Month */
+            revenue_month: string;
+            /** Variable Cost */
+            variable_cost: string;
+        };
+        /** VentureSummary */
+        VentureSummary: {
+            /** Capital Used Percent */
+            capital_used_percent: string;
+            /** Experiments */
+            experiments: {
+                [key: string]: unknown;
+            }[];
+            model: components["schemas"]["VentureCalcOut"] | null;
+            /** Model Item Id */
+            model_item_id: number | null;
+            /** Spend */
+            spend: string;
+            /** Spend Note */
+            spend_note: string;
+            /** Title */
+            title: string;
+            venture: components["schemas"]["Venture"];
+            /** Venture Id */
+            venture_id: number;
+        };
         /** VoicePref */
         VoicePref: {
             /**
@@ -3108,6 +3739,24 @@ export interface components {
             question: string;
             /** Sources */
             sources: components["schemas"]["SourceIn"][];
+        };
+        /** XirrIn */
+        "XirrIn-Input": {
+            /** Flows */
+            flows: components["schemas"]["CashFlowIn-Input"][];
+        };
+        /** XirrIn */
+        "XirrIn-Output": {
+            /** Flows */
+            flows: components["schemas"]["CashFlowIn-Output"][];
+        };
+        /** XirrOut */
+        XirrOut: {
+            /** Formula */
+            formula: string;
+            inputs: components["schemas"]["XirrIn-Output"];
+            /** Xirr Percent */
+            xirr_percent: string;
         };
     };
     responses: never;
@@ -4569,6 +5218,178 @@ export interface operations {
             };
         };
     };
+    finance_calc_xirr_api_d_finance_calc_xirr_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["XirrIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["XirrOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_decision_lesson_to_memory_api_d_finance_decisions__item_id__lesson_to_memory_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalRef"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_decision_review_api_d_finance_decisions__item_id__review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_decisions_calibration_api_d_finance_decisions_calibration_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalibrationOut"];
+                };
+            };
+        };
+    };
+    finance_devils_advocate_api_d_finance_decisions_devils_advocate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DevilIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DevilOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_decisions_due_api_d_finance_decisions_due_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemOut"][];
+                };
+            };
+        };
+    };
     finance_explain_api_d_finance_explain_post: {
         parameters: {
             query?: never;
@@ -4750,6 +5571,214 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_market_api_d_finance_market_get: {
+        parameters: {
+            query?: {
+                gsec_yield?: number | string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_portfolio_api_d_finance_portfolio_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortfolioOut"];
+                };
+            };
+        };
+    };
+    finance_portfolio_realised_api_d_finance_portfolio_realised_get: {
+        parameters: {
+            query: {
+                fy: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RealisedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_prices_refresh_api_d_finance_prices_refresh_post: {
+        parameters: {
+            query?: {
+                force?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RefreshOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_venture_calc_api_d_finance_venture_calc_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VentureModelIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VentureCalcOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_venture_critique_api_d_finance_ventures__item_id__critique_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CritiqueOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finance_venture_summary_api_d_finance_ventures__item_id__summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VentureSummary"];
                 };
             };
             /** @description Validation Error */

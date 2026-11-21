@@ -10,6 +10,7 @@ import { deptApi, type DeptItem } from "@/lib/dept";
 import { shortTime } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
 
+import { Decisions } from "./decisions";
 import {
   buildBody,
   CALCULATORS,
@@ -20,6 +21,8 @@ import {
   formatMoney,
   formatPercent,
 } from "./finance";
+import { MarketTile, Portfolio } from "./portfolio";
+import { Ventures } from "./ventures";
 
 const finance = deptApi("finance");
 
@@ -238,8 +241,8 @@ function Watchlist() {
   return (
     <Card title="Watchlist">
       <p className="mb-3 rounded-lg bg-background p-3 text-xs text-muted">
-        No live prices: reliable market data needs paid or keyed services, so this list holds your own research
-        notes. Check prices on your broker or the exchange website.
+        Your own research notes. End-of-day prices for NSE symbols in your ledger and watchlist are fetched with the
+        portfolio refresh (free AMFI/NSE files, weekly by default); there are no live or intraday prices.
       </p>
       <WatchForm
         onSave={async (title, data) => {
@@ -423,22 +426,59 @@ function Explain() {
   );
 }
 
+const SECTIONS = [
+  { id: "learn", label: "Learn" },
+  { id: "portfolio", label: "Portfolio" },
+  { id: "decisions", label: "Decisions" },
+  { id: "ventures", label: "Ventures" },
+] as const;
+type SectionId = (typeof SECTIONS)[number]["id"];
+
 export default function FinancePage() {
+  const [section, setSection] = useState<SectionId>("learn");
   return (
     <>
       <PageHeader
         title="Investment & Financial Research"
-        subtitle="Learn with exact calculators, keep a research watchlist and notes. Education only, never advice."
+        subtitle="Learn with exact calculators, keep your own ledger, decision journal and venture models. Education only, never advice."
       />
       <div className="flex flex-col gap-4 px-4 pb-8 md:px-8">
-        <Calculators />
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Watchlist />
-          <div className="flex flex-col gap-4">
-            <Explain />
-            <Notes />
-          </div>
+        <div role="tablist" aria-label="Finance sections" className="flex flex-wrap gap-1">
+          {SECTIONS.map((s) => (
+            <button
+              key={s.id}
+              role="tab"
+              aria-selected={section === s.id}
+              onClick={() => setSection(s.id)}
+              className={cx(
+                "rounded-lg px-3 py-1.5 text-sm",
+                section === s.id ? "bg-accent-soft font-medium text-accent" : "text-muted hover:bg-surface",
+              )}
+            >
+              {s.label}
+            </button>
+          ))}
         </div>
+        {section === "learn" && (
+          <>
+            <Calculators />
+            <div className="grid gap-4 lg:grid-cols-2">
+              <Watchlist />
+              <div className="flex flex-col gap-4">
+                <Explain />
+                <Notes />
+              </div>
+            </div>
+          </>
+        )}
+        {section === "portfolio" && (
+          <>
+            <MarketTile />
+            <Portfolio />
+          </>
+        )}
+        {section === "decisions" && <Decisions />}
+        {section === "ventures" && <Ventures />}
       </div>
     </>
   );
