@@ -37,7 +37,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 | M6 | Central brain flow + research pipeline + routing evals (P4, P5) | ✅ |
 | M7 | Approval engine + audit log (P7) | ✅ (local) |
 | M8 | Connectors behind approval (email, calendar, social, documents) | ⬜ |
-| M9 | Specialist departments (P9) | ✅ foundations for all 12 (local); M9b professional depth next |
+| M9 | Specialist departments (P9) | ✅ foundations for all 12 + M9b P1 professional features (local) |
 | M10 | Deploy, backups, monitoring (P10) | ⬜ |
 
 ## Open items
@@ -57,7 +57,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 Node 26.13.1 · npm 11.20 · Python 3.12.16 (`python3.12`) · PostgreSQL 17.12 running as a Homebrew service on localhost:5432 · pgvector 0.8.7 · gh 2.105.0 (logged in as Pandu-1431; repo is private)
 
 ## Current step
-Local-only mode (owner: no push until "now we go push"). Branch `m9b-professional` (from `m9-departments`): M9b — building the P1 features of the six professional specs in `docs/professional/` with 7 parallel agents (worktrees `.worktrees/b1..b7`, test DBs `mysoul_test_b1..b7`). Then merge, `make check`, live check. After that: UPSC expert mentor (levelled path, knowledge base with pgvector + free embeddings, learner model).
+Local-only mode (owner: no push until "now we go push"). Branch `m9b-professional` (stacked on `m9-departments`): M9b P1 features of all six professional specs built, merged, `make check` green (1041 API + 220 web tests), screens checked at 390px and desktop. Next: UPSC expert mentor (levelled path beginner→advanced, knowledge base with pgvector + free embeddings, learner model from answers/mocks/mistakes), then M9b P2 features.
 
 ## Session log
 - 2026-11-19: Studied prototype and blueprint. Agreed stack, hosting and working agreement. Created this tracker.
@@ -85,3 +85,4 @@ Local-only mode (owner: no push until "now we go push"). Branch `m9b-professiona
 - 2026-11-20: M9 — department kit (department_items table, migration 0007, auto-discovered routers, AI helpers, propose_action) + 12 workspaces built by parallel agents in worktrees (round 1 wasted: agents misread "dont again bash" as "no Bash"; round 2 succeeded), reviewed, merged, post-merge fixes (kit 422s, archived cards, HTTPS redirect hops, Markdown escaping, deletion erases approval contents, PIB English feed). 655 API + 145 web tests. Live: 80 real PIB/The Hindu articles fetched.
 - 2026-11-20: Owner added a free Gemini key locally; real AI verified. Routing with AI fallback: 91/94 = 97% (keywords alone 79/94 = 84%).
 - 2026-11-20: Professional specs committed (0099266) on `m9b-professional`; 7 build agents started for the P1 features.
+- 2026-11-21: M9b P1 built by 7 parallel agents (paused twice by usage limits, resumed). UPSC: official syllabus (173 lines) + PYQ heat-map, answer-writing lab, mock analyser + mistake register, countdown/phase + 1-3-7-21-45-90 revision mirrored into upsc_revisions. Newspaper: 6 more feeds, CA notes tagged to syllabus nodes, monthly compilation. F9: pipeline/proposals, GST invoices + receivables aging, compliance calendar, 13-week cash flow, KPI scorecard + weekly review. Finance: FIFO ledger, free EOD prices (AMFI/NSE), XIRR, decision journal with Brier calibration, venture evaluator, market tile. NGO: setup navigator, compliance calendar, volunteer consent/attendance, event outputs + weather go/no-go, Theory of Change/logframe. Creative: brand kit + WCAG contrast, brief→variants, browser-rendered posters (PNG/PDF), content calendar. Growth: OKRs + Sunday review, time-blocking/audit, vocabulary + drills, tech radar/signals/forecasts. Spec worked examples are exact test assertions (creative spec's 8.42 contrast corrected to 8.44 by exact WCAG maths). Visual check found and fixed one phone overflow (syllabus page). Lesson: Next/Turbopack build fails through a symlinked node_modules in worktrees; use an APFS clone (`cp -Rc`).
