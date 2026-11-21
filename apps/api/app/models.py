@@ -20,10 +20,12 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    cast,
     func,
 )
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.types import UserDefinedType
 
 from app.db import Base
 
@@ -297,6 +299,73 @@ class DepartmentItem(Base):
     due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = _created()
     updated_at: Mapped[datetime] = _created()
+
+
+EMBEDDING_DIMS = 768
+KNOWLEDGE_SOURCE_KINDS = (
+    "syllabus",
+    "pyq",
+    "ca_note",
+    "answer",
+    "study_note",
+    "mistake",
+    "memory",
+)
+
+
+class Vector(UserDefinedType[list[float]]):
+    """pgvector `vector(n)` without an extra Python dependency (values travel as '[x,y,...]')."""
+
+    cache_ok = True
+
+    def __init__(self, dims: int) -> None:
+        self.dims = dims
+
+    def get_col_spec(self, **kw: Any) -> str:
+        return f"vector({self.dims})"
+
+    def bind_expression(self, bindvalue: Any) -> Any:
+        return cast(bindvalue, self)
+
+    def bind_processor(self, dialect: Any) -> Any:
+        def process(value: list[float] | None) -> str | None:
+            return None if value is None else "[" + ",".join(repr(float(v)) for v in value) + "]"
+
+        return process
+
+    def result_processor(self, dialect: Any, coltype: Any) -> Any:
+        def process(value: str | None) -> list[float] | None:
+            if value is None:
+                return None
+            return [float(v) for v in value.strip("[]").split(",") if v]
+
+        return process
+
+
+class KnowledgeChunk(Base):
+    """One retrievable piece of the owner's knowledge base (UPSC mentor, M9c).
+
+    Rebuilt incrementally from its sources (syllabus, PYQs, CA notes, answers, notes,
+    mistakes and, only when sharing is on, memories); see app/knowledge/store.py."""
+
+    __tablename__ = "knowledge_chunks"
+    __table_args__ = (
+        UniqueConstraint("user_id", "content_hash"),
+        CheckConstraint(_in("source_kind", KNOWLEDGE_SOURCE_KINDS), name="source_kind_valid"),
+        Index("ix_knowledge_chunks_user_dept_kind", "user_id", "department_id", "source_kind"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    user_id: Mapped[int] = _owner()
+    department_id: Mapped[str] = mapped_column(ForeignKey("departments.id"))
+    source_kind: Mapped[str] = mapped_column(String(20))
+    source_ref: Mapped[str] = mapped_column(String(100))
+    title: Mapped[str] = mapped_column(String(300))
+    text: Mapped[str] = mapped_column(Text)
+    content_hash: Mapped[str] = mapped_column(String(64))
+    embedding: Mapped[list[float] | None] = mapped_column(Vector(EMBEDDING_DIMS))
+    embedding_model: Mapped[str | None] = mapped_column(String(60))
+    created_at: Mapped[datetime] = _created()
 
 
 class Approval(Base):

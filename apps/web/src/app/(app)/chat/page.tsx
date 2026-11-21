@@ -17,7 +17,7 @@ type Message = Schemas["MessageOut"] & { pending?: boolean };
 type ChatMeta = Pick<
   Schemas["ChatResponse"],
   "department" | "routing_method" | "status" | "relevant_memories" | "memories_shared_with_ai"
->;
+> & { knowledge_sources?: Schemas["ChatKnowledgeSource"][] };
 
 function ChatScreen() {
   const router = useRouter();
@@ -183,6 +183,11 @@ function ChatScreen() {
                 <span title={meta.relevant_memories.map((m) => m.title).join(", ")}>
                   {` · ${meta.relevant_memories.length} memor${meta.relevant_memories.length === 1 ? "y" : "ies"} matched`}
                   {meta.memories_shared_with_ai ? " (shared with AI)" : " (not shared)"}
+                </span>
+              )}
+              {meta.knowledge_sources && meta.knowledge_sources.length > 0 && (
+                <span title={meta.knowledge_sources.map((k) => `[${k.ref}] ${k.title}`).join("\n")}>
+                  {` · ${meta.knowledge_sources.length} knowledge-base source${meta.knowledge_sources.length === 1 ? "" : "s"} (${meta.knowledge_sources.map((k) => k.ref).join(", ")})`}
                 </span>
               )}
             </span>

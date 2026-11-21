@@ -2775,6 +2775,188 @@ export interface paths {
         patch: operations["upsc_update_item_api_d_upsc_items__item_id__patch"];
         trace?: never;
     };
+    "/api/d/upsc/mentor/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask */
+        post: operations["ask_api_d_upsc_mentor_ask_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/mentor/knowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Knowledge Status */
+        get: operations["knowledge_status_api_d_upsc_mentor_knowledge_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/mentor/knowledge/reindex": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reindex
+         * @description Bring the knowledge base up to date (only new or changed sources; safe to repeat).
+         */
+        post: operations["reindex_api_d_upsc_mentor_knowledge_reindex_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/mentor/lesson": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Lesson */
+        post: operations["lesson_api_d_upsc_mentor_lesson_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/mentor/levels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Levels */
+        get: operations["levels_api_d_upsc_mentor_levels_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/mentor/next": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Next Steps
+         * @description Today's top 5 actions, deterministic, each with the reasons behind it.
+         */
+        get: operations["next_steps_api_d_upsc_mentor_next_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/mentor/placement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Placement
+         * @description A short placement check (up to 5 MCQs) for one unit.
+         */
+        post: operations["placement_api_d_upsc_mentor_placement_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/mentor/placement/{item_id}/grade": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Grade Placement */
+        post: operations["grade_placement_api_d_upsc_mentor_placement__item_id__grade_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/mentor/practice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Practice
+         * @description Practice on one node at the learner's level: MCQs (Prelims papers) or a short answer.
+         */
+        post: operations["practice_api_d_upsc_mentor_practice_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/mentor/practice/{item_id}/grade": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Grade Practice */
+        post: operations["grade_practice_api_d_upsc_mentor_practice__item_id__grade_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/upsc/mocks/insights": {
         parameters: {
             query?: never;
@@ -3327,6 +3509,34 @@ export interface components {
             /** Trend */
             trend: components["schemas"]["TrendPoint"][];
         };
+        /** PracticeRequest */
+        app__depts__career__schemas__PracticeRequest: {
+            /** Answer */
+            answer?: string | null;
+            /** Question */
+            question?: string | null;
+            /** Role */
+            role: string;
+        };
+        /** GradeRequest */
+        app__depts__languages__schemas__GradeRequest: {
+            /** Quality */
+            quality: number;
+        };
+        /** GradeRequest */
+        app__depts__upsc__mentor_schemas__GradeRequest: {
+            /** Answer Text */
+            answer_text?: string | null;
+            /** Choices */
+            choices?: (number | null)[] | null;
+        };
+        /** PracticeRequest */
+        app__depts__upsc__mentor_schemas__PracticeRequest: {
+            /** Format */
+            format?: ("mcq" | "short") | null;
+            /** Node Code */
+            node_code: string;
+        };
         /** ApprovalOut */
         ApprovalOut: {
             /** Action Type */
@@ -3375,6 +3585,32 @@ export interface components {
         ApproveIn: {
             /** Fingerprint */
             fingerprint: string;
+        };
+        /** AskOut */
+        AskOut: {
+            /** Answer */
+            answer: string;
+            /** Citations */
+            citations: components["schemas"]["Citation"][];
+            /**
+             * Made By
+             * @enum {string}
+             */
+            made_by: "ai" | "rule_based";
+            /** Notice */
+            notice: string;
+            /** Question */
+            question: string;
+            /**
+             * Retrieval
+             * @enum {string}
+             */
+            retrieval: "vector" | "keyword" | "hybrid" | "none";
+        };
+        /** AskRequest */
+        AskRequest: {
+            /** Question */
+            question: string;
         };
         /** AtRisk */
         AtRisk: {
@@ -3621,6 +3857,19 @@ export interface components {
             /** Planned Min */
             planned_min: number;
         };
+        /** ChatKnowledgeSource */
+        ChatKnowledgeSource: {
+            /** Ref */
+            ref: string;
+            /** Score */
+            score: number;
+            /** Source Kind */
+            source_kind: string;
+            /** Source Ref */
+            source_ref: string;
+            /** Title */
+            title: string;
+        };
         /** ChatMemoryOut */
         ChatMemoryOut: {
             /** Id */
@@ -3654,6 +3903,11 @@ export interface components {
             /** Conversation Id */
             conversation_id: number;
             department: components["schemas"]["DepartmentOut"];
+            /**
+             * Knowledge Sources
+             * @default []
+             */
+            knowledge_sources?: components["schemas"]["ChatKnowledgeSource"][];
             /** Memories Shared With Ai */
             memories_shared_with_ai: boolean;
             /** Relevant Memories */
@@ -3679,6 +3933,26 @@ export interface components {
             issues: components["schemas"]["Issue"][];
             /** Max Lines */
             max_lines: number;
+        };
+        /** Citation */
+        Citation: {
+            /** Excerpt */
+            excerpt: string;
+            /**
+             * Method
+             * @enum {string}
+             */
+            method: "vector" | "keyword";
+            /** Ref */
+            ref: string;
+            /** Score */
+            score: number;
+            /** Source Kind */
+            source_kind: string;
+            /** Source Ref */
+            source_ref: string;
+            /** Title */
+            title: string;
         };
         /** Consistency */
         Consistency: {
@@ -4965,10 +5239,41 @@ export interface components {
             /** Text */
             text: string;
         };
-        /** GradeRequest */
-        GradeRequest: {
-            /** Quality */
-            quality: number;
+        /** GradeOut */
+        GradeOut: {
+            /** Feedback */
+            feedback: string;
+            /**
+             * Made By
+             * @enum {string}
+             */
+            made_by: "ai" | "rule_based";
+            /** Mastery */
+            mastery: components["schemas"]["MasteryChange"][];
+            /** Notice */
+            notice: string;
+            /** Promoted */
+            promoted: boolean;
+            /** Results */
+            results: components["schemas"]["QuestionResult"][];
+            /** Score */
+            score: number;
+            /** Session Id */
+            session_id: number;
+            /**
+             * Unit Level After
+             * @enum {string}
+             */
+            unit_level_after: "beginner" | "intermediate" | "advanced";
+            /**
+             * Unit Level Before
+             * @enum {string}
+             */
+            unit_level_before: "beginner" | "intermediate" | "advanced";
+            /** Unit Mean After */
+            unit_mean_after: number;
+            /** Unit Mean Before */
+            unit_mean_before: number;
         };
         /** Heatmap */
         Heatmap: {
@@ -5157,6 +5462,29 @@ export interface components {
             /** Title */
             title?: string | null;
         };
+        /** KnowledgeStatus */
+        KnowledgeStatus: {
+            /** By Kind */
+            by_kind: {
+                [key: string]: number;
+            };
+            /** Chunks */
+            chunks: number;
+            /** Embedded */
+            embedded: number;
+            /** Embedding Label */
+            embedding_label: string;
+            /** Embedding Model */
+            embedding_model: string | null;
+            /** Memories Included */
+            memories_included: boolean;
+            /** Notice */
+            notice: string;
+            /** Pending Add */
+            pending_add: number;
+            /** Pending Remove */
+            pending_remove: number;
+        };
         /** Kpis */
         Kpis: {
             /** Active Projects */
@@ -5252,6 +5580,60 @@ export interface components {
             total_cards: number;
             /** Writing */
             writing: components["schemas"]["WritingStat"][];
+        };
+        /** LessonOut */
+        LessonOut: {
+            /** Cached */
+            cached: boolean;
+            /** Citations */
+            citations: components["schemas"]["Citation"][];
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "beginner" | "intermediate" | "advanced";
+            /**
+             * Made By
+             * @enum {string}
+             */
+            made_by: "ai" | "rule_based";
+            /** Markdown */
+            markdown: string;
+            /** Node Code */
+            node_code: string;
+            /** Notice */
+            notice: string;
+            /** Paper */
+            paper: string;
+            /** Pyqs */
+            pyqs: components["schemas"]["PyqRef"][];
+            /** Text */
+            text: string;
+            /** Unit */
+            unit: string;
+        };
+        /** LessonRequest */
+        LessonRequest: {
+            /** Node Code */
+            node_code: string;
+            /**
+             * Refresh
+             * @default false
+             */
+            refresh?: boolean;
+        };
+        /** LevelsOut */
+        LevelsOut: {
+            /** Alpha */
+            alpha: number;
+            /** Evidence Count */
+            evidence_count: number;
+            /** Papers */
+            papers: components["schemas"]["PaperLevel"][];
+            /** Thresholds */
+            thresholds: {
+                [key: string]: number;
+            };
         };
         /** LoginIn */
         LoginIn: {
@@ -5377,6 +5759,15 @@ export interface components {
             pe_percentile: string | null;
             /** Yield Gap */
             yield_gap: string | null;
+        };
+        /** MasteryChange */
+        MasteryChange: {
+            /** After */
+            after: number | null;
+            /** Before */
+            before: number | null;
+            /** Code */
+            code: string;
         };
         /** MatrixCell */
         MatrixCell: {
@@ -5712,6 +6103,50 @@ export interface components {
             /** Message */
             message: string;
             note: components["schemas"]["ItemOut"];
+        };
+        /** NextAction */
+        NextAction: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "revise" | "fix_mistake" | "placement" | "learn" | "practice";
+            /** Code */
+            code: string;
+            /** Mastery */
+            mastery: number | null;
+            /** Paper */
+            paper: string;
+            /** Reasons */
+            reasons: string[];
+            /** Score */
+            score: number;
+            /** Text */
+            text: string;
+            /** Unit */
+            unit: string;
+            /** Unit Key */
+            unit_key: string;
+        };
+        /** NextOut */
+        NextOut: {
+            /** Actions */
+            actions: components["schemas"]["NextAction"][];
+            /** Daily Habit */
+            daily_habit: string;
+            /** Days To Prelims */
+            days_to_prelims: number | null;
+            /** Phase Key */
+            phase_key: string;
+            /** Phase Name */
+            phase_name: string;
+            /** Phase Note */
+            phase_note: string;
+            /**
+             * Today
+             * Format: date
+             */
+            today: string;
         };
         /** NgoAssignIn */
         NgoAssignIn: {
@@ -6180,6 +6615,17 @@ export interface components {
             /** Volunteers */
             volunteers: number;
         };
+        /** NodeMasteryOut */
+        NodeMasteryOut: {
+            /** Code */
+            code: string;
+            /** Evidence N */
+            evidence_n: number;
+            /** Mastery */
+            mastery: number | null;
+            /** Text */
+            text: string;
+        };
         /** NodeOut */
         NodeOut: {
             /** Code */
@@ -6279,6 +6725,24 @@ export interface components {
             /** Units */
             units: components["schemas"]["UnitOut"][];
         };
+        /** PaperLevel */
+        PaperLevel: {
+            /** Assessed */
+            assessed: number;
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "beginner" | "intermediate" | "advanced";
+            /** Mean */
+            mean: number;
+            /** Node Count */
+            node_count: number;
+            /** Paper */
+            paper: string;
+            /** Units */
+            units: components["schemas"]["UnitLevel"][];
+        };
         /** PaperTrend */
         PaperTrend: {
             /** Avg Percent */
@@ -6330,6 +6794,16 @@ export interface components {
             responses: number;
             /** Total */
             total: number;
+        };
+        /** PlacementRequest */
+        PlacementRequest: {
+            /**
+             * Paper
+             * @enum {string}
+             */
+            paper: "Prelims_GS" | "CSAT" | "Essay" | "GS1" | "GS2" | "GS3" | "GS4" | "SOC1" | "SOC2";
+            /** Unit */
+            unit: string;
         };
         /** PortfolioOut */
         PortfolioOut: {
@@ -6406,15 +6880,6 @@ export interface components {
             notice: string | null;
             /** Question */
             question: string;
-        };
-        /** PracticeRequest */
-        PracticeRequest: {
-            /** Answer */
-            answer?: string | null;
-            /** Question */
-            question?: string | null;
-            /** Role */
-            role: string;
         };
         /** ProgressGoalCheckinIn */
         ProgressGoalCheckinIn: {
@@ -6561,6 +7026,51 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /** PyqRef */
+        PyqRef: {
+            /** Id */
+            id: number;
+            /** Marks */
+            marks: number;
+            /** Paper */
+            paper: string;
+            /** Title */
+            title: string;
+            /** Year */
+            year: number;
+        };
+        /** QuestionOut */
+        QuestionOut: {
+            /** Index */
+            index: number;
+            /** Marks */
+            marks: number | null;
+            /** Node Code */
+            node_code: string;
+            /** Options */
+            options: string[];
+            /** Question */
+            question: string;
+            /** Word Limit */
+            word_limit: number | null;
+        };
+        /** QuestionResult */
+        QuestionResult: {
+            /** Answer Index */
+            answer_index: number | null;
+            /** Chosen */
+            chosen: number | null;
+            /** Correct */
+            correct: boolean | null;
+            /** Explanation */
+            explanation: string;
+            /** Index */
+            index: number;
+            /** Node Code */
+            node_code: string;
+            /** Trap */
+            trap: string;
+        };
         /** RadarBlip */
         RadarBlip: {
             /** Days Since Review */
@@ -6706,6 +7216,22 @@ export interface components {
             refreshed: boolean;
             /** Updated */
             updated: string[];
+        };
+        /** ReindexOut */
+        ReindexOut: {
+            /** Added */
+            added: number;
+            /** Embed Failed */
+            embed_failed: number;
+            /** Embedded */
+            embedded: number;
+            /** Embedding Error */
+            embedding_error: string | null;
+            /** Removed */
+            removed: number;
+            status: components["schemas"]["KnowledgeStatus"];
+            /** Unchanged */
+            unchanged: number;
         };
         /** RememberIn */
         RememberIn: {
@@ -6878,6 +7404,39 @@ export interface components {
             total: number;
             /** Updated */
             updated: number;
+        };
+        /** SessionOut */
+        SessionOut: {
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "mcq" | "short";
+            /** Id */
+            id: number;
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "beginner" | "intermediate" | "advanced";
+            /**
+             * Made By
+             * @enum {string}
+             */
+            made_by: "ai" | "rule_based";
+            /** Notice */
+            notice: string;
+            /** Paper */
+            paper: string;
+            /**
+             * Purpose
+             * @enum {string}
+             */
+            purpose: "placement" | "practice";
+            /** Questions */
+            questions: components["schemas"]["QuestionOut"][];
+            /** Unit */
+            unit: string;
         };
         /** SessionsRevokedOut */
         SessionsRevokedOut: {
@@ -7109,6 +7668,30 @@ export interface components {
             percent: number;
             /** Score Est */
             score_est: number;
+        };
+        /** UnitLevel */
+        UnitLevel: {
+            /** Assessed */
+            assessed: number;
+            /** Key */
+            key: string;
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "beginner" | "intermediate" | "advanced";
+            /** Mean */
+            mean: number;
+            /** Next Threshold */
+            next_threshold: number | null;
+            /** Node Count */
+            node_count: number;
+            /** Nodes */
+            nodes: components["schemas"]["NodeMasteryOut"][];
+            /** Section */
+            section: string;
+            /** Unit */
+            unit: string;
         };
         /** UnitOut */
         UnitOut: {
@@ -8035,7 +8618,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["PracticeRequest"];
+                "application/json": components["schemas"]["app__depts__career__schemas__PracticeRequest"];
             };
         };
         responses: {
@@ -11069,7 +11652,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["GradeRequest"];
+                "application/json": components["schemas"]["app__depts__languages__schemas__GradeRequest"];
             };
         };
         responses: {
@@ -13220,6 +13803,288 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ask_api_d_upsc_mentor_ask_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AskOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    knowledge_status_api_d_upsc_mentor_knowledge_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KnowledgeStatus"];
+                };
+            };
+        };
+    };
+    reindex_api_d_upsc_mentor_knowledge_reindex_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReindexOut"];
+                };
+            };
+        };
+    };
+    lesson_api_d_upsc_mentor_lesson_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    levels_api_d_upsc_mentor_levels_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LevelsOut"];
+                };
+            };
+        };
+    };
+    next_steps_api_d_upsc_mentor_next_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NextOut"];
+                };
+            };
+        };
+    };
+    placement_api_d_upsc_mentor_placement_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlacementRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    grade_placement_api_d_upsc_mentor_placement__item_id__grade_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__depts__upsc__mentor_schemas__GradeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GradeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    practice_api_d_upsc_mentor_practice_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__depts__upsc__mentor_schemas__PracticeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    grade_practice_api_d_upsc_mentor_practice__item_id__grade_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__depts__upsc__mentor_schemas__GradeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GradeOut"];
                 };
             };
             /** @description Validation Error */

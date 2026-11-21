@@ -187,7 +187,7 @@ def _user_tables() -> set[str]:
 
 def test_every_user_data_table_is_exported() -> None:
     tables = _user_tables()
-    assert len(tables) == 16  # every table except departments and login_attempts
+    assert len(tables) == 17  # every table except departments and login_attempts
     assert tables <= set(EXPORTED_TABLES), tables - set(EXPORTED_TABLES)
 
 
@@ -280,6 +280,7 @@ def test_delete_everything(client: TestClient, db: Session, owner: User, strange
         "research_reports": 1,
         "research_sources": 1,
         "department_items": 1,
+        "knowledge_chunks": 0,
         "pending_approvals": 1,
         "past_approvals_erased": 2,  # the finished one and the just-cancelled one
     }

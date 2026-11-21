@@ -3,7 +3,7 @@
 route -> save user message -> recall memories -> build context -> AI -> save reply.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal
 
 from sqlalchemy import select
@@ -15,6 +15,8 @@ from app.brain.context import build_context
 from app.brain.csat import verified_csat_context
 from app.brain.memory import relevant_memories
 from app.brain.routing import Route, RoutingMethod, route
+from app.depts.upsc import knowledge
+from app.knowledge.store import Hit
 from app.models import Conversation, Department, Memory, Message, User
 from app.research.engine import gather_sources
 from app.research.sources import Source
@@ -45,6 +47,7 @@ class ChatResult:
     user_message: Message
     assistant_message: Message
     research_sources: int = 0  # sources found when "Research this" was on
+    knowledge_hits: list[Hit] = field(default_factory=list)  # UPSC knowledge base, [K1]...
 
 
 def chat(
@@ -92,6 +95,14 @@ def chat(
     # locks or connections are held while waiting and the question survives a timeout.
     session.commit()
 
+    # UPSC mentor: ground the answer in the owner's knowledge base (memories only when shared).
+    knowledge_hits: list[Hit] = []
+    if department.id == "upsc":
+        knowledge_hits = knowledge.retrieve(session, user, message, knowledge.CHAT_TOP_K).hits
+        session.commit()  # retrieval read the DB; end that transaction before the AI call
+        if knowledge_hits:
+            context.insert(1, _knowledge_note(knowledge_hits))
+
     # Diagram 02 "Research required?": answer from fresh sources and cite them.
     sources = (
         gather_sources(message[:MAX_RESEARCH_QUERY], RESEARCH_LIMIT).sources if research else []
@@ -129,7 +140,15 @@ def chat(
         user_message=user_message,
         assistant_message=assistant_message,
         research_sources=len(sources),
+        knowledge_hits=knowledge_hits,
     )
+
+
+def _knowledge_note(hits: list[Hit]) -> ChatMessage:
+    return {
+        "role": "system",
+        "content": knowledge.KNOWLEDGE_RULES + "\n\n" + knowledge.evidence_block(hits),
+    }
 
 
 def _research_note(sources: list[Source]) -> ChatMessage:
