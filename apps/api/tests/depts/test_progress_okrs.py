@@ -231,7 +231,8 @@ def test_weekly_draft_numbers_and_mock_prompts(
     _daily(db, owner, "task", "done in week", {"priority": "high", "tags": []}, status="done",
            due_at=week)  # fmt: skip
     _daily(db, owner, "task", "open in week", {"priority": "low", "tags": []}, due_at=week)
-    _daily(db, owner, "task", "big3", {"priority": "low", "tags": ["Big3"]}, status="done")
+    _daily(db, owner, "task", "big3", {"priority": "low", "tags": ["Big3"]}, status="done",
+           created_at=week)  # fmt: skip
     _daily(db, owner, "task", "last week", {"priority": "low", "tags": []},
            due_at=datetime(2026, 11, 10, tzinfo=UTC))  # fmt: skip
     _daily(db, owner, "habit", "run", {"target_per_week": 3,
