@@ -19,6 +19,7 @@ const RECALL = [
 ] as const;
 
 export const SUB_PAGES = [
+  ["/upsc/mentor", "Mentor: next steps & lessons"],
   ["/upsc/syllabus", "Syllabus map & PYQs"],
   ["/upsc/answers", "Answer-writing lab"],
   ["/upsc/mocks", "Mocks & mistakes"],

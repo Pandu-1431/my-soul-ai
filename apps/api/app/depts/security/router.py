@@ -22,6 +22,7 @@ from app.models import (
     ClaimSource,
     Conversation,
     DepartmentItem,
+    KnowledgeChunk,
     Memory,
     Message,
     ReportSource,
@@ -58,6 +59,7 @@ EXPORTED_TABLES: dict[str, str] = {
     "research_claims": "research.claims",
     "claim_sources": "research.claims[].sources",
     "department_items": "department_items",
+    "knowledge_chunks": "knowledge_chunks",
     "approvals": "approvals",
     "audit_log": "audit_log",
 }
@@ -224,6 +226,11 @@ def build_export(session: Session, user: User) -> dict[str, Any]:
             _row(i)
             for i in rows(DepartmentItem, DepartmentItem.user_id == uid, order=DepartmentItem.id)
         ],
+        # The knowledge base is rebuilt from the records above; vectors are left out.
+        "knowledge_chunks": [
+            _row(k, frozenset({"embedding"}))
+            for k in rows(KnowledgeChunk, KnowledgeChunk.user_id == uid, order=KnowledgeChunk.id)
+        ],
         "approvals": [_row(a) for a in rows(Approval, Approval.user_id == uid, order=Approval.id)],
         "audit_log": [_row(e) for e in rows(AuditLog, AuditLog.user_id == uid, order=AuditLog.id)],
         "tables": EXPORTED_TABLES,
@@ -287,6 +294,7 @@ def delete_everything(session: Session, user: User) -> dict[str, int]:
         "research_reports": _delete(session, ResearchReport, ResearchReport.user_id == uid),
         "research_sources": _delete(session, ResearchSource, ResearchSource.user_id == uid),
         "department_items": _delete(session, DepartmentItem, DepartmentItem.user_id == uid),
+        "knowledge_chunks": _delete(session, KnowledgeChunk, KnowledgeChunk.user_id == uid),
     }
     # Pending approvals are referenced by audit entries that can never be deleted, so they
     # are cancelled instead: marked rejected and their payload (the personal part) erased.

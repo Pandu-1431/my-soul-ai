@@ -196,6 +196,73 @@
     "title": "ApproveIn",
     "type": "object"
    },
+   "AskOut": {
+    "properties": {
+     "answer": {
+      "title": "Answer",
+      "type": "string"
+     },
+     "citations": {
+      "items": {
+       "$ref": "#/components/schemas/Citation"
+      },
+      "title": "Citations",
+      "type": "array"
+     },
+     "made_by": {
+      "enum": [
+       "ai",
+       "rule_based"
+      ],
+      "title": "Made By",
+      "type": "string"
+     },
+     "notice": {
+      "title": "Notice",
+      "type": "string"
+     },
+     "question": {
+      "title": "Question",
+      "type": "string"
+     },
+     "retrieval": {
+      "enum": [
+       "vector",
+       "keyword",
+       "hybrid",
+       "none"
+      ],
+      "title": "Retrieval",
+      "type": "string"
+     }
+    },
+    "required": [
+     "question",
+     "answer",
+     "made_by",
+     "notice",
+     "retrieval",
+     "citations"
+    ],
+    "title": "AskOut",
+    "type": "object"
+   },
+   "AskRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "question": {
+      "maxLength": 2000,
+      "minLength": 3,
+      "title": "Question",
+      "type": "string"
+     }
+    },
+    "required": [
+     "question"
+    ],
+    "title": "AskRequest",
+    "type": "object"
+   },
    "AtRisk": {
     "properties": {
      "due_at": {
@@ -884,6 +951,39 @@
     "title": "CategoryMinutes",
     "type": "object"
    },
+   "ChatKnowledgeSource": {
+    "properties": {
+     "ref": {
+      "title": "Ref",
+      "type": "string"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     },
+     "source_kind": {
+      "title": "Source Kind",
+      "type": "string"
+     },
+     "source_ref": {
+      "title": "Source Ref",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ref",
+     "source_kind",
+     "source_ref",
+     "title",
+     "score"
+    ],
+    "title": "ChatKnowledgeSource",
+    "type": "object"
+   },
    "ChatMemoryOut": {
     "properties": {
      "id": {
@@ -970,6 +1070,14 @@
      "department": {
       "$ref": "#/components/schemas/DepartmentOut"
      },
+     "knowledge_sources": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/ChatKnowledgeSource"
+      },
+      "title": "Knowledge Sources",
+      "type": "array"
+     },
      "memories_shared_with_ai": {
       "title": "Memories Shared With Ai",
       "type": "boolean"
@@ -1041,6 +1149,53 @@
      "max_lines"
     ],
     "title": "CheckOut",
+    "type": "object"
+   },
+   "Citation": {
+    "properties": {
+     "excerpt": {
+      "title": "Excerpt",
+      "type": "string"
+     },
+     "method": {
+      "enum": [
+       "vector",
+       "keyword"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "ref": {
+      "title": "Ref",
+      "type": "string"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     },
+     "source_kind": {
+      "title": "Source Kind",
+      "type": "string"
+     },
+     "source_ref": {
+      "title": "Source Ref",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ref",
+     "source_kind",
+     "source_ref",
+     "title",
+     "excerpt",
+     "score",
+     "method"
+    ],
+    "title": "Citation",
     "type": "object"
    },
    "Consistency": {
@@ -4346,20 +4501,92 @@
     "title": "GenerateOut",
     "type": "object"
    },
-   "GradeRequest": {
-    "additionalProperties": false,
+   "GradeOut": {
     "properties": {
-     "quality": {
-      "maximum": 5.0,
-      "minimum": 0.0,
-      "title": "Quality",
+     "feedback": {
+      "title": "Feedback",
+      "type": "string"
+     },
+     "made_by": {
+      "enum": [
+       "ai",
+       "rule_based"
+      ],
+      "title": "Made By",
+      "type": "string"
+     },
+     "mastery": {
+      "items": {
+       "$ref": "#/components/schemas/MasteryChange"
+      },
+      "title": "Mastery",
+      "type": "array"
+     },
+     "notice": {
+      "title": "Notice",
+      "type": "string"
+     },
+     "promoted": {
+      "title": "Promoted",
+      "type": "boolean"
+     },
+     "results": {
+      "items": {
+       "$ref": "#/components/schemas/QuestionResult"
+      },
+      "title": "Results",
+      "type": "array"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     },
+     "session_id": {
+      "title": "Session Id",
       "type": "integer"
+     },
+     "unit_level_after": {
+      "enum": [
+       "beginner",
+       "intermediate",
+       "advanced"
+      ],
+      "title": "Unit Level After",
+      "type": "string"
+     },
+     "unit_level_before": {
+      "enum": [
+       "beginner",
+       "intermediate",
+       "advanced"
+      ],
+      "title": "Unit Level Before",
+      "type": "string"
+     },
+     "unit_mean_after": {
+      "title": "Unit Mean After",
+      "type": "number"
+     },
+     "unit_mean_before": {
+      "title": "Unit Mean Before",
+      "type": "number"
      }
     },
     "required": [
-     "quality"
+     "session_id",
+     "score",
+     "made_by",
+     "notice",
+     "feedback",
+     "results",
+     "mastery",
+     "unit_level_before",
+     "unit_level_after",
+     "unit_mean_before",
+     "unit_mean_after",
+     "promoted"
     ],
-    "title": "GradeRequest",
+    "title": "GradeOut",
     "type": "object"
    },
    "HTTPValidationError": {
@@ -4885,6 +5112,69 @@
     "title": "ItemUpdate",
     "type": "object"
    },
+   "KnowledgeStatus": {
+    "properties": {
+     "by_kind": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "By Kind",
+      "type": "object"
+     },
+     "chunks": {
+      "title": "Chunks",
+      "type": "integer"
+     },
+     "embedded": {
+      "title": "Embedded",
+      "type": "integer"
+     },
+     "embedding_label": {
+      "title": "Embedding Label",
+      "type": "string"
+     },
+     "embedding_model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Embedding Model"
+     },
+     "memories_included": {
+      "title": "Memories Included",
+      "type": "boolean"
+     },
+     "notice": {
+      "title": "Notice",
+      "type": "string"
+     },
+     "pending_add": {
+      "title": "Pending Add",
+      "type": "integer"
+     },
+     "pending_remove": {
+      "title": "Pending Remove",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "chunks",
+     "embedded",
+     "by_kind",
+     "embedding_model",
+     "embedding_label",
+     "pending_add",
+     "pending_remove",
+     "memories_included",
+     "notice"
+    ],
+    "title": "KnowledgeStatus",
+    "type": "object"
+   },
    "Kpis": {
     "additionalProperties": false,
     "properties": {
@@ -5141,6 +5431,137 @@
      "writing"
     ],
     "title": "LanguageStats",
+    "type": "object"
+   },
+   "LessonOut": {
+    "properties": {
+     "cached": {
+      "title": "Cached",
+      "type": "boolean"
+     },
+     "citations": {
+      "items": {
+       "$ref": "#/components/schemas/Citation"
+      },
+      "title": "Citations",
+      "type": "array"
+     },
+     "level": {
+      "enum": [
+       "beginner",
+       "intermediate",
+       "advanced"
+      ],
+      "title": "Level",
+      "type": "string"
+     },
+     "made_by": {
+      "enum": [
+       "ai",
+       "rule_based"
+      ],
+      "title": "Made By",
+      "type": "string"
+     },
+     "markdown": {
+      "title": "Markdown",
+      "type": "string"
+     },
+     "node_code": {
+      "title": "Node Code",
+      "type": "string"
+     },
+     "notice": {
+      "title": "Notice",
+      "type": "string"
+     },
+     "paper": {
+      "title": "Paper",
+      "type": "string"
+     },
+     "pyqs": {
+      "items": {
+       "$ref": "#/components/schemas/PyqRef"
+      },
+      "title": "Pyqs",
+      "type": "array"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "node_code",
+     "paper",
+     "unit",
+     "text",
+     "level",
+     "made_by",
+     "notice",
+     "markdown",
+     "citations",
+     "pyqs",
+     "cached"
+    ],
+    "title": "LessonOut",
+    "type": "object"
+   },
+   "LessonRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "node_code": {
+      "title": "Node Code",
+      "type": "string"
+     },
+     "refresh": {
+      "default": false,
+      "title": "Refresh",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "node_code"
+    ],
+    "title": "LessonRequest",
+    "type": "object"
+   },
+   "LevelsOut": {
+    "properties": {
+     "alpha": {
+      "title": "Alpha",
+      "type": "number"
+     },
+     "evidence_count": {
+      "title": "Evidence Count",
+      "type": "integer"
+     },
+     "papers": {
+      "items": {
+       "$ref": "#/components/schemas/PaperLevel"
+      },
+      "title": "Papers",
+      "type": "array"
+     },
+     "thresholds": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "title": "Thresholds",
+      "type": "object"
+     }
+    },
+    "required": [
+     "alpha",
+     "thresholds",
+     "evidence_count",
+     "papers"
+    ],
+    "title": "LevelsOut",
     "type": "object"
    },
    "LoginIn": {
@@ -5529,6 +5950,43 @@
      "formulas"
     ],
     "title": "MarketOut",
+    "type": "object"
+   },
+   "MasteryChange": {
+    "properties": {
+     "after": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "After"
+     },
+     "before": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Before"
+     },
+     "code": {
+      "title": "Code",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "before",
+     "after"
+    ],
+    "title": "MasteryChange",
     "type": "object"
    },
    "MatrixCell": {
@@ -6563,6 +7021,130 @@
      "message"
     ],
     "title": "NewsNoteResult",
+    "type": "object"
+   },
+   "NextAction": {
+    "properties": {
+     "action": {
+      "enum": [
+       "revise",
+       "fix_mistake",
+       "placement",
+       "learn",
+       "practice"
+      ],
+      "title": "Action",
+      "type": "string"
+     },
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "mastery": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mastery"
+     },
+     "paper": {
+      "title": "Paper",
+      "type": "string"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     },
+     "unit_key": {
+      "title": "Unit Key",
+      "type": "string"
+     }
+    },
+    "required": [
+     "action",
+     "code",
+     "paper",
+     "unit",
+     "unit_key",
+     "text",
+     "score",
+     "mastery",
+     "reasons"
+    ],
+    "title": "NextAction",
+    "type": "object"
+   },
+   "NextOut": {
+    "properties": {
+     "actions": {
+      "items": {
+       "$ref": "#/components/schemas/NextAction"
+      },
+      "title": "Actions",
+      "type": "array"
+     },
+     "daily_habit": {
+      "title": "Daily Habit",
+      "type": "string"
+     },
+     "days_to_prelims": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Days To Prelims"
+     },
+     "phase_key": {
+      "title": "Phase Key",
+      "type": "string"
+     },
+     "phase_name": {
+      "title": "Phase Name",
+      "type": "string"
+     },
+     "phase_note": {
+      "title": "Phase Note",
+      "type": "string"
+     },
+     "today": {
+      "format": "date",
+      "title": "Today",
+      "type": "string"
+     }
+    },
+    "required": [
+     "today",
+     "phase_key",
+     "phase_name",
+     "phase_note",
+     "days_to_prelims",
+     "actions",
+     "daily_habit"
+    ],
+    "title": "NextOut",
     "type": "object"
    },
    "NgoAssignIn": {
@@ -7953,6 +8535,41 @@
     "title": "NgoVolunteerMetrics",
     "type": "object"
    },
+   "NodeMasteryOut": {
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "evidence_n": {
+      "title": "Evidence N",
+      "type": "integer"
+     },
+     "mastery": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mastery"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "text",
+     "mastery",
+     "evidence_n"
+    ],
+    "title": "NodeMasteryOut",
+    "type": "object"
+   },
    "NodeOut": {
     "properties": {
      "code": {
@@ -8228,6 +8845,52 @@
     "title": "PaperCoverage",
     "type": "object"
    },
+   "PaperLevel": {
+    "properties": {
+     "assessed": {
+      "title": "Assessed",
+      "type": "integer"
+     },
+     "level": {
+      "enum": [
+       "beginner",
+       "intermediate",
+       "advanced"
+      ],
+      "title": "Level",
+      "type": "string"
+     },
+     "mean": {
+      "title": "Mean",
+      "type": "number"
+     },
+     "node_count": {
+      "title": "Node Count",
+      "type": "integer"
+     },
+     "paper": {
+      "title": "Paper",
+      "type": "string"
+     },
+     "units": {
+      "items": {
+       "$ref": "#/components/schemas/UnitLevel"
+      },
+      "title": "Units",
+      "type": "array"
+     }
+    },
+    "required": [
+     "paper",
+     "level",
+     "mean",
+     "assessed",
+     "node_count",
+     "units"
+    ],
+    "title": "PaperLevel",
+    "type": "object"
+   },
    "PaperTrend": {
     "properties": {
      "avg_percent": {
@@ -8389,6 +9052,38 @@
      "response_rate"
     ],
     "title": "Pipeline",
+    "type": "object"
+   },
+   "PlacementRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "paper": {
+      "enum": [
+       "Prelims_GS",
+       "CSAT",
+       "Essay",
+       "GS1",
+       "GS2",
+       "GS3",
+       "GS4",
+       "SOC1",
+       "SOC2"
+      ],
+      "title": "Paper",
+      "type": "string"
+     },
+     "unit": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "paper",
+     "unit"
+    ],
+    "title": "PlacementRequest",
     "type": "object"
    },
    "PortfolioOut": {
@@ -8629,46 +9324,6 @@
      "notice"
     ],
     "title": "PracticeReply",
-    "type": "object"
-   },
-   "PracticeRequest": {
-    "additionalProperties": false,
-    "properties": {
-     "answer": {
-      "anyOf": [
-       {
-        "maxLength": 5000,
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Answer"
-     },
-     "question": {
-      "anyOf": [
-       {
-        "maxLength": 1000,
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Question"
-     },
-     "role": {
-      "maxLength": 200,
-      "minLength": 1,
-      "title": "Role",
-      "type": "string"
-     }
-    },
-    "required": [
-     "role"
-    ],
-    "title": "PracticeRequest",
     "type": "object"
    },
    "ProgressGoalCheckinIn": {
@@ -9085,6 +9740,158 @@
     "title": "ProposedAction",
     "type": "object"
    },
+   "PyqRef": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "marks": {
+      "title": "Marks",
+      "type": "number"
+     },
+     "paper": {
+      "title": "Paper",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "year": {
+      "title": "Year",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "year",
+     "paper",
+     "marks",
+     "title"
+    ],
+    "title": "PyqRef",
+    "type": "object"
+   },
+   "QuestionOut": {
+    "properties": {
+     "index": {
+      "title": "Index",
+      "type": "integer"
+     },
+     "marks": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Marks"
+     },
+     "node_code": {
+      "title": "Node Code",
+      "type": "string"
+     },
+     "options": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Options",
+      "type": "array"
+     },
+     "question": {
+      "title": "Question",
+      "type": "string"
+     },
+     "word_limit": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Word Limit"
+     }
+    },
+    "required": [
+     "index",
+     "node_code",
+     "question",
+     "options",
+     "marks",
+     "word_limit"
+    ],
+    "title": "QuestionOut",
+    "type": "object"
+   },
+   "QuestionResult": {
+    "properties": {
+     "answer_index": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Answer Index"
+     },
+     "chosen": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Chosen"
+     },
+     "correct": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Correct"
+     },
+     "explanation": {
+      "title": "Explanation",
+      "type": "string"
+     },
+     "index": {
+      "title": "Index",
+      "type": "integer"
+     },
+     "node_code": {
+      "title": "Node Code",
+      "type": "string"
+     },
+     "trap": {
+      "title": "Trap",
+      "type": "string"
+     }
+    },
+    "required": [
+     "index",
+     "node_code",
+     "correct",
+     "chosen",
+     "answer_index",
+     "explanation",
+     "trap"
+    ],
+    "title": "QuestionResult",
+    "type": "object"
+   },
    "RadarBlip": {
     "properties": {
      "days_since_review": {
@@ -9449,6 +10256,55 @@
      "as_of"
     ],
     "title": "RefreshOut",
+    "type": "object"
+   },
+   "ReindexOut": {
+    "properties": {
+     "added": {
+      "title": "Added",
+      "type": "integer"
+     },
+     "embed_failed": {
+      "title": "Embed Failed",
+      "type": "integer"
+     },
+     "embedded": {
+      "title": "Embedded",
+      "type": "integer"
+     },
+     "embedding_error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Embedding Error"
+     },
+     "removed": {
+      "title": "Removed",
+      "type": "integer"
+     },
+     "status": {
+      "$ref": "#/components/schemas/KnowledgeStatus"
+     },
+     "unchanged": {
+      "title": "Unchanged",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "added",
+     "removed",
+     "unchanged",
+     "embedded",
+     "embed_failed",
+     "embedding_error",
+     "status"
+    ],
+    "title": "ReindexOut",
     "type": "object"
    },
    "RememberIn": {
@@ -9866,6 +10722,79 @@
      "total"
     ],
     "title": "SeedResult",
+    "type": "object"
+   },
+   "SessionOut": {
+    "properties": {
+     "format": {
+      "enum": [
+       "mcq",
+       "short"
+      ],
+      "title": "Format",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "level": {
+      "enum": [
+       "beginner",
+       "intermediate",
+       "advanced"
+      ],
+      "title": "Level",
+      "type": "string"
+     },
+     "made_by": {
+      "enum": [
+       "ai",
+       "rule_based"
+      ],
+      "title": "Made By",
+      "type": "string"
+     },
+     "notice": {
+      "title": "Notice",
+      "type": "string"
+     },
+     "paper": {
+      "title": "Paper",
+      "type": "string"
+     },
+     "purpose": {
+      "enum": [
+       "placement",
+       "practice"
+      ],
+      "title": "Purpose",
+      "type": "string"
+     },
+     "questions": {
+      "items": {
+       "$ref": "#/components/schemas/QuestionOut"
+      },
+      "title": "Questions",
+      "type": "array"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "purpose",
+     "paper",
+     "unit",
+     "format",
+     "level",
+     "made_by",
+     "notice",
+     "questions"
+    ],
+    "title": "SessionOut",
     "type": "object"
    },
    "SessionsRevokedOut": {
@@ -10484,6 +11413,74 @@
      "percent"
     ],
     "title": "TrendPoint",
+    "type": "object"
+   },
+   "UnitLevel": {
+    "properties": {
+     "assessed": {
+      "title": "Assessed",
+      "type": "integer"
+     },
+     "key": {
+      "title": "Key",
+      "type": "string"
+     },
+     "level": {
+      "enum": [
+       "beginner",
+       "intermediate",
+       "advanced"
+      ],
+      "title": "Level",
+      "type": "string"
+     },
+     "mean": {
+      "title": "Mean",
+      "type": "number"
+     },
+     "next_threshold": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Threshold"
+     },
+     "node_count": {
+      "title": "Node Count",
+      "type": "integer"
+     },
+     "nodes": {
+      "items": {
+       "$ref": "#/components/schemas/NodeMasteryOut"
+      },
+      "title": "Nodes",
+      "type": "array"
+     },
+     "section": {
+      "title": "Section",
+      "type": "string"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "key",
+     "section",
+     "unit",
+     "level",
+     "mean",
+     "assessed",
+     "node_count",
+     "next_threshold",
+     "nodes"
+    ],
+    "title": "UnitLevel",
     "type": "object"
    },
    "UnitOut": {
@@ -12010,6 +13007,132 @@
     ],
     "title": "XirrOut",
     "type": "object"
+   },
+   "app__depts__career__schemas__PracticeRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "answer": {
+      "anyOf": [
+       {
+        "maxLength": 5000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Answer"
+     },
+     "question": {
+      "anyOf": [
+       {
+        "maxLength": 1000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Question"
+     },
+     "role": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Role",
+      "type": "string"
+     }
+    },
+    "required": [
+     "role"
+    ],
+    "title": "PracticeRequest",
+    "type": "object"
+   },
+   "app__depts__languages__schemas__GradeRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "quality": {
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Quality",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "quality"
+    ],
+    "title": "GradeRequest",
+    "type": "object"
+   },
+   "app__depts__upsc__mentor_schemas__GradeRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "answer_text": {
+      "anyOf": [
+       {
+        "maxLength": 20000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Answer Text"
+     },
+     "choices": {
+      "anyOf": [
+       {
+        "items": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "maxItems": 10,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Choices"
+     }
+    },
+    "title": "GradeRequest",
+    "type": "object"
+   },
+   "app__depts__upsc__mentor_schemas__PracticeRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "format": {
+      "anyOf": [
+       {
+        "enum": [
+         "mcq",
+         "short"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Format"
+     },
+     "node_code": {
+      "title": "Node Code",
+      "type": "string"
+     }
+    },
+    "required": [
+     "node_code"
+    ],
+    "title": "PracticeRequest",
+    "type": "object"
    }
   }
  },
@@ -12534,7 +13657,7 @@
      "content": {
       "application/json": {
        "schema": {
-        "$ref": "#/components/schemas/PracticeRequest"
+        "$ref": "#/components/schemas/app__depts__career__schemas__PracticeRequest"
        }
       }
      },
@@ -16855,7 +17978,7 @@
      "content": {
       "application/json": {
        "schema": {
-        "$ref": "#/components/schemas/GradeRequest"
+        "$ref": "#/components/schemas/app__depts__languages__schemas__GradeRequest"
        }
       }
      },
@@ -20011,6 +21134,362 @@
      }
     },
     "summary": "Upsc Update Item",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/mentor/ask": {
+   "post": {
+    "operationId": "ask_api_d_upsc_mentor_ask_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AskRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AskOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ask",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/mentor/knowledge": {
+   "get": {
+    "operationId": "knowledge_status_api_d_upsc_mentor_knowledge_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/KnowledgeStatus"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Knowledge Status",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/mentor/knowledge/reindex": {
+   "post": {
+    "description": "Bring the knowledge base up to date (only new or changed sources; safe to repeat).",
+    "operationId": "reindex_api_d_upsc_mentor_knowledge_reindex_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReindexOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Reindex",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/mentor/lesson": {
+   "post": {
+    "operationId": "lesson_api_d_upsc_mentor_lesson_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LessonRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LessonOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Lesson",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/mentor/levels": {
+   "get": {
+    "operationId": "levels_api_d_upsc_mentor_levels_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LevelsOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Levels",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/mentor/next": {
+   "get": {
+    "description": "Today's top 5 actions, deterministic, each with the reasons behind it.",
+    "operationId": "next_steps_api_d_upsc_mentor_next_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NextOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Next Steps",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/mentor/placement": {
+   "post": {
+    "description": "A short placement check (up to 5 MCQs) for one unit.",
+    "operationId": "placement_api_d_upsc_mentor_placement_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlacementRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Placement",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/mentor/placement/{item_id}/grade": {
+   "post": {
+    "operationId": "grade_placement_api_d_upsc_mentor_placement__item_id__grade_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/app__depts__upsc__mentor_schemas__GradeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GradeOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Grade Placement",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/mentor/practice": {
+   "post": {
+    "description": "Practice on one node at the learner's level: MCQs (Prelims papers) or a short answer.",
+    "operationId": "practice_api_d_upsc_mentor_practice_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/app__depts__upsc__mentor_schemas__PracticeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Practice",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/mentor/practice/{item_id}/grade": {
+   "post": {
+    "operationId": "grade_practice_api_d_upsc_mentor_practice__item_id__grade_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/app__depts__upsc__mentor_schemas__GradeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GradeOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Grade Practice",
     "tags": [
      "upsc"
     ]

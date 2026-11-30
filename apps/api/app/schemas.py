@@ -134,6 +134,14 @@ class ChatMemoryOut(Out):
     importance: int
 
 
+class ChatKnowledgeSource(BaseModel):
+    ref: str  # K1, K2... as cited in the reply
+    source_kind: str
+    source_ref: str
+    title: str
+    score: float
+
+
 class ChatResponse(BaseModel):
     conversation_id: int
     department: DepartmentOut
@@ -145,6 +153,7 @@ class ChatResponse(BaseModel):
     user_message: MessageOut
     assistant_message: MessageOut
     research_sources: int = 0
+    knowledge_sources: list[ChatKnowledgeSource] = []
 
 
 class UserSettings(BaseModel):

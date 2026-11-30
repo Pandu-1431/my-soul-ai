@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     # Free OpenRouter fallback when Gemini is temporarily unavailable; off by default.
     ai_enable_fallback: bool = False
     ai_openrouter_key: SecretStr = SecretStr("")
+    # Knowledge-base embeddings (Gemini provider only; free tier, same key as above).
+    ai_embedding_model: str = "gemini-embedding-001"
 
     @field_validator("ai_provider", mode="before")
     @classmethod

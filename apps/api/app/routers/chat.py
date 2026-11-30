@@ -2,7 +2,14 @@ from fastapi import APIRouter, HTTPException
 
 from app.brain.chat import ChatError, chat
 from app.deps import CurrentUser, DbSession
-from app.schemas import ChatMemoryOut, ChatRequest, ChatResponse, DepartmentOut, MessageOut
+from app.schemas import (
+    ChatKnowledgeSource,
+    ChatMemoryOut,
+    ChatRequest,
+    ChatResponse,
+    DepartmentOut,
+    MessageOut,
+)
 
 router = APIRouter(prefix="/api/chat", tags=["chat"])
 
@@ -26,4 +33,14 @@ def post_chat(body: ChatRequest, session: DbSession, user: CurrentUser) -> ChatR
         user_message=MessageOut.model_validate(result.user_message),
         assistant_message=MessageOut.model_validate(result.assistant_message),
         research_sources=result.research_sources,
+        knowledge_sources=[
+            ChatKnowledgeSource(
+                ref=f"K{i}",
+                source_kind=h.chunk.source_kind,
+                source_ref=h.chunk.source_ref,
+                title=h.chunk.title,
+                score=h.score,
+            )
+            for i, h in enumerate(result.knowledge_hits, 1)
+        ],
     )
