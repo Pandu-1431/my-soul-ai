@@ -14,12 +14,15 @@ import {
   filterCounts,
   filterGroups,
   GS_PAPERS,
+  MAX_FEEDS,
   NEWS_FEEDS,
   type NewsFeedId,
   type PaperFilter,
   publishedLabel,
   safeUrl,
+  toggleFeed,
 } from "./news";
+import { MonthlyTab, NotesTab } from "./notes";
 
 type Article = Schemas["ItemOut"];
 type Digest = Schemas["NewsDigestOut"];
@@ -42,7 +45,7 @@ function FetchPanel({ onFetched }: { onFetched: () => void }) {
   const [error, setError] = useState("");
 
   function toggle(id: NewsFeedId) {
-    setChosen((current) => (current.includes(id) ? current.filter((f) => f !== id) : [...current, id]));
+    setChosen((current) => toggleFeed(current, id));
   }
 
   async function run() {
@@ -67,7 +70,12 @@ function FetchPanel({ onFetched }: { onFetched: () => void }) {
           <legend className="sr-only">Feeds</legend>
           {NEWS_FEEDS.map((feed) => (
             <label key={feed.id} className="flex items-center gap-2">
-              <input type="checkbox" checked={chosen.includes(feed.id)} onChange={() => toggle(feed.id)} />
+              <input
+                type="checkbox"
+                checked={chosen.includes(feed.id)}
+                disabled={!chosen.includes(feed.id) && chosen.length >= MAX_FEEDS}
+                onChange={() => toggle(feed.id)}
+              />
               {feed.label}
             </label>
           ))}
@@ -87,7 +95,8 @@ function FetchPanel({ onFetched }: { onFetched: () => void }) {
         )}
         <ErrorText>{error}</ErrorText>
         <p className="text-xs text-muted">
-          Free public RSS feeds. Articles are saved once; fetching again only adds new ones.
+          Free public RSS feeds (up to {MAX_FEEDS} at a time). Articles are saved once; fetching again only adds
+          new ones. Newspaper feeds give the headline and a short description only.
         </p>
       </div>
     </Card>
@@ -101,6 +110,22 @@ function ArticleCard({ article, onChanged }: { article: Article; onChanged: (a: 
   const [error, setError] = useState("");
   const link = safeUrl(data.url);
   const when = publishedLabel(data.published_at);
+
+  async function makeNote() {
+    setBusy(true);
+    setError("");
+    setNote("");
+    try {
+      const result = await unwrap(
+        api.POST("/api/d/newspaper/articles/{item_id}/to-note", { params: { path: { item_id: article.id } } }),
+      );
+      setNote(result.created ? `${result.message} See the Notes tab.` : result.message);
+    } catch (err) {
+      setError(errorText(err, "Could not make a note"));
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function analyse() {
     setBusy(true);
@@ -168,9 +193,12 @@ function ArticleCard({ article, onChanged }: { article: Article; onChanged: (a: 
       )}
       {note && <p className="text-xs text-warning">{note}</p>}
       <ErrorText>{error}</ErrorText>
-      <div>
+      <div className="flex flex-wrap gap-2">
         <Button variant="ghost" onClick={analyse} disabled={busy}>
-          {busy ? "Analysing…" : data.analysis_status === "done" ? "Analyse again" : "Analyse"}
+          {busy ? "Working…" : data.analysis_status === "done" ? "Analyse again" : "Analyse"}
+        </Button>
+        <Button variant="ghost" onClick={makeNote} disabled={busy}>
+          Make note
         </Button>
       </div>
     </li>
@@ -223,7 +251,51 @@ function DigestView({ digest, onChanged }: { digest: Digest; onChanged: (a: Arti
   );
 }
 
+type Tab = "digest" | "notes" | "monthly";
+const TABS: { id: Tab; label: string }[] = [
+  { id: "digest", label: "Digest" },
+  { id: "notes", label: "Notes" },
+  { id: "monthly", label: "Monthly" },
+];
+
 export default function NewspaperPage() {
+  const [tab, setTab] = useState<Tab>("digest");
+  return (
+    <>
+      <PageHeader
+        title="Newspaper & Current Affairs"
+        subtitle="Daily news digest, syllabus-tagged notes and a monthly compilation for UPSC."
+      />
+      <div className="px-4 pb-4 md:px-8">
+        <div className="flex gap-2" role="tablist" aria-label="Newspaper views">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.id}
+              onClick={() => setTab(t.id)}
+              className={cx(
+                "rounded-lg border px-3 py-1.5 text-sm font-medium",
+                tab === t.id ? "border-accent bg-accent-soft text-accent" : "border-border text-muted hover:text-foreground",
+              )}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      {tab === "digest" && <DigestTab />}
+      {tab !== "digest" && (
+        <div className="flex min-w-0 flex-col gap-4 px-4 pb-8 md:px-8">
+          {tab === "notes" ? <NotesTab /> : <MonthlyTab />}
+        </div>
+      )}
+    </>
+  );
+}
+
+function DigestTab() {
   const [day, setDay] = useState("");
   const digest = useApi(
     () => unwrap(api.GET("/api/d/newspaper/digest", { params: { query: day ? { date: day } : {} } })),
@@ -239,10 +311,6 @@ export default function NewspaperPage() {
 
   return (
     <>
-      <PageHeader
-        title="Newspaper & Current Affairs"
-        subtitle="Daily PIB and The Hindu digest, mapped to the UPSC syllabus."
-      />
       <div className="grid gap-4 px-4 pb-8 md:px-8 lg:grid-cols-[1fr_20rem]">
         <div className="flex min-w-0 flex-col gap-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -274,6 +342,10 @@ export default function NewspaperPage() {
               Analyse asks the AI for a summary, GS paper mapping, one probable UPSC question and key terms.
               With the mock AI nothing is invented: fields stay empty and the article is marked &quot;AI
               needed&quot;.
+            </p>
+            <p className="mt-2 text-sm text-muted">
+              Make note files the article as a short note tagged to GS papers and syllabus nodes. Without AI
+              it uses the first three sentences and keyword matching.
             </p>
           </Card>
         </div>

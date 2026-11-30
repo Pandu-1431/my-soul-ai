@@ -49,6 +49,8 @@ def test_watch_and_note_crud(client: TestClient) -> None:
         "name": "Infosys",
         "thesis": "Services",
         "risks": "FX",
+        "scheme_code": None,
+        "isin": None,
     }
     note = client.post(
         f"{BASE}/items",

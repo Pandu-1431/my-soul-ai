@@ -19,7 +19,7 @@ export function toScaled(value: string | number, places: number): bigint | null 
 }
 
 /** Divide non-negative `value` by 10^digits, rounding half-up. */
-function roundDown(value: bigint, digits: number): bigint {
+export function roundDown(value: bigint, digits: number): bigint {
   const divisor = TEN ** BigInt(digits);
   return (value * BigInt(2) + divisor) / (divisor * BigInt(2));
 }

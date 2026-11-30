@@ -83,11 +83,12 @@ def test_volunteer_crud(client: TestClient) -> None:
         skills=[" First aid ", "Driving", "first AID"],
         available_weekends=True,
     )
-    assert item["data"] == {
+    assert {k: v for k, v in item["data"].items() if v is not None} == {
         "name": "Asha",
         "phone": "+91 98765 43210",
         "skills": ["First aid", "Driving"],
         "available_weekends": True,
+        "stage": "active",
     }
     path = f"{BASE}/items/{item['id']}"
     edited = client.patch(path, json={"data": {"available_weekends": False}}).json()
@@ -307,14 +308,18 @@ def test_impact_hand_worked(client: TestClient) -> None:
 
 def test_impact_empty(client: TestClient) -> None:
     impact = client.get(f"{BASE}/impact").json()
+    results = impact.pop("results")
     assert impact == {
         "events_held": 0,
         "volunteer_hours": "0.00",
+        "attended_hours": "0.00",
         "held_by_type": {},
         "volunteers": 0,
         "upcoming_events": 0,
         "upcoming_with_shortfall": [],
     }
+    assert results["events_with_outputs"] == 0
+    assert all(v is None for k, v in results.items() if k != "events_with_outputs")
 
 
 @pytest.mark.parametrize(

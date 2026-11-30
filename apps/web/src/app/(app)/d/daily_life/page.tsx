@@ -8,6 +8,7 @@ import { ApiError } from "@/lib/api";
 import { deptApi, type DeptItem } from "@/lib/dept";
 import { useApi } from "@/lib/use-api";
 
+import { AuditCard, BlocksCard } from "./blocks-panel";
 import {
   type HabitData,
   type HabitStreak,
@@ -440,10 +441,12 @@ export default function DailyLifePage() {
         <div className="flex min-w-0 flex-col gap-4">
           <TodayPanel today={today} />
           <PlanCard />
+          <BlocksCard />
           {items.error && <ErrorText>{items.error}</ErrorText>}
           {items.loading && !items.data ? <Spinner /> : <TasksCard items={tasks} reload={reloadAll} />}
         </div>
         <div className="flex min-w-0 flex-col gap-4">
+          <AuditCard />
           <HabitsCard streaks={streaks} reload={reloadAll} />
           {items.data && <RemindersCard items={reminders} reload={reloadAll} />}
         </div>

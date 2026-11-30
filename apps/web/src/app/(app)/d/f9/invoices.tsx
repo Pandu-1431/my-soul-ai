@@ -6,8 +6,9 @@ import { Button, Card, cx, Empty, ErrorText, Field, Input, inputClass, Spinner }
 import { api, unwrap } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
 
-import { type InvoiceStatus, label, nextInvoiceNumber } from "./board";
-import { inr, invoiceTotals } from "./money";
+import { type InvoiceStatus, label } from "./board";
+import { inr } from "./money";
+import { liveTotals, nextFyInvoiceNumber, resolveSupply, type Supply } from "./pro";
 import {
   badge,
   type ClientItem,
@@ -22,30 +23,44 @@ import {
 
 const EMPTY_LINE: LineData = { description: "", quantity: "1", rate: "" };
 
+const GST_RATES = [0, 5, 12, 18, 28];
+
 function InvoiceEditor({
   clients,
   invoices,
   initial,
   onSaved,
   onCancel,
+  prefix,
+  supplierState,
 }: {
   clients: ClientItem[];
   invoices: InvoiceItem[];
   initial?: InvoiceItem;
+  prefix: string;
+  supplierState: string;
   onSaved: (id: number) => void;
   onCancel: () => void;
 }) {
   const today = indiaToday();
   const [clientId, setClientId] = useState(initial ? String(initial.data.client_id) : "");
   const [number, setNumber] = useState(
-    initial?.data.number ?? nextInvoiceNumber(invoices.map((i) => i.data.number), Number(today.slice(0, 4))),
+    initial?.data.number ?? nextFyInvoiceNumber(prefix, invoices.map((i) => i.data.number), today),
   );
+  const legacy = initial !== undefined && (initial.data.gst_rate ?? null) === null;
+  const [gstRate, setGstRate] = useState<number | null>(legacy ? null : (initial?.data.gst_rate ?? 18));
+  const [supplyChoice, setSupplyChoice] = useState<Supply | "">(initial?.data.supply_type ?? "");
+  const [dueOn, setDueOn] = useState(initial?.data.due_on ?? "");
+  const [currency, setCurrency] = useState(initial?.data.currency ?? "INR");
+  const [fxRate, setFxRate] = useState(initial?.data.fx_rate ?? "");
   const [issuedOn, setIssuedOn] = useState(initial?.data.issued_on ?? today);
   const [tax, setTax] = useState(initial?.data.tax_percent ?? "18");
   const [lines, setLines] = useState<LineData[]>(initial?.data.items.length ? initial.data.items : [{ ...EMPTY_LINE }]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const totals = invoiceTotals(lines, tax);
+  const client = clients.find((c) => String(c.id) === clientId);
+  const supply = resolveSupply(supplyChoice || null, client?.data.country ?? "IN", client?.data.state_code ?? null, supplierState);
+  const totals = liveTotals(lines, tax, gstRate, supply);
 
   function setLine(index: number, change: Partial<LineData>) {
     setLines((current) => current.map((line, i) => (i === index ? { ...line, ...change } : line)));
@@ -59,7 +74,12 @@ function InvoiceEditor({
       client_id: Number(clientId),
       number,
       issued_on: issuedOn,
-      tax_percent: tax,
+      tax_percent: gstRate === null ? tax : "0",
+      gst_rate: gstRate,
+      supply_type: supplyChoice || null,
+      due_on: dueOn || null,
+      currency,
+      fx_rate: currency === "INR" ? null : fxRate || null,
       items: lines.map((l) => ({ ...l, description: l.description.trim() })),
     };
     try {
@@ -94,9 +114,42 @@ function InvoiceEditor({
         <Field label="Issued on">
           <Input required type="date" value={issuedOn} onChange={(e) => setIssuedOn(e.target.value)} />
         </Field>
-        <Field label="GST / tax % (0–28)">
-          <Input required inputMode="decimal" value={tax} onChange={(e) => setTax(e.target.value)} />
+        {gstRate === null ? (
+          <Field label="Tax % (older invoice, 0–28)">
+            <Input required inputMode="decimal" value={tax} onChange={(e) => setTax(e.target.value)} />
+          </Field>
+        ) : (
+          <Field label="GST rate">
+            <select className={inputClass} value={gstRate} onChange={(e) => setGstRate(Number(e.target.value))}>
+              {GST_RATES.map((r) => (
+                <option key={r} value={r}>{r}%</option>
+              ))}
+            </select>
+          </Field>
+        )}
+        <Field label="Supply">
+          <select className={inputClass} value={supplyChoice} onChange={(e) => setSupplyChoice(e.target.value as Supply | "")}>
+            <option value="">Automatic ({label(supply)})</option>
+            <option value="intra">Intra-state (CGST + SGST)</option>
+            <option value="inter">Inter-state (IGST)</option>
+            <option value="export_lut">Export under LUT (0%)</option>
+          </select>
         </Field>
+        <Field label="Due on (blank = client terms)">
+          <Input type="date" value={dueOn} onChange={(e) => setDueOn(e.target.value)} />
+        </Field>
+        <Field label="Currency">
+          <select className={inputClass} value={currency} onChange={(e) => setCurrency(e.target.value)}>
+            {["INR", "USD", "EUR", "GBP", "AUD", "CAD", "SGD", "AED"].map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+        </Field>
+        {currency !== "INR" && (
+          <Field label={`₹ per ${currency} (locked at issue)`}>
+            <Input required inputMode="decimal" value={fxRate} onChange={(e) => setFxRate(e.target.value)} />
+          </Field>
+        )}
       </div>
 
       <div>
@@ -168,10 +221,26 @@ function InvoiceEditor({
       <dl className="ml-auto grid w-full max-w-xs grid-cols-2 gap-1 text-sm tabular-nums">
         <dt className="text-muted">Subtotal</dt>
         <dd className="text-right">{inr(totals.subtotal)}</dd>
-        <dt className="text-muted">Tax ({tax || 0}%)</dt>
-        <dd className="text-right">{inr(totals.tax)}</dd>
-        <dt className="font-semibold">Total</dt>
-        <dd className="text-right font-semibold">{inr(totals.total)}</dd>
+        {gstRate === null ? (
+          <>
+            <dt className="text-muted">Tax ({tax || 0}%)</dt>
+            <dd className="text-right">{inr(totals.tax)}</dd>
+          </>
+        ) : supply === "intra" ? (
+          <>
+            <dt className="text-muted">CGST {gstRate / 2}%</dt>
+            <dd className="text-right">{inr(totals.cgst)}</dd>
+            <dt className="text-muted">SGST {gstRate / 2}%</dt>
+            <dd className="text-right">{inr(totals.sgst)}</dd>
+          </>
+        ) : (
+          <>
+            <dt className="text-muted">{supply === "inter" ? `IGST ${gstRate}%` : "IGST (LUT)"}</dt>
+            <dd className="text-right">{inr(totals.igst)}</dd>
+          </>
+        )}
+        <dt className="font-semibold">Total{currency !== "INR" && ` (${currency})`}</dt>
+        <dd className="text-right font-semibold">{currency === "INR" ? inr(totals.total) : totals.total}</dd>
       </dl>
       {!totals.valid && <p className="text-right text-xs text-warning">Fix the highlighted values before saving.</p>}
 
@@ -273,10 +342,27 @@ function InvoiceDetail({
           <dl className="grid grid-cols-2 gap-1 border-t border-border p-2 text-sm tabular-nums">
             <dt className="text-muted">Subtotal</dt>
             <dd className="text-right">{inr(totals.data.subtotal)}</dd>
-            <dt className="text-muted">Tax ({totals.data.tax_percent}%)</dt>
-            <dd className="text-right">{inr(totals.data.tax)}</dd>
+            {totals.data.gst_rate === null || totals.data.gst_rate === undefined ? (
+              <>
+                <dt className="text-muted">Tax ({totals.data.tax_percent}%)</dt>
+                <dd className="text-right">{inr(totals.data.tax)}</dd>
+              </>
+            ) : (
+              <>
+                <dt className="text-muted">CGST + SGST</dt>
+                <dd className="text-right">{inr(totals.data.cgst)} + {inr(totals.data.sgst)}</dd>
+                <dt className="text-muted">IGST ({label(totals.data.supply_type ?? "")})</dt>
+                <dd className="text-right">{inr(totals.data.igst)}</dd>
+              </>
+            )}
             <dt className="font-semibold">Total</dt>
             <dd className="text-right font-semibold">{inr(totals.data.total)}</dd>
+            {totals.data.invoice_status !== "draft" && (
+              <>
+                <dt className="text-muted">Due {totals.data.due_on}</dt>
+                <dd className="text-right">balance {inr(totals.data.balance)}</dd>
+              </>
+            )}
           </dl>
         </div>
       )}
@@ -300,26 +386,39 @@ function InvoiceDetail({
         <Button variant="ghost" onClick={onEdit}>
           Edit
         </Button>
+        <a className="self-center px-2 text-sm text-accent" href={`/d/f9/print?id=${invoice.id}`}>
+          Print view
+        </a>
         <Button variant="danger" onClick={() => void remove()}>
           Delete
         </Button>
       </div>
       <p className="mt-3 rounded-lg bg-background p-2 text-xs text-muted">
-        “Mark as sent” only records the status. No email is sent to the client: emailing invoices will come
+        Record payments and draft reminders in the Receivables tab. “Mark as sent” only records the status. No email is sent to the client: emailing invoices will come
         later through Approvals, where you confirm every message before it goes out.
       </p>
     </Card>
   );
 }
 
+function rowTotal(i: InvoiceItem, clients: ClientItem[], supplierState: string): string {
+  const c = clients.find((x) => x.id === i.data.client_id);
+  const supply = resolveSupply(i.data.supply_type ?? null, c?.data.country ?? "IN", c?.data.state_code ?? null, supplierState);
+  return liveTotals(i.data.items, i.data.tax_percent, i.data.gst_rate ?? null, supply).total;
+}
+
 export function InvoicesPanel({
   invoices,
   clients,
   onChanged,
+  prefix = "F9",
+  supplierState = "37",
 }: {
   invoices: InvoiceItem[];
   clients: ClientItem[];
   onChanged: () => void;
+  prefix?: string;
+  supplierState?: string;
 }) {
   const [mode, setMode] = useState<"view" | "new" | "edit">("view");
   const [selected, setSelected] = useState<number | null>(null);
@@ -344,6 +443,8 @@ export function InvoicesPanel({
           clients={clients}
           invoices={invoices}
           initial={mode === "edit" ? current : undefined}
+          prefix={prefix}
+          supplierState={supplierState}
           onCancel={() => setMode("view")}
           onSaved={(id) => {
             setSelected(id);
@@ -391,7 +492,7 @@ export function InvoicesPanel({
               >
                 <div className="flex items-center gap-2">
                   <span className="min-w-0 flex-1 truncate font-medium">{i.data.number}</span>
-                  <span className="tabular-nums">{inr(invoiceTotals(i.data.items, i.data.tax_percent).total)}</span>
+                  <span className="tabular-nums">{inr(rowTotal(i, clients, supplierState))}</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-muted">
                   <span className="min-w-0 flex-1 truncate">

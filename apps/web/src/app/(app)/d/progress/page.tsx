@@ -9,6 +9,7 @@ import { deptApi } from "@/lib/dept";
 import { percent, plural } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
 
+import { OkrCard, WeeklyReviewCard } from "./okrs-panel";
 import { barHeights, formatMinutes, type GoalSummary, num, paceText, parseAmount, weekday, type WeeklyStudy } from "./logic";
 
 const progress = deptApi("progress");
@@ -266,9 +267,11 @@ export default function ProgressPage() {
 
   return (
     <>
-      <PageHeader title="Progress" subtitle="Goals with check-ins, and your study over the last 7 days (India time)." />
+      <PageHeader title="Progress" subtitle="Quarterly OKRs, a Sunday review, goals with check-ins and your study over the last 7 days (India time)." />
       <div className="grid gap-4 px-4 pb-8 md:px-8 lg:grid-cols-[1fr_24rem]">
         <div className="flex min-w-0 flex-col gap-4">
+          <OkrCard />
+          <WeeklyReviewCard />
           <Card title="Goals">
             <ErrorText>{goals.error}</ErrorText>
             {goals.loading && !goals.data && <Spinner />}

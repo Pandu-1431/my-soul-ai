@@ -3,7 +3,19 @@
 export const RADAR_FEEDS = [
   { id: "bbc_world", label: "BBC World" },
   { id: "arxiv_ai", label: "arXiv cs.AI" },
+  { id: "arxiv_cy", label: "arXiv cs.CY (computers & society)" },
+  { id: "pib", label: "PIB (English)" },
+  { id: "the_hindu_intl", label: "The Hindu: International" },
+  { id: "techcrunch", label: "TechCrunch" },
+  { id: "mit_tr", label: "MIT Technology Review" },
 ] as const;
+
+export const JSON_SOURCES = [
+  { id: "hn", label: "Hacker News" },
+  { id: "gh", label: "GitHub (new repos)" },
+  { id: "hf_papers", label: "Hugging Face papers" },
+] as const;
+export type JsonSourceId = (typeof JSON_SOURCES)[number]["id"];
 export type RadarFeedId = (typeof RADAR_FEEDS)[number]["id"];
 
 export const MAX_KEYWORDS = 10;
@@ -65,7 +77,7 @@ export function briefData(data: Record<string, unknown>): BriefData {
 
 /** Feed keys become their names; research providers (e.g. "Wikipedia") stay as they are. */
 export function originLabel(origin: string): string {
-  return RADAR_FEEDS.find((f) => f.id === origin)?.label ?? origin;
+  return RADAR_FEEDS.find((f) => f.id === origin)?.label ?? JSON_SOURCES.find((f) => f.id === origin)?.label ?? origin;
 }
 
 /** Briefs of one topic (or all when topicId is null), newest first by id. */

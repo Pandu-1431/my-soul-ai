@@ -57,7 +57,18 @@ def patch(client: TestClient, item_id: int, **body: Any) -> Any:
 
 def test_client_project_task_crud(client: TestClient) -> None:
     acme = new_client(client)
-    assert acme["data"] == {"contact_name": "Ravi", "email": "ravi@acme.example", "phone": None}
+    assert acme["data"] == {
+        "contact_name": "Ravi",
+        "email": "ravi@acme.example",
+        "phone": None,
+        "gstin": None,
+        "state_code": None,
+        "address": "",
+        "pincode": None,
+        "payment_terms_days": 15,
+        "tds_percent": "0",
+        "country": "IN",
+    }
     project = create(client, "project", "Website", client_id=acme["id"], budget="50000")
     assert project["data"]["status"] == "lead" and project["data"]["budget"] == "50000"
     task = create(client, "task", "Wireframes", project_id=project["id"])

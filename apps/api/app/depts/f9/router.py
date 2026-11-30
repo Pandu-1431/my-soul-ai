@@ -1,15 +1,19 @@
 """F9 Business & Project Management: /api/d/f9/...
 
-Records (kit items): client, project, task, invoice. On top of the kit's CRUD:
+Records (kit items): client, project, task, invoice, and (M9b) deal, proposal, payment,
+business_profile, filing, expense, cash_balance, weekly_review. On top of the kit's CRUD:
 - references (project.client_id, task.project_id, invoice.client_id) must point to the
   same user's F9 records; a client or project still referenced cannot be deleted;
 - invoice numbers are unique per user;
-- exact totals, a kanban board per project and a money summary.
+- exact totals, a kanban board per project and a money summary;
+- one business_profile, one filing per (obligation, period), one review per week;
+- the professional endpoints in `ops.py` (pipeline, GST, receivables, cash, compliance).
 
 Marking an invoice "sent" only changes its status: nothing is emailed (that will come
 later through Approvals).
 """
 
+from decimal import Decimal
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -19,7 +23,7 @@ from sqlalchemy.orm import Session
 
 from app.deps import CurrentUser, DbSession
 from app.depts import kit
-from app.depts.f9 import clock, logic
+from app.depts.f9 import clock, logic, ops, store
 from app.depts.f9.schemas import (
     KINDS,
     F9Board,
@@ -31,45 +35,39 @@ from app.depts.f9.schemas import (
 )
 from app.models import DepartmentItem, User
 
-DEPARTMENT = "f9"
-PREFIX = f"/api/d/{DEPARTMENT}"
+DEPARTMENT = store.DEPARTMENT
+PREFIX = store.PREFIX
 
 # kind -> (field, kind it must point to)
 REFERENCES: dict[str, tuple[str, str]] = {
     "project": ("client_id", "client"),
     "task": ("project_id", "project"),
     "invoice": ("client_id", "client"),
+    "deal": ("client_id", "client"),
+    "proposal": ("deal_id", "deal"),
+    "payment": ("invoice_id", "invoice"),
 }
 # kind -> kinds whose field points at it (blocks deleting it)
 DEPENDENTS: dict[str, list[tuple[str, str]]] = {
-    "client": [("project", "client_id"), ("invoice", "client_id")],
+    "client": [("project", "client_id"), ("invoice", "client_id"), ("deal", "client_id")],
     "project": [("task", "project_id")],
+    "deal": [("proposal", "deal_id")],
+    "invoice": [("payment", "invoice_id")],
+}
+# kind -> data fields that must be unique per user (empty tuple = only one record)
+UNIQUE: dict[str, tuple[str, ...]] = {
+    "business_profile": (),
+    "filing": ("obligation", "period"),
+    "weekly_review": ("week_start",),
 }
 
 
 def _find(session: Session, user: User, kind: str, item_id: int) -> DepartmentItem | None:
-    return session.scalar(
-        select(DepartmentItem).where(
-            DepartmentItem.id == item_id,
-            DepartmentItem.user_id == user.id,
-            DepartmentItem.department_id == DEPARTMENT,
-            DepartmentItem.kind == kind,
-        )
-    )
+    return store.find(session, user, kind, item_id)
 
 
 def _all(session: Session, user: User, kind: str) -> list[DepartmentItem]:
-    return list(
-        session.scalars(
-            select(DepartmentItem)
-            .where(
-                DepartmentItem.user_id == user.id,
-                DepartmentItem.department_id == DEPARTMENT,
-                DepartmentItem.kind == kind,
-            )
-            .order_by(DepartmentItem.id)
-        )
-    )
+    return store.all_of(session, user, kind)
 
 
 def _check_record(
@@ -117,6 +115,13 @@ def _check_record(
             raise HTTPException(
                 status.HTTP_409_CONFLICT, f"Invoice number {parsed.number} is already used"
             )
+    if kind in UNIQUE:
+        fields = UNIQUE[kind]
+        dumped = parsed.model_dump(mode="json")
+        for other in _all(session, user, kind):
+            if other.id != item_id and all(other.data.get(f) == dumped[f] for f in fields):
+                what = ", ".join(f"{f} {dumped[f]}" for f in fields) or "one allowed"
+                raise HTTPException(status.HTTP_409_CONFLICT, f"A {kind} already exists ({what})")
 
 
 def _check_delete(session: Session, user: User, item: DepartmentItem) -> None:
@@ -175,10 +180,7 @@ def _guard(
 
 
 def _get_kind(session: Session, user: User, kind: str, item_id: int) -> DepartmentItem:
-    item = _find(session, user, kind, item_id)
-    if item is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, f"{kind.capitalize()} not found")
-    return item
+    return store.get_kind(session, user, kind, item_id)
 
 
 items = kit.items_router(DEPARTMENT, KINDS)
@@ -188,16 +190,26 @@ items = kit.items_router(DEPARTMENT, KINDS)
 def invoice_totals(invoice_id: int, session: DbSession, user: CurrentUser) -> F9InvoiceTotals:
     item = _get_kind(session, user, "invoice", invoice_id)
     invoice = Invoice.model_validate(item.data)
-    lines, subtotal, tax, total = logic.totals(invoice)
+    books = store.books(session, user)
+    amounts = books.amounts(invoice)
     return F9InvoiceTotals(
         invoice_id=item.id,
         number=invoice.number,
         invoice_status=invoice.invoice_status,
-        lines=lines,
-        subtotal=subtotal,
+        lines=amounts.lines,
+        subtotal=amounts.subtotal,
         tax_percent=invoice.tax_percent,
-        tax=tax,
-        total=total,
+        tax=amounts.tax,
+        total=amounts.total,
+        gst_rate=invoice.gst_rate,
+        supply_type=books.supply(invoice) if invoice.gst_rate is not None else None,
+        cgst=amounts.cgst,
+        sgst=amounts.sgst,
+        igst=amounts.igst,
+        currency=invoice.currency,
+        due_on=books.due_on(invoice),
+        settled=books.settled(item.id),
+        balance=books.balance(item.id) if invoice.invoice_status != "draft" else amounts.total,
     )
 
 
@@ -223,9 +235,11 @@ def project_board(project_id: int, session: DbSession, user: CurrentUser) -> F9B
 def summary(session: DbSession, user: CurrentUser) -> F9Summary:
     today = clock.today()
     projects = [Project.model_validate(p.data) for p in _all(session, user, "project")]
-    invoices = [Invoice.model_validate(i.data) for i in _all(session, user, "invoice")]
-    owed, owed_count = logic.outstanding(invoices)
-    paid, paid_count = logic.paid_in_month(invoices, today)
+    books = store.books(session, user)
+    invoices = list(books.invoices.values())
+    sent = [i for i, inv in books.invoices.items() if inv.invoice_status == "sent"]
+    owed, owed_count = sum((books.balance(i) for i in sent), Decimal("0.00")), len(sent)
+    paid, paid_count = logic.paid_in_month(invoices, today, books.total_inr)
     return F9Summary(
         active_projects=sum(1 for p in projects if p.status == "active"),
         outstanding=owed,
@@ -238,3 +252,4 @@ def summary(session: DbSession, user: CurrentUser) -> F9Summary:
 
 router = APIRouter(dependencies=[Depends(_guard)])
 router.include_router(items)
+router.include_router(ops.router)
