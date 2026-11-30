@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { PageHeader } from "@/components/app-shell";
@@ -16,6 +17,14 @@ export default function SettingsPage() {
       <div className="flex max-w-2xl flex-col gap-4 px-4 pb-8 md:px-8">
         <MemorySharingSwitch />
         <AiRoutingSwitch />
+        <Card title="Audit log">
+          <p className="text-sm text-muted">
+            Every approval and action is recorded and can never be edited.{" "}
+            <Link href="/audit" className="text-accent">
+              Open the audit log
+            </Link>
+          </p>
+        </Card>
         <Card title="Account">
           <div className="flex items-center justify-between gap-3 text-sm">
             <span className="truncate text-muted">{user?.email}</span>

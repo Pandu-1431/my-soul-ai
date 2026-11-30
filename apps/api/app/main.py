@@ -11,6 +11,7 @@ from app.config import get_settings
 from app.db import get_session
 from app.deps import get_current_user
 from app.routers import (
+    approvals,
     auth,
     chat,
     conversations,
@@ -33,7 +34,7 @@ app = FastAPI(
 
 # Every feature router requires login; only health and the auth routes are public.
 app.include_router(auth.router)
-for module in (departments, memories, conversations, chat, research, upsc, settings):
+for module in (departments, memories, conversations, chat, research, upsc, settings, approvals):
     app.include_router(module.router, dependencies=[Depends(get_current_user)])
 
 UNSAFE_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})

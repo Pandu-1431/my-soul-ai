@@ -40,7 +40,7 @@ PostgreSQL 17 runs as a Homebrew service; binaries are in `/opt/homebrew/opt/pos
 - **Secrets:** never read or print `.env` files; config comes from `MYSOUL_*` env vars via `app/config.py`. Document new settings in `apps/api/.env.example`.
 - **Personal data:** the owner's SQLite database (phone) and any `database/` folder never enter git or test fixtures.
 - **Tests:** API tests run against `mysoul_test` only (see `tests/conftest.py`). Never call real AI providers or external services in tests; use fakes.
-- **External actions** (email, calendar, posting, file services) only run through the approval engine (blueprint diagram 06): preview → payload fingerprint → one-time approval → execute → audit. No exceptions, including "just for testing".
+- **External actions** (email, calendar, posting, file services) only run through the approval engine (`app/approvals/`, blueprint diagram 06): register an `Action` in `app/approvals/actions.py` (validate, describe, execute, verify), create it with `engine.propose`, and let the owner run it via `approve_and_execute`. Never call a connector directly — no exceptions, including "just for testing". Approval tests must try to break the lock (tamper, expiry, reuse, races).
 - **Database changes** go through Alembic migrations; never edit tables by hand.
 - API routes live under `/api/` so the web app and API share one origin on Vercel.
 - **Auth:** every feature router is mounted with `Depends(get_current_user)` in `app/main.py`; only `/api/health` and `/api/auth/*` are public. `tests/test_auth.py` walks every route to enforce this; update its count guard when adding routes. Tests use `client` (logged in) or `anon_client`.
