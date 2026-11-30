@@ -24,6 +24,7 @@ class DepartmentOut(Out):
     id: str
     name: str
     description: str
+    has_workspace: bool = False  # has its own screen at /d/<id> (M9)
 
 
 Category = Annotated[str, StringConstraints(strip_whitespace=True, max_length=50)]

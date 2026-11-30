@@ -26,7 +26,7 @@ backups/
 
 # Python environment
 venv/
-.venv/
+.venv
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -54,3 +54,6 @@ reports/
 *.db-journal
 *.db-wal
 *.db-shm
+
+# Parallel agent workspaces (git worktrees)
+.worktrees/

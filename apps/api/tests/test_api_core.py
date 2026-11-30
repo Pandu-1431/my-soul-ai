@@ -29,6 +29,7 @@ def test_departments_listed_in_blueprint_order(client: TestClient) -> None:
         "id": "upsc",
         "name": "UPSC & Personal Learning Mentor",
         "description": "UPSC preparation, teaching, practice and revision.",
+        "has_workspace": departments[3]["has_workspace"],
     }
 
 
