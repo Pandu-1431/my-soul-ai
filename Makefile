@@ -3,7 +3,7 @@ API      := apps/api
 WEB      := apps/web
 PY       := $(API)/.venv/bin
 
-.PHONY: daily-brief setup db dev migrate import-legacy set-password api-types eval-routing check check-fast check-api check-web
+.PHONY: preflight backup backup-verify daily-brief setup db dev migrate import-legacy set-password api-types eval-routing check check-fast check-api check-web
 
 ## One-time setup: Python venv, npm packages, local databases.
 setup:
@@ -39,6 +39,17 @@ import-legacy:
 set-password:
 	@test -n "$(EMAIL)" || (echo "Usage: make set-password EMAIL=..."; exit 2)
 	cd $(API) && .venv/bin/python -m app.auth.set_password "$(EMAIL)"
+
+## Check production settings in the environment before deploying (never prints secrets).
+preflight:
+	cd $(API) && .venv/bin/python -m app.ops.preflight
+
+## Back up the database to ~/MySoulBackups (0600, keeps 14); backup-verify restores the latest
+## into a scratch local database and compares row counts.
+backup:
+	cd $(API) && .venv/bin/python -m app.ops.backup backup
+backup-verify:
+	cd $(API) && .venv/bin/python -m app.ops.backup verify
 
 ## Create and run today's daily brief (idempotent). Usage: make daily-brief EMAIL=you@example.com
 daily-brief:
