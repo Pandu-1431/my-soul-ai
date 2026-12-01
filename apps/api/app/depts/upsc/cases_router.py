@@ -16,7 +16,7 @@ def framework() -> cases.Framework:
 
 
 @router.post("/{item_id}/review")
-def review(item_id: int, session: DbSession, user: CurrentUser) -> cases.ReviewOut:
+def review(item_id: int, session: DbSession, user: CurrentUser) -> cases.CaseReview:
     """Rule checks always; plus an examiner's critique when a real AI is connected. The result
     is saved on the case so progress shows over time."""
     item = _item_of_kind(session, user, item_id, "case_study")
@@ -36,6 +36,6 @@ def review(item_id: int, session: DbSession, user: CurrentUser) -> cases.ReviewO
     case.reviewed_with = "rules+ai" if feedback else "rules"
     item.data = case.model_dump(mode="json")
     session.commit()
-    return cases.ReviewOut(
+    return cases.CaseReview(
         score=score, checks=checks, ai_feedback=feedback, reviewed_with=case.reviewed_with
     )

@@ -11,7 +11,7 @@ import { useApi } from "@/lib/use-api";
 import { type CaseData, type CaseForm, EMPTY_FORM, parseStakeholders, toCaseData, toForm } from "./cases-lib";
 
 type Item = { id: number; title: string; data: CaseData };
-type Review = Schemas["ReviewOut"];
+type Review = Schemas["CaseReview"];
 
 function message(err: unknown, fallback: string): string {
   return err instanceof ApiError ? err.message : fallback;

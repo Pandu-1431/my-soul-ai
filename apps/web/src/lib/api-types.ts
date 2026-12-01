@@ -2756,6 +2756,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/upsc/essays/{item_id}/budget": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Budget
+         * @description Words per section and minutes for the plan (Mains: 2 essays in 3 hours, 1000-1200 words).
+         */
+        get: operations["budget_api_d_upsc_essays__item_id__budget_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/essays/{item_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Review
+         * @description Rule checks, unused dimensions, and (with a real AI) an examiner's critique.
+         */
+        post: operations["review_api_d_upsc_essays__item_id__review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/essays/weekly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Weekly
+         * @description This week's essay target, how many you planned, and unplanned PYQ essay topics.
+         */
+        get: operations["weekly_api_d_upsc_essays_weekly_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/upsc/exam-events/seed": {
         parameters: {
             query?: never;
@@ -3818,6 +3878,23 @@ export interface components {
             /** Post Id */
             post_id: number;
         };
+        /** Budget */
+        Budget: {
+            /** Minutes */
+            minutes: number;
+            /** Planning Minutes */
+            planning_minutes: number;
+            /** Review Minutes */
+            review_minutes: number;
+            /** Sections */
+            sections: components["schemas"]["Section"][];
+            /** Words */
+            words: number;
+            /** Words Per Minute */
+            words_per_minute: number;
+            /** Writing Minutes */
+            writing_minutes: number;
+        };
         /** CadenceGap */
         CadenceGap: {
             /**
@@ -3942,6 +4019,17 @@ export interface components {
             };
             /** N */
             n: number;
+        };
+        /** CaseReview */
+        CaseReview: {
+            /** Ai Feedback */
+            ai_feedback: string | null;
+            /** Checks */
+            checks: components["schemas"]["RuleCheck"][];
+            /** Reviewed With */
+            reviewed_with: string;
+            /** Score */
+            score: number;
         };
         /** CashFlowIn */
         "CashFlowIn-Input": {
@@ -4598,6 +4686,19 @@ export interface components {
             week_start: string;
             /** Who Target Met */
             who_target_met: boolean;
+        };
+        /** EssayReview */
+        EssayReview: {
+            /** Ai Feedback */
+            ai_feedback: string | null;
+            /** Checks */
+            checks: components["schemas"]["RuleCheck"][];
+            /** Reviewed With */
+            reviewed_with: string;
+            /** Score */
+            score: number;
+            /** Unused Dimensions */
+            unused_dimensions: components["schemas"]["UnusedDimension"][];
         };
         /** Evaluation */
         Evaluation: {
@@ -7471,17 +7572,6 @@ export interface components {
             /** Process Score */
             process_score: number;
         };
-        /** ReviewOut */
-        ReviewOut: {
-            /** Ai Feedback */
-            ai_feedback: string | null;
-            /** Checks */
-            checks: components["schemas"]["RuleCheck"][];
-            /** Reviewed With */
-            reviewed_with: string;
-            /** Score */
-            score: number;
-        };
         /** ReviewQueue */
         ReviewQueue: {
             /** Cards */
@@ -7578,6 +7668,13 @@ export interface components {
             passed: boolean;
             /** Tip */
             tip: string;
+        };
+        /** Section */
+        Section: {
+            /** Name */
+            name: string;
+            /** Words */
+            words: number;
         };
         /** SecurityOverviewOut */
         SecurityOverviewOut: {
@@ -7760,6 +7857,15 @@ export interface components {
             /** Pyq Id */
             pyq_id: number;
         };
+        /** SuggestedTopic */
+        SuggestedTopic: {
+            /** Pyq Id */
+            pyq_id: number;
+            /** Topic */
+            topic: string;
+            /** Year */
+            year: number | null;
+        };
         /** SuggestIn */
         SuggestIn: {
             /** Date */
@@ -7930,6 +8036,13 @@ export interface components {
             section: string;
             /** Unit */
             unit: string;
+        };
+        /** UnusedDimension */
+        UnusedDimension: {
+            /** Kind */
+            kind: string;
+            /** Prompt */
+            prompt: string;
         };
         /** UserOut */
         UserOut: {
@@ -8268,6 +8381,25 @@ export interface components {
              * @default false
              */
             speak_replies?: boolean;
+        };
+        /** Weekly */
+        Weekly: {
+            /** Due */
+            due: boolean;
+            /** Note */
+            note: string;
+            /** Phase */
+            phase: string;
+            /** Phase Name */
+            phase_name: string;
+            /** Planned This Week */
+            planned_this_week: number;
+            /** Suggested Topics */
+            suggested_topics: components["schemas"]["SuggestedTopic"][];
+            /** Target Per Week */
+            target_per_week: number;
+            /** Week Start */
+            week_start: string;
         };
         /** WeeklyBriefOut */
         WeeklyBriefOut: {
@@ -13857,7 +13989,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ReviewOut"];
+                    "application/json": components["schemas"]["CaseReview"];
                 };
             };
             /** @description Validation Error */
@@ -13907,6 +14039,91 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Countdown"];
+                };
+            };
+        };
+    };
+    budget_api_d_upsc_essays__item_id__budget_get: {
+        parameters: {
+            query?: {
+                minutes?: number;
+                words?: number;
+            };
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Budget"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_api_d_upsc_essays__item_id__review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EssayReview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    weekly_api_d_upsc_essays_weekly_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Weekly"];
                 };
             };
         };

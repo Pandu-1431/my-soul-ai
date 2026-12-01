@@ -78,7 +78,7 @@ class Framework(BaseModel):
     note: str
 
 
-class ReviewOut(BaseModel):
+class CaseReview(BaseModel):
     score: float  # share of rule checks passed, 0..1
     checks: list[RuleCheck]
     ai_feedback: str | None

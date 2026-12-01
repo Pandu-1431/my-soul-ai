@@ -473,6 +473,52 @@
     "title": "BriefDue",
     "type": "object"
    },
+   "Budget": {
+    "properties": {
+     "minutes": {
+      "title": "Minutes",
+      "type": "integer"
+     },
+     "planning_minutes": {
+      "title": "Planning Minutes",
+      "type": "integer"
+     },
+     "review_minutes": {
+      "title": "Review Minutes",
+      "type": "integer"
+     },
+     "sections": {
+      "items": {
+       "$ref": "#/components/schemas/Section"
+      },
+      "title": "Sections",
+      "type": "array"
+     },
+     "words": {
+      "title": "Words",
+      "type": "integer"
+     },
+     "words_per_minute": {
+      "title": "Words Per Minute",
+      "type": "number"
+     },
+     "writing_minutes": {
+      "title": "Writing Minutes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "words",
+     "minutes",
+     "planning_minutes",
+     "writing_minutes",
+     "review_minutes",
+     "words_per_minute",
+     "sections"
+    ],
+    "title": "Budget",
+    "type": "object"
+   },
    "CadenceGap": {
     "properties": {
      "channel": {
@@ -868,6 +914,44 @@
      "formula"
     ],
     "title": "CalibrationOut",
+    "type": "object"
+   },
+   "CaseReview": {
+    "properties": {
+     "ai_feedback": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ai Feedback"
+     },
+     "checks": {
+      "items": {
+       "$ref": "#/components/schemas/RuleCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+     },
+     "reviewed_with": {
+      "title": "Reviewed With",
+      "type": "string"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     }
+    },
+    "required": [
+     "score",
+     "checks",
+     "ai_feedback",
+     "reviewed_with"
+    ],
+    "title": "CaseReview",
     "type": "object"
    },
    "CashFlowIn-Input": {
@@ -2540,6 +2624,52 @@
      "disclaimer"
     ],
     "title": "EnergyWeekly",
+    "type": "object"
+   },
+   "EssayReview": {
+    "properties": {
+     "ai_feedback": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ai Feedback"
+     },
+     "checks": {
+      "items": {
+       "$ref": "#/components/schemas/RuleCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+     },
+     "reviewed_with": {
+      "title": "Reviewed With",
+      "type": "string"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     },
+     "unused_dimensions": {
+      "items": {
+       "$ref": "#/components/schemas/UnusedDimension"
+      },
+      "title": "Unused Dimensions",
+      "type": "array"
+     }
+    },
+    "required": [
+     "score",
+     "checks",
+     "unused_dimensions",
+     "ai_feedback",
+     "reviewed_with"
+    ],
+    "title": "EssayReview",
     "type": "object"
    },
    "Evaluation": {
@@ -10644,44 +10774,6 @@
     "title": "ReviewIn",
     "type": "object"
    },
-   "ReviewOut": {
-    "properties": {
-     "ai_feedback": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Ai Feedback"
-     },
-     "checks": {
-      "items": {
-       "$ref": "#/components/schemas/RuleCheck"
-      },
-      "title": "Checks",
-      "type": "array"
-     },
-     "reviewed_with": {
-      "title": "Reviewed With",
-      "type": "string"
-     },
-     "score": {
-      "title": "Score",
-      "type": "number"
-     }
-    },
-    "required": [
-     "score",
-     "checks",
-     "ai_feedback",
-     "reviewed_with"
-    ],
-    "title": "ReviewOut",
-    "type": "object"
-   },
    "ReviewQueue": {
     "properties": {
      "cards": {
@@ -10916,6 +11008,24 @@
      "tip"
     ],
     "title": "RuleCheck",
+    "type": "object"
+   },
+   "Section": {
+    "properties": {
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "words": {
+      "title": "Words",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name",
+     "words"
+    ],
+    "title": "Section",
     "type": "object"
    },
    "SecurityOverviewOut": {
@@ -11488,6 +11598,36 @@
     "title": "SuggestedNodes",
     "type": "object"
    },
+   "SuggestedTopic": {
+    "properties": {
+     "pyq_id": {
+      "title": "Pyq Id",
+      "type": "integer"
+     },
+     "topic": {
+      "title": "Topic",
+      "type": "string"
+     },
+     "year": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Year"
+     }
+    },
+    "required": [
+     "pyq_id",
+     "topic",
+     "year"
+    ],
+    "title": "SuggestedTopic",
+    "type": "object"
+   },
    "SyllabusLink": {
     "properties": {
      "code": {
@@ -11852,6 +11992,24 @@
      "nodes"
     ],
     "title": "UnitOut",
+    "type": "object"
+   },
+   "UnusedDimension": {
+    "properties": {
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "prompt": {
+      "title": "Prompt",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "prompt"
+    ],
+    "title": "UnusedDimension",
     "type": "object"
    },
    "UserOut": {
@@ -12754,6 +12912,57 @@
      "posts"
     ],
     "title": "WeekOut",
+    "type": "object"
+   },
+   "Weekly": {
+    "properties": {
+     "due": {
+      "title": "Due",
+      "type": "boolean"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "phase": {
+      "title": "Phase",
+      "type": "string"
+     },
+     "phase_name": {
+      "title": "Phase Name",
+      "type": "string"
+     },
+     "planned_this_week": {
+      "title": "Planned This Week",
+      "type": "integer"
+     },
+     "suggested_topics": {
+      "items": {
+       "$ref": "#/components/schemas/SuggestedTopic"
+      },
+      "title": "Suggested Topics",
+      "type": "array"
+     },
+     "target_per_week": {
+      "title": "Target Per Week",
+      "type": "integer"
+     },
+     "week_start": {
+      "title": "Week Start",
+      "type": "string"
+     }
+    },
+    "required": [
+     "phase",
+     "phase_name",
+     "target_per_week",
+     "planned_this_week",
+     "due",
+     "week_start",
+     "suggested_topics",
+     "note"
+    ],
+    "title": "Weekly",
     "type": "object"
    },
    "WeeklyBriefOut": {
@@ -21220,7 +21429,7 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/ReviewOut"
+         "$ref": "#/components/schemas/CaseReview"
         }
        }
       },
@@ -21259,6 +21468,138 @@
      }
     },
     "summary": "Countdown",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/essays/weekly": {
+   "get": {
+    "description": "This week's essay target, how many you planned, and unplanned PYQ essay topics.",
+    "operationId": "weekly_api_d_upsc_essays_weekly_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Weekly"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Weekly",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/essays/{item_id}/budget": {
+   "get": {
+    "description": "Words per section and minutes for the plan (Mains: 2 essays in 3 hours, 1000-1200 words).",
+    "operationId": "budget_api_d_upsc_essays__item_id__budget_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "words",
+      "required": false,
+      "schema": {
+       "default": 1100,
+       "maximum": 1500,
+       "minimum": 800,
+       "title": "Words",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "minutes",
+      "required": false,
+      "schema": {
+       "default": 90,
+       "maximum": 120,
+       "minimum": 60,
+       "title": "Minutes",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Budget"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Budget",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/essays/{item_id}/review": {
+   "post": {
+    "description": "Rule checks, unused dimensions, and (with a real AI) an examiner's critique.",
+    "operationId": "review_api_d_upsc_essays__item_id__review_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EssayReview"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Review",
     "tags": [
      "upsc"
     ]

@@ -18,6 +18,8 @@ from app.depts import kit
 from app.depts.upsc import clock, logic, tagger
 from app.depts.upsc.cases import CaseStudy
 from app.depts.upsc.cases_router import router as cases_router
+from app.depts.upsc.essays import EssayPlan
+from app.depts.upsc.essays_router import router as essays_router
 from app.depts.upsc.examiner import EXAMINER_SYSTEM
 from app.depts.upsc.examiner import ai_feedback as _ai_feedback
 from app.depts.upsc.mentor_router import router as mentor_router
@@ -89,6 +91,7 @@ router = kit.items_router(
         "study_note": StudyNote,
         "thinker": Thinker,
         "case_study": CaseStudy,
+        "essay_plan": EssayPlan,
         "sociology_drill": DrillRecord,
     },
 )
@@ -661,3 +664,4 @@ def mark_revised(
 router.include_router(mentor_router)
 router.include_router(sociology_router)
 router.include_router(cases_router)
+router.include_router(essays_router)
