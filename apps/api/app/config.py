@@ -34,6 +34,17 @@ class Settings(BaseSettings):
     # Knowledge-base embeddings (Gemini provider only; free tier, same key as above).
     ai_embedding_model: str = "gemini-embedding-001"
 
+    # Connectors (M8). Everything external is "disabled" until configured, and every use
+    # still needs the owner's approval (app/approvals). "fake" keeps mail in memory for tests.
+    connector_email: Literal["disabled", "fake", "smtp"] = "disabled"
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: SecretStr = SecretStr("")
+    smtp_from: str = ""  # the address mail is sent as
+    # Folder for calendar (.ics) and document files; empty disables both. Keep it outside the repo.
+    export_dir: str = ""
+
     @field_validator("ai_provider", mode="before")
     @classmethod
     def accept_prototype_provider_name(cls, value: object) -> object:

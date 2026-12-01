@@ -86,7 +86,8 @@ def propose(
     ttl: timedelta = DEFAULT_TTL,
     actor: str = "owner",
 ) -> Approval:
-    _, model = parse(action_type, payload)  # ValueError for unknown types or bad payloads
+    action, model = parse(action_type, payload)  # ValueError for unknown types or bad payloads
+    action.ready()  # ValueError if the connector behind it is not set up
     stored = canonical_payload(model)
     approval = Approval(
         user_id=user.id,
