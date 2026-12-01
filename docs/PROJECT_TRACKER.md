@@ -37,7 +37,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 | M6 | Central brain flow + research pipeline + routing evals (P4, P5) | ✅ |
 | M7 | Approval engine + audit log (P7) | ✅ (local) |
 | O1 | Orchestration core: goal -> plan (steps across departments) -> run -> synthesize; `orchestration_runs/steps` tables, `/api/orchestrator`, tests | ✅ (local) |
-| O2 | Command Center UI: multi-dimension input (goal, departments, priority, deadline, research on/off), live run view, per-step decision gates (approve/edit/skip/stop) | ⬜ |
+| O2 | Command Center UI: multi-dimension input (goal, departments, priority, deadline, research on/off), live run view, per-step decision gates (approve/edit/skip/stop) | ✅ (local) |
 | O3 | Department collaboration (diagram 03 edges), shared-memory write-back policy, plan templates (UPSC week, F9 launch, NGO event) | ⬜ |
 | O4 | Autonomous loop: scheduled runs (GitHub Actions), daily brief, follow-up proposals; every external step still approval-gated | ⬜ |
 | M8 | Connectors behind approval (email, calendar, social, documents) | ⬜ |
@@ -64,6 +64,7 @@ Node 26.13.1 · npm 11.20 · Python 3.12.16 (`python3.12`) · PostgreSQL 17.12 r
 Pushed 2026-11-21 (owner approved). Stacked PRs open: #9 M7 → main, #10 M9 → #9, #11 M9b → #10, #12 M9c → #11 (merge in order; retarget each child before deleting its parent branch). Back to local-only on branch `m9d-p2` (from `m9c-mentor`). Next: M9b P2 features, UPSC first (Sociology studio, fact/data bank, scheme registry, GS4 case lab, essay planner), then the other specs' P2. Owner: press Re-index on /upsc/mentor once.
 
 ## Session log
+- 2026-12-01: O2 Command Center (`/command`): goal form (departments, priority, deadline, research), plan review with edit/skip per step, Run with live step polling, final answer, recent runs; Command added to nav. Verified in headless Chrome at 390px and 1280px with real Gemini (found and fixed a phone grid overflow). Gates are before the run (edit/skip/cancel); pausing between steps comes with O4. Temp test session and test runs removed from mysoul_dev.
 - 2026-12-01: O1 orchestrator (spec `docs/orchestrator.md`): migration 0009, planner (owner-picked / AI / keyword), runner (once-only claim, no transaction across AI calls, prior outputs as untrusted data), `/api/orchestrator/runs` (plan, list, get, patch step, execute, cancel), added to export + delete-everything. 15 new tests; `make check` rc=0. Next: O2 Command Center UI.
 - 2026-11-19: Studied prototype and blueprint. Agreed stack, hosting and working agreement. Created this tracker.
 - 2026-11-19: M0 step 1 done — installed Node, Python 3.12, PostgreSQL 17 + pgvector, GitHub CLI; Postgres service started and pgvector verified.
