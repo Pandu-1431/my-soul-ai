@@ -9086,6 +9086,57 @@
     "title": "PlacementRequest",
     "type": "object"
    },
+   "PlanIn": {
+    "additionalProperties": false,
+    "properties": {
+     "deadline": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deadline"
+     },
+     "departments": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 6,
+      "title": "Departments",
+      "type": "array"
+     },
+     "goal": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Goal",
+      "type": "string"
+     },
+     "priority": {
+      "default": "normal",
+      "enum": [
+       "low",
+       "normal",
+       "high"
+      ],
+      "title": "Priority",
+      "type": "string"
+     },
+     "research": {
+      "default": false,
+      "title": "Research",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "goal"
+    ],
+    "title": "PlanIn",
+    "type": "object"
+   },
    "PortfolioOut": {
     "properties": {
      "disclaimer": {
@@ -10665,6 +10716,113 @@
     "title": "Rubric",
     "type": "object"
    },
+   "RunOut": {
+    "properties": {
+     "ai_connected": {
+      "title": "Ai Connected",
+      "type": "boolean"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "goal": {
+      "title": "Goal",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "options": {
+      "additionalProperties": true,
+      "title": "Options",
+      "type": "object"
+     },
+     "plan_method": {
+      "title": "Plan Method",
+      "type": "string"
+     },
+     "result": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Result"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/StepOut"
+      },
+      "title": "Steps",
+      "type": "array"
+     }
+    },
+    "required": [
+     "id",
+     "goal",
+     "options",
+     "plan_method",
+     "status",
+     "result",
+     "ai_connected",
+     "created_at",
+     "finished_at",
+     "steps"
+    ],
+    "title": "RunOut",
+    "type": "object"
+   },
+   "RunSummary": {
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "goal": {
+      "title": "Goal",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "goal",
+     "status",
+     "created_at"
+    ],
+    "title": "RunSummary",
+    "type": "object"
+   },
    "SecurityOverviewOut": {
     "properties": {
      "active_sessions": {
@@ -11021,6 +11179,123 @@
      "fillers_per_100"
     ],
     "title": "SpeakingStat",
+    "type": "object"
+   },
+   "StepOut": {
+    "properties": {
+     "department_id": {
+      "title": "Department Id",
+      "type": "string"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "instruction": {
+      "title": "Instruction",
+      "type": "string"
+     },
+     "needs_research": {
+      "title": "Needs Research",
+      "type": "boolean"
+     },
+     "output": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Output"
+     },
+     "position": {
+      "title": "Position",
+      "type": "integer"
+     },
+     "sources": {
+      "title": "Sources",
+      "type": "integer"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "position",
+     "department_id",
+     "title",
+     "instruction",
+     "needs_research",
+     "status",
+     "output",
+     "sources",
+     "started_at",
+     "finished_at"
+    ],
+    "title": "StepOut",
+    "type": "object"
+   },
+   "StepPatch": {
+    "additionalProperties": false,
+    "properties": {
+     "instruction": {
+      "anyOf": [
+       {
+        "maxLength": 2000,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instruction"
+     },
+     "skip": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Skip"
+     }
+    },
+    "title": "StepPatch",
     "type": "object"
    },
    "SuggestIn": {
@@ -22434,6 +22709,282 @@
     "summary": "Update Memory",
     "tags": [
      "memories"
+    ]
+   }
+  },
+  "/api/orchestrator/runs": {
+   "get": {
+    "operationId": "list_runs_api_orchestrator_runs_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 30,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/RunSummary"
+         },
+         "title": "Response List Runs Api Orchestrator Runs Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Runs",
+    "tags": [
+     "orchestrator"
+    ]
+   },
+   "post": {
+    "description": "Plan a goal into department steps. Nothing runs until the owner executes the run.",
+    "operationId": "plan_run_api_orchestrator_runs_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlanIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Plan Run",
+    "tags": [
+     "orchestrator"
+    ]
+   }
+  },
+  "/api/orchestrator/runs/{run_id}": {
+   "get": {
+    "operationId": "get_run_api_orchestrator_runs__run_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Run",
+    "tags": [
+     "orchestrator"
+    ]
+   }
+  },
+  "/api/orchestrator/runs/{run_id}/cancel": {
+   "post": {
+    "operationId": "cancel_run_api_orchestrator_runs__run_id__cancel_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cancel Run",
+    "tags": [
+     "orchestrator"
+    ]
+   }
+  },
+  "/api/orchestrator/runs/{run_id}/execute": {
+   "post": {
+    "operationId": "execute_run_api_orchestrator_runs__run_id__execute_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Execute Run",
+    "tags": [
+     "orchestrator"
+    ]
+   }
+  },
+  "/api/orchestrator/runs/{run_id}/steps/{step_id}": {
+   "patch": {
+    "operationId": "patch_step_api_orchestrator_runs__run_id__steps__step_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "path",
+      "name": "step_id",
+      "required": true,
+      "schema": {
+       "title": "Step Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StepPatch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StepOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Patch Step",
+    "tags": [
+     "orchestrator"
     ]
    }
   },

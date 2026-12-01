@@ -37,6 +37,8 @@ CLAIM_STANCES = ("supports", "contradicts")
 RESEARCH_METHODS = ("research", "verify", "discover", "auto_verify", "multi_verify", "chat")
 UPSC_TOPIC_STATUSES = ("not_started", "in_progress", "completed")
 UPSC_EXAM_TYPES = ("Prelims", "Mains", "Sociology Optional", "CSAT")
+RUN_STATUSES = ("planned", "running", "completed", "failed", "cancelled")
+STEP_STATUSES = ("pending", "running", "done", "skipped", "failed")
 APPROVAL_STATUSES = ("pending", "approved", "rejected", "expired", "executed", "failed")
 
 
@@ -404,3 +406,44 @@ class AuditLog(Base):
     approval_id: Mapped[int | None] = mapped_column(ForeignKey("approvals.id"))
     details: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
     created_at: Mapped[datetime] = _created()
+
+
+class OrchestrationRun(Base):
+    """One goal planned across departments (blueprint diagrams 02 and 03); see app/orchestrator."""
+
+    __tablename__ = "orchestration_runs"
+    __table_args__ = (CheckConstraint(_in("status", RUN_STATUSES), name="status_valid"),)
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    user_id: Mapped[int] = _owner()
+    goal: Mapped[str] = mapped_column(Text)
+    options: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
+    plan_method: Mapped[str] = mapped_column(String(20))  # "ai" | "keyword" | "user"
+    status: Mapped[str] = mapped_column(String(20), default="planned")
+    result: Mapped[str | None] = mapped_column(Text)
+    ai_connected: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = _created()
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class OrchestrationStep(Base):
+    __tablename__ = "orchestration_steps"
+    __table_args__ = (
+        CheckConstraint(_in("status", STEP_STATUSES), name="status_valid"),
+        UniqueConstraint("run_id", "position", name="run_position"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    run_id: Mapped[int] = mapped_column(
+        ForeignKey("orchestration_runs.id", ondelete="CASCADE"), index=True
+    )
+    position: Mapped[int] = mapped_column(SmallInteger)
+    department_id: Mapped[str] = mapped_column(ForeignKey("departments.id"))
+    title: Mapped[str] = mapped_column(String(200))
+    instruction: Mapped[str] = mapped_column(Text)
+    needs_research: Mapped[bool] = mapped_column(Boolean, default=False)
+    status: Mapped[str] = mapped_column(String(20), default="pending")
+    output: Mapped[str | None] = mapped_column(Text)
+    sources: Mapped[int] = mapped_column(SmallInteger, default=0)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
