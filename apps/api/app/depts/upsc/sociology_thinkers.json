@@ -1,0 +1,82 @@
+{
+  "note": "Starter notes from standard Sociology textbooks. Check them against your own sources before using them in an answer; replace the examples with your own.",
+  "thinkers": [
+    {
+      "name": "Karl Marx",
+      "concepts": ["historical materialism", "mode of production", "base and superstructure", "class struggle", "surplus value", "alienation", "commodity fetishism"],
+      "works": ["The German Ideology (1846, with Engels)", "The Communist Manifesto (1848, with Engels)", "Capital, vol. 1 (1867)"],
+      "indian_examples": ["Caste and class overlapping in agrarian relations: landlord-tenant-labourer conflicts", "Gig and platform work as alienation: the worker has no control over product, process or pricing", "Land reform and tenancy struggles as class conflict in the countryside"],
+      "critics": ["Max Weber: class is one of three dimensions beside status and party", "Ralf Dahrendorf: authority, not only property, divides classes in post-capitalist society", "Karl Popper: criticised historicism, the idea of laws of historical development"]
+    },
+    {
+      "name": "Max Weber",
+      "concepts": ["verstehen", "ideal type", "social action", "traditional charismatic and legal-rational authority", "bureaucracy", "Protestant ethic and the spirit of capitalism", "class status and party", "rationalisation"],
+      "works": ["The Protestant Ethic and the Spirit of Capitalism (1905)", "Economy and Society (1922, posthumous)", "The Religion of India (1916-17)"],
+      "indian_examples": ["The civil services as legal-rational authority with rules, hierarchy and written records", "Charismatic authority in political and religious leadership, and its routinisation after the leader", "Caste groups (jati) as status groups, distinct from economic class"],
+      "critics": ["Marxist scholars: gives too little weight to material and economic conditions", "Robert Merton: bureaucracy also produces dysfunctions such as ritualism"]
+    },
+    {
+      "name": "Emile Durkheim",
+      "concepts": ["social fact", "mechanical and organic solidarity", "division of labour", "collective conscience", "anomie", "egoistic altruistic anomic and fatalistic suicide", "sacred and profane", "collective effervescence"],
+      "works": ["The Division of Labour in Society (1893)", "The Rules of Sociological Method (1895)", "Suicide (1897)", "The Elementary Forms of Religious Life (1912)"],
+      "indian_examples": ["Migration to industrial towns: weakening mechanical solidarity of kin and village, growth of organic solidarity of occupations", "Competitive-exam pressure and student suicides discussed through anomie and egoism", "Mass festivals and pilgrimages as collective effervescence"],
+      "critics": ["Conflict theorists: ignores power and inequality in explaining solidarity", "Robert Merton: developed anomie further into strain theory"]
+    },
+    {
+      "name": "Talcott Parsons",
+      "concepts": ["social system", "AGIL: adaptation, goal attainment, integration, latency", "pattern variables", "action theory", "functional prerequisites", "role and status"],
+      "works": ["The Structure of Social Action (1937)", "The Social System (1951)", "Toward a General Theory of Action (1951, with Edward Shils)"],
+      "indian_examples": ["Education system as a pattern-maintenance subsystem: transmitting values and skills", "Caste associations adapting to modern politics as an integrative mechanism"],
+      "critics": ["Conflict theorists such as C. Wright Mills: grand theory that neglects power, conflict and change", "Robert Merton: preferred middle-range theories to a single grand system"]
+    },
+    {
+      "name": "Robert K. Merton",
+      "concepts": ["manifest and latent functions", "dysfunction", "strain theory: conformity innovation ritualism retreatism rebellion", "middle-range theory", "reference group", "self-fulfilling prophecy", "role set"],
+      "works": ["Social Theory and Social Structure (1949)", "On Theoretical Sociology (1967)"],
+      "indian_examples": ["Innovation as a response to success pressure: cheating and paper-leak rackets in competitive exams", "Ritualism in routine file-pushing bureaucracy", "Latent function of coaching hubs: creating whole local economies beyond tutoring"],
+      "critics": ["Conflict theorists: the strain typology is too individual and leaves out power"]
+    },
+    {
+      "name": "George Herbert Mead",
+      "concepts": ["self: I and me", "taking the role of the other", "significant symbols", "generalised other", "play and game stages", "mind, self and society"],
+      "works": ["Mind, Self and Society (1934, compiled posthumously from lectures)"],
+      "indian_examples": ["A child learning family roles through play in a joint family, then the generalised other in school", "Identity formation in online communities among young people"],
+      "critics": ["Structural critics: pays little attention to power and social structure", "Difficult to test empirically"]
+    },
+    {
+      "name": "M. N. Srinivas",
+      "concepts": ["Sanskritisation", "dominant caste", "Westernisation", "village studies", "field view versus book view", "vote banks"],
+      "works": ["Religion and Society among the Coorgs of South India (1952)", "Social Change in Modern India (1966)", "The Remembered Village (1976)"],
+      "indian_examples": ["Groups adopting vegetarianism and ritual practices of higher castes to claim status", "Dominant landowning castes of a village holding numerical, economic and ritual-political power"],
+      "critics": ["Dalit and Marxist scholars: Sanskritisation accepts and reinforces the caste hierarchy", "Scholars who say it explains cultural mobility but not structural change"]
+    },
+    {
+      "name": "G. S. Ghurye",
+      "concepts": ["features of caste: segmental division, hierarchy, restrictions on food and contact, disabilities, occupation, endogamy", "Indology and the textual approach", "tribes as backward Hindus", "caste and race"],
+      "works": ["Caste and Race in India (1932)", "The Scheduled Tribes (1943)", "Indian Sadhus (1953)"],
+      "indian_examples": ["Endogamy persisting in marriage preferences and matrimonial advertisements", "The isolation versus assimilation debate on tribal policy"],
+      "critics": ["Verrier Elwin: argued for protecting tribal communities rather than assimilating them"]
+    },
+    {
+      "name": "A. R. Desai",
+      "concepts": ["Marxist interpretation of Indian nationalism", "state as an instrument of the dominant class", "peasant movements", "critique of the welfare state"],
+      "works": ["Social Background of Indian Nationalism (1948)", "Rural Sociology in India (1959)", "State and Society in India: Essays in Dissent (1975)"],
+      "indian_examples": ["Rise of the new middle class through colonial education and the growth of nationalism", "Rural distress and peasant struggles read through class relations"],
+      "critics": ["Non-Marxist scholars: economic reductionism, caste and culture get too little weight"]
+    },
+    {
+      "name": "S. C. Dube",
+      "concepts": ["the Indian village as a community", "community development", "tradition and change", "tribal development"],
+      "works": ["Indian Village (1955)", "India's Changing Villages (1958)", "Tribal Heritage of India (1977)"],
+      "indian_examples": ["Shamirpet village near Hyderabad: caste hierarchy, ritual and economic roles in one village", "Effects of community development programmes on village life"],
+      "critics": ["Later scholars questioning whether a village can be studied as a self-contained unit"]
+    },
+    {
+      "name": "Andre Beteille",
+      "concepts": ["caste, class and power as separate dimensions", "natural and social inequality", "weakening of caste hierarchy in village power", "backward classes and the new social order"],
+      "works": ["Caste, Class and Power (1965)", "Inequality among Men (1977)", "The Backward Classes in Contemporary India (1992)"],
+      "indian_examples": ["Sripuram in Tanjore: the old caste order loosening while class and political power gain weight", "Reservation and merit debates on the basis of inequality"],
+      "critics": []
+    }
+  ]
+}

@@ -2014,6 +2014,105 @@
     "title": "Discovery",
     "type": "object"
    },
+   "DrillAnswer": {
+    "additionalProperties": false,
+    "properties": {
+     "answer": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Answer",
+      "type": "string"
+     },
+     "concept": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Concept",
+      "type": "string"
+     },
+     "thinker_id": {
+      "title": "Thinker Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "thinker_id",
+     "concept",
+     "answer"
+    ],
+    "title": "DrillAnswer",
+    "type": "object"
+   },
+   "DrillCard": {
+    "properties": {
+     "concept": {
+      "title": "Concept",
+      "type": "string"
+     },
+     "hints": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Hints",
+      "type": "array"
+     },
+     "made_by": {
+      "title": "Made By",
+      "type": "string"
+     },
+     "question": {
+      "title": "Question",
+      "type": "string"
+     },
+     "thinker": {
+      "title": "Thinker",
+      "type": "string"
+     },
+     "thinker_id": {
+      "title": "Thinker Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "thinker_id",
+     "thinker",
+     "concept",
+     "question",
+     "hints",
+     "made_by"
+    ],
+    "title": "DrillCard",
+    "type": "object"
+   },
+   "DrillIn": {
+    "additionalProperties": false,
+    "properties": {
+     "concept": {
+      "anyOf": [
+       {
+        "maxLength": 300,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Concept"
+     },
+     "thinker_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Thinker Id"
+     }
+    },
+    "title": "DrillIn",
+    "type": "object"
+   },
    "DrillPromptIn": {
     "additionalProperties": false,
     "properties": {
@@ -2095,6 +2194,44 @@
      "notice"
     ],
     "title": "DrillPromptOut",
+    "type": "object"
+   },
+   "DrillResult": {
+    "properties": {
+     "ai_feedback": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ai Feedback"
+     },
+     "checks": {
+      "items": {
+       "$ref": "#/components/schemas/RuleCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+     },
+     "item_id": {
+      "title": "Item Id",
+      "type": "integer"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     }
+    },
+    "required": [
+     "item_id",
+     "score",
+     "checks",
+     "ai_feedback"
+    ],
+    "title": "DrillResult",
     "type": "object"
    },
    "DueDay": {
@@ -8799,6 +8936,40 @@
     "title": "OkrSummary",
     "type": "object"
    },
+   "OverlapRow": {
+    "properties": {
+     "gs_nodes": {
+      "items": {
+       "$ref": "#/components/schemas/SyllabusLink"
+      },
+      "title": "Gs Nodes",
+      "type": "array"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "optional_nodes": {
+      "items": {
+       "$ref": "#/components/schemas/SyllabusLink"
+      },
+      "title": "Optional Nodes",
+      "type": "array"
+     },
+     "thinker_id": {
+      "title": "Thinker Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "thinker_id",
+     "name",
+     "optional_nodes",
+     "gs_nodes"
+    ],
+    "title": "OverlapRow",
+    "type": "object"
+   },
    "PaperCoverage": {
     "properties": {
      "by_status": {
@@ -10665,6 +10836,29 @@
     "title": "Rubric",
     "type": "object"
    },
+   "RuleCheck": {
+    "properties": {
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "passed": {
+      "title": "Passed",
+      "type": "boolean"
+     },
+     "tip": {
+      "title": "Tip",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "passed",
+     "tip"
+    ],
+    "title": "RuleCheck",
+    "type": "object"
+   },
    "SecurityOverviewOut": {
     "properties": {
      "active_sessions": {
@@ -10699,6 +10893,29 @@
      "active_sessions"
     ],
     "title": "SecurityOverviewOut",
+    "type": "object"
+   },
+   "SeedOut": {
+    "properties": {
+     "created": {
+      "title": "Created",
+      "type": "integer"
+     },
+     "existing": {
+      "title": "Existing",
+      "type": "integer"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "required": [
+     "created",
+     "existing",
+     "note"
+    ],
+    "title": "SeedOut",
     "type": "object"
    },
    "SeedResult": {
@@ -11184,6 +11401,32 @@
      "notice"
     ],
     "title": "SuggestedNodes",
+    "type": "object"
+   },
+   "SyllabusLink": {
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "matched": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Matched",
+      "type": "array"
+     },
+     "official_text": {
+      "title": "Official Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "official_text",
+     "matched"
+    ],
+    "title": "SyllabusLink",
     "type": "object"
    },
    "TimeAudit": {
@@ -21672,6 +21915,138 @@
      }
     },
     "summary": "Suggest Nodes",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/sociology/check": {
+   "post": {
+    "description": "Check an answer: four rule checks always, plus an examiner's view with a real AI.",
+    "operationId": "check_api_d_upsc_sociology_check_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DrillAnswer"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DrillResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Check",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/sociology/drill": {
+   "post": {
+    "description": "A concept-to-Indian-example question: the one you ask for, else your least-practised.",
+    "operationId": "drill_api_d_upsc_sociology_drill_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DrillIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DrillCard"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Drill",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/sociology/overlap": {
+   "get": {
+    "description": "Where each thinker appears in the Sociology papers and in GS1 (overlap credit).",
+    "operationId": "overlap_api_d_upsc_sociology_overlap_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/OverlapRow"
+         },
+         "title": "Response Overlap Api D Upsc Sociology Overlap Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Overlap",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/sociology/seed": {
+   "post": {
+    "description": "Add the starter thinkers you don't have yet. Never changes a thinker you already have.",
+    "operationId": "seed_api_d_upsc_sociology_seed_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeedOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Seed",
     "tags": [
      "upsc"
     ]

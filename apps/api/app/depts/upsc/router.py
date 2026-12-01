@@ -67,6 +67,8 @@ from app.depts.upsc.schemas import (
     TrendPoint,
     UnitOut,
 )
+from app.depts.upsc.sociology import DrillRecord, Thinker
+from app.depts.upsc.sociology_router import router as sociology_router
 from app.depts.upsc.syllabus import PAPERS, bundled_nodes, source_url, syllabus_year
 from app.models import DepartmentItem, UpscRevision
 
@@ -83,6 +85,8 @@ router = kit.items_router(
         "mistake": Mistake,
         "exam_event": ExamEvent,
         "study_note": StudyNote,
+        "thinker": Thinker,
+        "sociology_drill": DrillRecord,
     },
 )
 
@@ -652,3 +656,4 @@ def mark_revised(
 
 
 router.include_router(mentor_router)
+router.include_router(sociology_router)

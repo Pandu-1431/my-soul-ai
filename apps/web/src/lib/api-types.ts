@@ -3025,6 +3025,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/upsc/sociology/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check
+         * @description Check an answer: four rule checks always, plus an examiner's view with a real AI.
+         */
+        post: operations["check_api_d_upsc_sociology_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/sociology/drill": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Drill
+         * @description A concept-to-Indian-example question: the one you ask for, else your least-practised.
+         */
+        post: operations["drill_api_d_upsc_sociology_drill_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/sociology/overlap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Overlap
+         * @description Where each thinker appears in the Sociology papers and in GS1 (overlap credit).
+         */
+        get: operations["overlap_api_d_upsc_sociology_overlap_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/sociology/seed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Seed
+         * @description Add the starter thinkers you don't have yet. Never changes a thinker you already have.
+         */
+        post: operations["seed_api_d_upsc_sociology_seed_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/upsc/syllabus/{item_id}/revised": {
         parameters: {
             query?: never;
@@ -4291,6 +4371,37 @@ export interface components {
             /** Question */
             question: string;
         };
+        /** DrillAnswer */
+        DrillAnswer: {
+            /** Answer */
+            answer: string;
+            /** Concept */
+            concept: string;
+            /** Thinker Id */
+            thinker_id: number;
+        };
+        /** DrillCard */
+        DrillCard: {
+            /** Concept */
+            concept: string;
+            /** Hints */
+            hints: string[];
+            /** Made By */
+            made_by: string;
+            /** Question */
+            question: string;
+            /** Thinker */
+            thinker: string;
+            /** Thinker Id */
+            thinker_id: number;
+        };
+        /** DrillIn */
+        DrillIn: {
+            /** Concept */
+            concept?: string | null;
+            /** Thinker Id */
+            thinker_id?: number | null;
+        };
         /** DrillPromptIn */
         DrillPromptIn: {
             /**
@@ -4323,6 +4434,17 @@ export interface components {
             notice: string | null;
             /** Prompt */
             prompt: string;
+        };
+        /** DrillResult */
+        DrillResult: {
+            /** Ai Feedback */
+            ai_feedback: string | null;
+            /** Checks */
+            checks: components["schemas"]["RuleCheck"][];
+            /** Item Id */
+            item_id: number;
+            /** Score */
+            score: number;
         };
         /** DueDay */
         DueDay: {
@@ -6710,6 +6832,17 @@ export interface components {
              */
             start: string;
         };
+        /** OverlapRow */
+        OverlapRow: {
+            /** Gs Nodes */
+            gs_nodes: components["schemas"]["SyllabusLink"][];
+            /** Name */
+            name: string;
+            /** Optional Nodes */
+            optional_nodes: components["schemas"]["SyllabusLink"][];
+            /** Thinker Id */
+            thinker_id: number;
+        };
         /** PaperCoverage */
         PaperCoverage: {
             /** By Status */
@@ -7381,6 +7514,15 @@ export interface components {
             /** Structure */
             structure: number;
         };
+        /** RuleCheck */
+        RuleCheck: {
+            /** Name */
+            name: string;
+            /** Passed */
+            passed: boolean;
+            /** Tip */
+            tip: string;
+        };
         /** SecurityOverviewOut */
         SecurityOverviewOut: {
             /** Active Sessions */
@@ -7395,6 +7537,15 @@ export interface components {
             pending_approvals: number;
             /** Share Memories With Ai */
             share_memories_with_ai: boolean;
+        };
+        /** SeedOut */
+        SeedOut: {
+            /** Created */
+            created: number;
+            /** Existing */
+            existing: number;
+            /** Note */
+            note: string;
         };
         /** SeedResult */
         SeedResult: {
@@ -7574,6 +7725,15 @@ export interface components {
             summary: string;
             /** Unscheduled */
             unscheduled: number[];
+        };
+        /** SyllabusLink */
+        SyllabusLink: {
+            /** Code */
+            code: string;
+            /** Matched */
+            matched: string[];
+            /** Official Text */
+            official_text: string;
         };
         /** TimeAudit */
         TimeAudit: {
@@ -14208,6 +14368,112 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_api_d_upsc_sociology_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DrillAnswer"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DrillResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    drill_api_d_upsc_sociology_drill_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DrillIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DrillCard"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    overlap_api_d_upsc_sociology_overlap_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OverlapRow"][];
+                };
+            };
+        };
+    };
+    seed_api_d_upsc_sociology_seed_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeedOut"];
                 };
             };
         };
