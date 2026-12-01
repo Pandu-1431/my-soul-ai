@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 
 import { PageHeader } from "@/components/app-shell";
@@ -23,7 +24,19 @@ const STEP_STYLE: Record<string, string> = {
 
 const POLL_MS = 1500;
 
-function StepCard({ run, step, editable, onChange }: { run: Run; step: Step; editable: boolean; onChange: () => void }) {
+function StepCard({
+  run,
+  step,
+  editable,
+  names,
+  onChange,
+}: {
+  run: Run;
+  step: Step;
+  editable: boolean;
+  names: Record<string, string>;
+  onChange: () => void;
+}) {
   const [text, setText] = useState(step.instruction);
   const [error, setError] = useState("");
   const skipped = step.status === "skipped";
@@ -52,6 +65,12 @@ function StepCard({ run, step, editable, onChange }: { run: Run; step: Step; edi
         {step.needs_research && <span className="rounded bg-background px-1.5 py-0.5 text-[11px] text-muted">research</span>}
         <span className={cx("ml-auto rounded px-1.5 py-0.5 text-[11px]", STEP_STYLE[step.status])}>{step.status}</span>
       </div>
+      {(step.receives_from?.length ?? 0) > 0 && (
+        <p className="mt-1 text-xs text-muted">
+          Receives from{" "}
+          {step.receives_from?.map((l) => `${names[l.department_id] ?? l.department_id} (${l.label})`).join(", ")}
+        </p>
+      )}
       {editable && !skipped ? (
         <>
           <textarea
@@ -89,9 +108,10 @@ function StepCard({ run, step, editable, onChange }: { run: Run; step: Step; edi
   );
 }
 
-function RunView({ run, onChange }: { run: Run; onChange: (run?: Run) => void }) {
+function RunView({ run, names, onChange }: { run: Run; names: Record<string, string>; onChange: (run?: Run) => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [proposed, setProposed] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const { finished, total } = runProgress(run.steps);
   const planned = run.status === "planned";
@@ -121,6 +141,28 @@ function RunView({ run, onChange }: { run: Run; onChange: (run?: Run) => void })
       onChange(await unwrap(api.POST("/api/orchestrator/runs/{run_id}/cancel", { params: { path: { run_id: run.id } } })));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not cancel");
+    }
+  }
+
+  async function addStep(department_id: string) {
+    setError("");
+    try {
+      await unwrap(
+        api.POST("/api/orchestrator/runs/{run_id}/steps", { params: { path: { run_id: run.id } }, body: { department_id } }),
+      );
+      reload();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not add that step");
+    }
+  }
+
+  async function remember() {
+    setError("");
+    try {
+      await unwrap(api.POST("/api/orchestrator/runs/{run_id}/remember", { params: { path: { run_id: run.id } } }));
+      setProposed(true);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not propose that");
     }
   }
 
@@ -155,12 +197,45 @@ function RunView({ run, onChange }: { run: Run; onChange: (run?: Run) => void })
       </Card>
       <ol className="flex flex-col gap-3">
         {run.steps.map((s) => (
-          <StepCard key={`${s.id}-${s.status}`} run={run} step={s} editable={planned && !busy} onChange={reload} />
+          <StepCard key={`${s.id}-${s.status}`} run={run} step={s} editable={planned && !busy} names={names} onChange={reload} />
         ))}
       </ol>
+      {planned && !busy && (run.suggested?.length ?? 0) > 0 && (
+        <Card title="Departments that work well with this plan">
+          <div className="flex flex-wrap gap-2">
+            {run.suggested?.map((l) => (
+              <button
+                key={l.department_id}
+                onClick={() => void addStep(l.department_id)}
+                className="rounded-full border border-border px-2.5 py-1 text-xs text-muted hover:bg-background"
+                title={`Linked to ${names[l.because ?? ""] ?? l.because}`}
+              >
+                + {names[l.department_id] ?? l.department_id} · {l.label}
+              </button>
+            ))}
+          </div>
+        </Card>
+      )}
       {run.result && (
         <Card title="Final answer">
           <Markdown>{run.result}</Markdown>
+          {run.status === "completed" && (
+            <div className="mt-3 border-t border-border pt-3 text-sm">
+              {proposed ? (
+                <span className="text-muted">
+                  Sent for your approval. Nothing is saved until you approve it in{" "}
+                  <Link href="/approvals" className="text-accent">
+                    Approvals
+                  </Link>
+                  .
+                </span>
+              ) : (
+                <Button variant="ghost" onClick={() => void remember()}>
+                  Propose saving this outcome to memory
+                </Button>
+              )}
+            </div>
+          )}
         </Card>
       )}
     </div>
@@ -170,6 +245,8 @@ function RunView({ run, onChange }: { run: Run; onChange: (run?: Run) => void })
 export default function CommandPage() {
   const departments = useApi(() => unwrap(api.GET("/api/departments")));
   const runs = useApi(() => unwrap(api.GET("/api/orchestrator/runs")));
+  const templates = useApi(() => unwrap(api.GET("/api/orchestrator/templates")));
+  const [template, setTemplate] = useState<string | null>(null);
   const [run, setRun] = useState<Run | null>(null);
   const [goal, setGoal] = useState("");
   const [chosen, setChosen] = useState<string[]>([]);
@@ -187,7 +264,7 @@ export default function CommandPage() {
       setRun(
         await unwrap(
           api.POST("/api/orchestrator/runs", {
-            body: { goal, departments: chosen, research, priority, deadline: deadline || null },
+            body: { goal, departments: template ? [] : chosen, template, research, priority, deadline: deadline || null },
           }),
         ),
       );
@@ -208,6 +285,7 @@ export default function CommandPage() {
     }
   }
 
+  const names = Object.fromEntries((departments.data ?? []).map((d) => [d.id, d.name]));
   const toggle = (id: string) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
 
   return (
@@ -227,7 +305,30 @@ export default function CommandPage() {
                   onChange={(e) => setGoal(e.target.value)}
                 />
               </Field>
-              <fieldset>
+              {templates.data && templates.data.length > 0 && (
+                <fieldset>
+                  <legend className="mb-1 text-sm text-muted">Ready-made plan (optional)</legend>
+                  <div className="flex flex-wrap gap-1.5">
+                    {templates.data.map((t) => (
+                      <button
+                        type="button"
+                        key={t.id}
+                        aria-pressed={template === t.id}
+                        title={t.description}
+                        onClick={() => setTemplate(template === t.id ? null : t.id)}
+                        className={cx(
+                          "rounded-full border px-2.5 py-1 text-xs",
+                          template === t.id ? "border-accent bg-accent-soft text-accent" : "border-border text-muted hover:bg-background",
+                        )}
+                      >
+                        {t.name}
+                      </button>
+                    ))}
+                  </div>
+                  {template && <p className="mt-1 text-xs text-muted">{templates.data.find((t) => t.id === template)?.description}</p>}
+                </fieldset>
+              )}
+              <fieldset disabled={template !== null} className={cx(template !== null && "opacity-50")}>
                 <legend className="mb-1 text-sm text-muted">Departments (leave empty to let the brain choose)</legend>
                 <div className="flex flex-wrap gap-1.5">
                   {departments.data?.map((d) => (
@@ -288,6 +389,7 @@ export default function CommandPage() {
           {run ? (
             <RunView
               run={run}
+              names={names}
               onChange={(next) => {
                 if (next) setRun(next);
                 runs.reload();

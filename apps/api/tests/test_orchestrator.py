@@ -187,3 +187,126 @@ def test_unusable_ai_plan_falls_back_to_keywords(
         settings.return_value.ai_provider = "gemini"
         run = plan(client, goal="UPSC polity revision")
     assert run["plan_method"] == "keyword"
+
+
+# O3: templates, collaboration links, hand-offs, memory write-back
+
+
+def test_templates_use_only_real_departments_and_edges_are_valid(db: Session) -> None:
+    from app.orchestrator.links import EDGES, partners
+    from app.orchestrator.templates import TEMPLATES
+
+    known = {d.id for d in db.query(Department)}
+    for template in TEMPLATES:
+        assert 2 <= len(template.steps) <= 6
+        assert {s[0] for s in template.steps} <= known
+        assert all("{goal}" in s[2] for s in template.steps)
+    assert {d for a, b, _ in EDGES for d in (a, b)} <= known
+    assert partners("newspaper") == {
+        "global_intelligence": "Current affairs",
+        "upsc": "Syllabus relevance",
+    }
+
+
+def test_template_plan_fills_in_the_goal(client: TestClient) -> None:
+    listed = {t["id"]: t for t in client.get("/api/orchestrator/templates").json()}
+    assert {"upsc_week", "f9_launch", "ngo_event"} <= set(listed)
+    run = plan(client, goal="Clear polity this week", template="upsc_week")
+    assert run["plan_method"] == "template"
+    assert [s["department_id"] for s in run["steps"]] == listed["upsc_week"]["departments"]
+    assert all("Clear polity this week" in s["instruction"] for s in run["steps"])
+    assert not any(s["needs_research"] for s in run["steps"])  # research switched off
+    researched = plan(client, template="upsc_week", research=True)
+    assert [s["needs_research"] for s in researched["steps"]] == [False, True, False, False]
+
+
+def test_template_conflicts_are_rejected(client: TestClient) -> None:
+    body = {"goal": "x", "template": "nope"}
+    assert client.post("/api/orchestrator/runs", json=body).status_code == 422
+    both = {"goal": "x", "template": "upsc_week", "departments": ["f9"]}
+    assert client.post("/api/orchestrator/runs", json=both).status_code == 422
+
+
+def test_run_shows_receiving_links_and_suggests_partners(client: TestClient) -> None:
+    run = plan(client, departments=["newspaper", "upsc"])
+    first, second = run["steps"]
+    assert first["receives_from"] == []
+    assert [(r["department_id"], r["label"]) for r in second["receives_from"]] == [
+        ("newspaper", "Syllabus relevance")
+    ]
+    suggested = {s["department_id"]: s for s in run["suggested"]}
+    assert suggested["global_intelligence"]["because"] == "newspaper"
+    assert "progress" in suggested and "newspaper" not in suggested and "upsc" not in suggested
+
+
+def test_add_suggested_step_before_run_only(client: TestClient) -> None:
+    run = plan(client, departments=["upsc"])
+    base = f"/api/orchestrator/runs/{run['id']}"
+    added = client.post(f"{base}/steps", json={"department_id": "progress"})
+    assert added.status_code == 201 and added.json()["position"] == 2
+    assert client.post(f"{base}/steps", json={"department_id": "nope"}).status_code == 422
+    shown = client.get(base).json()
+    assert [s["department_id"] for s in shown["steps"]] == ["upsc", "progress"]
+    assert "progress" not in {s["department_id"] for s in shown["suggested"]}
+    client.post(f"{base}/execute")
+    assert client.post(f"{base}/steps", json={"department_id": "f9"}).status_code == 409
+
+
+def test_step_limit_applies_to_added_steps(client: TestClient) -> None:
+    run = plan(client, departments=["upsc", "f9", "ngo", "career", "finance", "creative"])
+    path = f"/api/orchestrator/runs/{run['id']}/steps"
+    assert client.post(path, json={"department_id": "progress"}).status_code == 422
+
+
+def test_linked_department_output_comes_first_and_is_labelled(client: TestClient) -> None:
+    seen: list[str] = []
+
+    def fake(messages: list[dict[str, str]], *a: object, **k: object) -> Reply:
+        seen.append("\n".join(m["content"] for m in messages))
+        return Reply(f"output-{len(seen)}", "fake", connected=True)
+
+    run = plan(client, departments=["f9", "newspaper", "upsc"])
+    with patch("app.orchestrator.runner.generate", fake):
+        client.post(f"/api/orchestrator/runs/{run['id']}/execute")
+    third = seen[2]  # upsc: newspaper is linked, f9 is not
+    assert third.index("output-2") < third.index("output-1")
+    assert "[newspaper] (linked department: Syllabus relevance)" in third
+    assert "[f9] " in third and "[f9] (linked" not in third
+
+
+def test_remember_proposes_a_memory_but_saves_nothing_until_approved(
+    client: TestClient, db: Session, owner: User
+) -> None:
+    from app.models import Approval, Memory
+
+    run = plan(client, departments=["upsc"])
+    base = f"/api/orchestrator/runs/{run['id']}"
+    assert client.post(f"{base}/remember").status_code == 409  # not completed yet
+    done = client.post(f"{base}/execute").json()
+    response = client.post(f"{base}/remember")
+    assert response.status_code == 201
+    approval = db.get(Approval, response.json()["approval_id"])
+    assert approval and approval.status == "pending" and approval.user_id == owner.id
+    assert approval.action_type == "memory.create"
+    assert approval.payload["content"] == done["result"] and approval.payload["type"] == "project"
+    assert db.query(Memory).filter(Memory.user_id == owner.id).count() == 0
+    approved = client.post(
+        f"/api/approvals/{approval.id}/approve", json={"fingerprint": approval.payload_fingerprint}
+    )
+    assert approved.status_code == 200
+    saved = db.query(Memory).filter(Memory.user_id == owner.id).one()
+    assert saved.source == "orchestrator"
+
+
+def test_cannot_touch_someone_elses_run(client: TestClient, db: Session) -> None:
+    other = User(email="o3-other@example.com")
+    db.add(other)
+    db.flush()
+    run = OrchestrationRun(
+        user_id=other.id, goal="g", plan_method="user", status="completed", result="r"
+    )
+    db.add(run)
+    db.flush()
+    base = f"/api/orchestrator/runs/{run.id}"
+    assert client.post(f"{base}/remember").status_code == 404
+    assert client.post(f"{base}/steps", json={"department_id": "upsc"}).status_code == 404

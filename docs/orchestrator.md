@@ -24,3 +24,9 @@ Turns one goal into a plan of department steps, runs them in order, and combines
 ## Next
 O2 Command Center UI with per-step decision gates, O3 department hand-offs and plan templates,
 O4 scheduled runs.
+
+## O3 additions
+- `GET /templates`; `POST /runs` accepts `template` (not combined with `departments`).
+- Runs report `receives_from` per step and `suggested` partner departments (diagram 03 links);
+  `POST /runs/{id}/steps` adds one before the run starts (max 6 steps).
+- `POST /runs/{id}/remember` proposes a `memory.create` approval for a completed run's outcome.

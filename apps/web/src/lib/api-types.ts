@@ -3288,6 +3288,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/orchestrator/runs/{run_id}/remember": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Remember Run
+         * @description Propose saving the outcome as a memory. It appears in Approvals; nothing is saved yet.
+         */
+        post: operations["remember_run_api_orchestrator_runs__run_id__remember_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orchestrator/runs/{run_id}/steps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Step */
+        post: operations["add_step_api_orchestrator_runs__run_id__steps_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/orchestrator/runs/{run_id}/steps/{step_id}": {
         parameters: {
             query?: never;
@@ -3303,6 +3340,23 @@ export interface paths {
         head?: never;
         /** Patch Step */
         patch: operations["patch_step_api_orchestrator_runs__run_id__steps__step_id__patch"];
+        trace?: never;
+    };
+    "/api/orchestrator/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Templates */
+        get: operations["list_templates_api_orchestrator_templates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/research": {
@@ -5724,6 +5778,15 @@ export interface components {
                 [key: string]: number;
             };
         };
+        /** LinkOut */
+        LinkOut: {
+            /** Because */
+            because?: string | null;
+            /** Department Id */
+            department_id: string;
+            /** Label */
+            label: string;
+        };
         /** LoginIn */
         LoginIn: {
             /** Email */
@@ -6913,6 +6976,8 @@ export interface components {
              * @default false
              */
             research?: boolean;
+            /** Template */
+            template?: string | null;
         };
         /** PortfolioOut */
         PortfolioOut: {
@@ -7347,6 +7412,11 @@ export interface components {
             /** Text */
             text: string;
         };
+        /** RememberOut */
+        RememberOut: {
+            /** Approval Id */
+            approval_id: number;
+        };
         /** RememberSignalIn */
         RememberSignalIn: {
             /**
@@ -7517,6 +7587,11 @@ export interface components {
             status: string;
             /** Steps */
             steps: components["schemas"]["StepOut"][];
+            /**
+             * Suggested
+             * @default []
+             */
+            suggested?: components["schemas"]["LinkOut"][];
         };
         /** RunSummary */
         RunSummary: {
@@ -7665,6 +7740,13 @@ export interface components {
             /** Wpm */
             wpm: number;
         };
+        /** StepAdd */
+        StepAdd: {
+            /** Department Id */
+            department_id: string;
+            /** Instruction */
+            instruction?: string | null;
+        };
         /** StepOut */
         StepOut: {
             /** Department Id */
@@ -7681,6 +7763,11 @@ export interface components {
             output: string | null;
             /** Position */
             position: number;
+            /**
+             * Receives From
+             * @default []
+             */
+            receives_from?: components["schemas"]["LinkOut"][];
             /** Sources */
             sources: number;
             /** Started At */
@@ -7757,6 +7844,17 @@ export interface components {
             summary: string;
             /** Unscheduled */
             unscheduled: number[];
+        };
+        /** TemplateOut */
+        TemplateOut: {
+            /** Departments */
+            departments: string[];
+            /** Description */
+            description: string;
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
         };
         /** TimeAudit */
         TimeAudit: {
@@ -15057,6 +15155,72 @@ export interface operations {
             };
         };
     };
+    remember_run_api_orchestrator_runs__run_id__remember_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RememberOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_step_api_orchestrator_runs__run_id__steps_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StepAdd"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StepOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     patch_step_api_orchestrator_runs__run_id__steps__step_id__patch: {
         parameters: {
             query?: never;
@@ -15089,6 +15253,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_templates_api_orchestrator_templates_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateOut"][];
                 };
             };
         };

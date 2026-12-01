@@ -5564,6 +5564,35 @@
     "title": "LevelsOut",
     "type": "object"
    },
+   "LinkOut": {
+    "properties": {
+     "because": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Because"
+     },
+     "department_id": {
+      "title": "Department Id",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     }
+    },
+    "required": [
+     "department_id",
+     "label"
+    ],
+    "title": "LinkOut",
+    "type": "object"
+   },
    "LoginIn": {
     "properties": {
      "email": {
@@ -9129,6 +9158,18 @@
       "default": false,
       "title": "Research",
       "type": "boolean"
+     },
+     "template": {
+      "anyOf": [
+       {
+        "maxLength": 40,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Template"
      }
     },
     "required": [
@@ -10374,6 +10415,19 @@
     "title": "RememberIn",
     "type": "object"
    },
+   "RememberOut": {
+    "properties": {
+     "approval_id": {
+      "title": "Approval Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "approval_id"
+    ],
+    "title": "RememberOut",
+    "type": "object"
+   },
    "RememberSignalIn": {
     "additionalProperties": false,
     "properties": {
@@ -10776,6 +10830,14 @@
        "$ref": "#/components/schemas/StepOut"
       },
       "title": "Steps",
+      "type": "array"
+     },
+     "suggested": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/LinkOut"
+      },
+      "title": "Suggested",
       "type": "array"
      }
     },
@@ -11181,6 +11243,34 @@
     "title": "SpeakingStat",
     "type": "object"
    },
+   "StepAdd": {
+    "additionalProperties": false,
+    "properties": {
+     "department_id": {
+      "maxLength": 40,
+      "title": "Department Id",
+      "type": "string"
+     },
+     "instruction": {
+      "anyOf": [
+       {
+        "maxLength": 2000,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instruction"
+     }
+    },
+    "required": [
+     "department_id"
+    ],
+    "title": "StepAdd",
+    "type": "object"
+   },
    "StepOut": {
     "properties": {
      "department_id": {
@@ -11225,6 +11315,14 @@
      "position": {
       "title": "Position",
       "type": "integer"
+     },
+     "receives_from": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/LinkOut"
+      },
+      "title": "Receives From",
+      "type": "array"
      },
      "sources": {
       "title": "Sources",
@@ -11459,6 +11557,37 @@
      "notice"
     ],
     "title": "SuggestedNodes",
+    "type": "object"
+   },
+   "TemplateOut": {
+    "properties": {
+     "departments": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Departments",
+      "type": "array"
+     },
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "description",
+     "departments"
+    ],
+    "title": "TemplateOut",
     "type": "object"
    },
    "TimeAudit": {
@@ -22927,6 +23056,101 @@
     ]
    }
   },
+  "/api/orchestrator/runs/{run_id}/remember": {
+   "post": {
+    "description": "Propose saving the outcome as a memory. It appears in Approvals; nothing is saved yet.",
+    "operationId": "remember_run_api_orchestrator_runs__run_id__remember_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RememberOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Remember Run",
+    "tags": [
+     "orchestrator"
+    ]
+   }
+  },
+  "/api/orchestrator/runs/{run_id}/steps": {
+   "post": {
+    "operationId": "add_step_api_orchestrator_runs__run_id__steps_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StepAdd"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StepOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Step",
+    "tags": [
+     "orchestrator"
+    ]
+   }
+  },
   "/api/orchestrator/runs/{run_id}/steps/{step_id}": {
    "patch": {
     "operationId": "patch_step_api_orchestrator_runs__run_id__steps__step_id__patch",
@@ -22983,6 +23207,31 @@
      }
     },
     "summary": "Patch Step",
+    "tags": [
+     "orchestrator"
+    ]
+   }
+  },
+  "/api/orchestrator/templates": {
+   "get": {
+    "operationId": "list_templates_api_orchestrator_templates_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/TemplateOut"
+         },
+         "title": "Response List Templates Api Orchestrator Templates Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Templates",
     "tags": [
      "orchestrator"
     ]
