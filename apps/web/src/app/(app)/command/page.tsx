@@ -40,6 +40,7 @@ function StepCard({
   const [text, setText] = useState(step.instruction);
   const [error, setError] = useState("");
   const skipped = step.status === "skipped";
+  const canEdit = editable && (step.status === "pending" || skipped);
 
   async function patch(body: { instruction?: string; skip?: boolean }) {
     setError("");
@@ -71,7 +72,7 @@ function StepCard({
           {step.receives_from?.map((l) => `${names[l.department_id] ?? l.department_id} (${l.label})`).join(", ")}
         </p>
       )}
-      {editable && !skipped ? (
+      {canEdit && !skipped ? (
         <>
           <textarea
             className={cx(inputClass, "mt-3 min-h-20")}
@@ -92,7 +93,7 @@ function StepCard({
       ) : (
         <p className="mt-2 text-sm text-muted">{step.instruction}</p>
       )}
-      {editable && skipped && (
+      {canEdit && skipped && (
         <Button variant="ghost" className="mt-2" onClick={() => void patch({ skip: false })}>
           Include again
         </Button>
@@ -115,6 +116,7 @@ function RunView({ run, names, onChange }: { run: Run; names: Record<string, str
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const { finished, total } = runProgress(run.steps);
   const planned = run.status === "planned";
+  const paused = run.status === "paused";
 
   async function execute() {
     setBusy(true);
@@ -131,6 +133,20 @@ function RunView({ run, names, onChange }: { run: Run; names: Record<string, str
       setError(e instanceof Error ? e.message : "The run could not be started");
     } finally {
       if (timer.current) clearInterval(timer.current);
+      setBusy(false);
+    }
+  }
+
+  async function decide(stop: boolean) {
+    setBusy(true);
+    setError("");
+    try {
+      onChange(
+        await unwrap(api.POST("/api/orchestrator/runs/{run_id}/continue", { params: { path: { run_id: run.id } }, body: { stop } })),
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not continue");
+    } finally {
       setBusy(false);
     }
   }
@@ -192,12 +208,21 @@ function RunView({ run, names, onChange }: { run: Run; names: Record<string, str
             <span className="self-center text-xs text-muted">Edit or skip steps first if you like. Nothing runs until you press Run.</span>
           </div>
         )}
+        {paused && !busy && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button onClick={() => void decide(false)}>Continue with the next step</Button>
+            <Button variant="ghost" onClick={() => void decide(true)}>
+              Stop here and answer
+            </Button>
+            <span className="self-center text-xs text-muted">Paused for your decision. Edit or skip the remaining steps first if you like.</span>
+          </div>
+        )}
         {busy && <div className="mt-3"><Spinner label="Departments are working" /></div>}
         <ErrorText>{error}</ErrorText>
       </Card>
       <ol className="flex flex-col gap-3">
         {run.steps.map((s) => (
-          <StepCard key={`${s.id}-${s.status}`} run={run} step={s} editable={planned && !busy} names={names} onChange={reload} />
+          <StepCard key={`${s.id}-${s.status}`} run={run} step={s} editable={(planned || paused) && !busy} names={names} onChange={reload} />
         ))}
       </ol>
       {planned && !busy && (run.suggested?.length ?? 0) > 0 && (
@@ -251,6 +276,7 @@ export default function CommandPage() {
   const [goal, setGoal] = useState("");
   const [chosen, setChosen] = useState<string[]>([]);
   const [research, setResearch] = useState(false);
+  const [pause, setPause] = useState(false);
   const [priority, setPriority] = useState<Priority>("normal");
   const [deadline, setDeadline] = useState("");
   const [planning, setPlanning] = useState(false);
@@ -264,7 +290,7 @@ export default function CommandPage() {
       setRun(
         await unwrap(
           api.POST("/api/orchestrator/runs", {
-            body: { goal, departments: template ? [] : chosen, template, research, priority, deadline: deadline || null },
+            body: { goal, departments: template ? [] : chosen, template, research, priority, deadline: deadline || null, pause_between_steps: pause },
           }),
         ),
       );
@@ -273,6 +299,16 @@ export default function CommandPage() {
       setError(e instanceof Error ? e.message : "Could not plan that");
     } finally {
       setPlanning(false);
+    }
+  }
+
+  async function openBrief() {
+    setError("");
+    try {
+      setRun(await unwrap(api.POST("/api/orchestrator/brief")));
+      runs.reload();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not prepare the brief");
     }
   }
 
@@ -293,6 +329,9 @@ export default function CommandPage() {
       <PageHeader title="Command Center" subtitle="Give one goal. The brain plans it across departments, you review, then it runs." />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 px-4 pb-8 md:px-8 lg:grid-cols-[22rem_minmax(0,1fr)]">
         <div className="flex flex-col gap-4 self-start">
+          <Card title="Today" action={<Button variant="ghost" onClick={() => void openBrief()}>Daily brief</Button>}>
+            <p className="text-sm text-muted">Priorities and a time-blocked day built from your due revisions and pending approvals.</p>
+          </Card>
           <Card title="New goal">
             <form onSubmit={(e) => void plan(e)} className="flex flex-col gap-3">
               <Field label="What do you want done?">
@@ -362,6 +401,10 @@ export default function CommandPage() {
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" checked={research} onChange={(e) => setResearch(e.target.checked)} />
                 Research each step from public sources
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={pause} onChange={(e) => setPause(e.target.checked)} />
+                Pause after each step so I can decide
               </label>
               <ErrorText>{error}</ErrorText>
               <Button type="submit" disabled={planning || !goal.trim()}>

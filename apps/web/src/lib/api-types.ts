@@ -3216,6 +3216,26 @@ export interface paths {
         patch: operations["update_memory_api_memories__memory_id__patch"];
         trace?: never;
     };
+    "/api/orchestrator/brief": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Daily Brief
+         * @description Today's brief as a planned run (the same run is returned if it already exists).
+         */
+        post: operations["daily_brief_api_orchestrator_brief_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/orchestrator/runs": {
         parameters: {
             query?: never;
@@ -3265,6 +3285,26 @@ export interface paths {
         put?: never;
         /** Cancel Run */
         post: operations["cancel_run_api_orchestrator_runs__run_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orchestrator/runs/{run_id}/continue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Continue Run
+         * @description Decide for a paused run: carry on with the next step, or stop here.
+         */
+        post: operations["continue_run_api_orchestrator_runs__run_id__continue_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4105,6 +4145,14 @@ export interface components {
             weeks: number;
             /** Weeks Met */
             weeks_met: number;
+        };
+        /** ContinueIn */
+        ContinueIn: {
+            /**
+             * Stop
+             * @default false
+             */
+            stop?: boolean;
         };
         /** ContrastIn */
         ContrastIn: {
@@ -6965,6 +7013,11 @@ export interface components {
             departments?: string[];
             /** Goal */
             goal: string;
+            /**
+             * Pause Between Steps
+             * @default false
+             */
+            pause_between_steps?: boolean;
             /**
              * Priority
              * @default normal
@@ -14998,6 +15051,26 @@ export interface operations {
             };
         };
     };
+    daily_brief_api_orchestrator_brief_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunOut"];
+                };
+            };
+        };
+    };
     list_runs_api_orchestrator_runs_get: {
         parameters: {
             query?: {
@@ -15103,6 +15176,41 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    continue_run_api_orchestrator_runs__run_id__continue_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContinueIn"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {

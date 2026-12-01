@@ -7,7 +7,7 @@ from sqlalchemy import select
 
 from app.deps import CurrentUser, DbSession
 from app.models import Department, OrchestrationRun
-from app.orchestrator import planner, runner, templates
+from app.orchestrator import brief, planner, runner, templates
 from app.orchestrator.links import link_label, partners
 from app.orchestrator.runner import RunError
 
@@ -74,6 +74,7 @@ class PlanIn(BaseModel):
     priority: Priority = "normal"
     deadline: date | None = None
     template: str | None = Field(default=None, max_length=40)
+    pause_between_steps: bool = False
 
 
 class StepAdd(BaseModel):
@@ -81,6 +82,12 @@ class StepAdd(BaseModel):
 
     department_id: str = Field(max_length=40)
     instruction: str | None = Field(default=None, min_length=1, max_length=2000)
+
+
+class ContinueIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    stop: bool = False  # true: skip the remaining steps and answer with what is done
 
 
 class RememberOut(BaseModel):
@@ -164,6 +171,7 @@ def plan_run(body: PlanIn, session: DbSession, user: CurrentUser) -> RunOut:
     options: dict[str, object] = {
         "departments": body.departments,
         "template": body.template,
+        "pause_between_steps": body.pause_between_steps,
         "research": body.research,
         "priority": body.priority,
         "deadline": body.deadline.isoformat() if body.deadline else None,
@@ -238,3 +246,18 @@ def remember_run(run_id: int, session: DbSession, user: CurrentUser) -> Remember
         return RememberOut(approval_id=runner.propose_memory(session, user, run_id).id)
     except RunError as error:
         raise _refused(error) from error
+
+
+@router.post("/runs/{run_id}/continue")
+def continue_run(run_id: int, body: ContinueIn, session: DbSession, user: CurrentUser) -> RunOut:
+    """Decide for a paused run: carry on with the next step, or stop here."""
+    try:
+        return _out(session, runner.resume(session, user, run_id, body.stop))
+    except RunError as error:
+        raise _refused(error) from error
+
+
+@router.post("/brief")
+def daily_brief(session: DbSession, user: CurrentUser) -> RunOut:
+    """Today's brief as a planned run (the same run is returned if it already exists)."""
+    return _out(session, brief.get_or_create(session, user, date.today()))

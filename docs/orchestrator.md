@@ -30,3 +30,14 @@ O4 scheduled runs.
 - Runs report `receives_from` per step and `suggested` partner departments (diagram 03 links);
   `POST /runs/{id}/steps` adds one before the run starts (max 6 steps).
 - `POST /runs/{id}/remember` proposes a `memory.create` approval for a completed run's outcome.
+
+## O4 additions
+- **Decisions between steps:** `pause_between_steps` on a run. After each step the run is `paused`;
+  the owner may edit or skip the remaining steps, then `POST /runs/{id}/continue` (or `stop: true`
+  to skip the rest and answer with what is done). Continue claims the run conditionally, so it
+  cannot be resumed twice. Migration 0010 adds the `paused` status.
+- **Daily brief:** `POST /brief` (and `make daily-brief EMAIL=...`) creates one run per user per
+  day from the owner's due UPSC revisions and pending approvals, then (CLI) executes it once.
+  It only generates text; it never acts externally.
+- **Scheduling:** the CLI is the unit a scheduler calls. Wiring it to GitHub Actions needs the
+  deployed database and secrets, so it belongs to M10.

@@ -37,7 +37,7 @@ CLAIM_STANCES = ("supports", "contradicts")
 RESEARCH_METHODS = ("research", "verify", "discover", "auto_verify", "multi_verify", "chat")
 UPSC_TOPIC_STATUSES = ("not_started", "in_progress", "completed")
 UPSC_EXAM_TYPES = ("Prelims", "Mains", "Sociology Optional", "CSAT")
-RUN_STATUSES = ("planned", "running", "completed", "failed", "cancelled")
+RUN_STATUSES = ("planned", "running", "paused", "completed", "failed", "cancelled")
 STEP_STATUSES = ("pending", "running", "done", "skipped", "failed")
 APPROVAL_STATUSES = ("pending", "approved", "rejected", "expired", "executed", "failed")
 

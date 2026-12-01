@@ -310,3 +310,142 @@ def test_cannot_touch_someone_elses_run(client: TestClient, db: Session) -> None
     base = f"/api/orchestrator/runs/{run.id}"
     assert client.post(f"{base}/remember").status_code == 404
     assert client.post(f"{base}/steps", json={"department_id": "upsc"}).status_code == 404
+
+
+# O4: decisions between steps, daily brief
+
+
+def statuses(run: dict) -> list[str]:  # type: ignore[type-arg]
+    return [s["status"] for s in run["steps"]]
+
+
+def test_gated_run_pauses_after_each_step_until_the_owner_continues(client: TestClient) -> None:
+    run = plan(client, departments=["upsc", "f9", "ngo"], pause_between_steps=True)
+    base = f"/api/orchestrator/runs/{run['id']}"
+    paused = client.post(f"{base}/execute").json()
+    assert paused["status"] == "paused" and paused["result"] is None
+    assert statuses(paused) == ["done", "pending", "pending"]
+    assert paused["finished_at"] is None
+    second = client.post(f"{base}/continue", json={}).json()
+    assert second["status"] == "paused" and statuses(second) == ["done", "done", "pending"]
+    final = client.post(f"{base}/continue", json={}).json()
+    assert final["status"] == "completed" and final["result"] and final["finished_at"]
+    assert statuses(final) == ["done", "done", "done"]
+
+
+def test_owner_can_edit_or_skip_the_next_step_while_paused(client: TestClient) -> None:
+    run = plan(client, departments=["upsc", "f9", "ngo"], pause_between_steps=True)
+    base = f"/api/orchestrator/runs/{run['id']}"
+    paused = client.post(f"{base}/execute").json()
+    done, nxt, last = paused["steps"]
+    steps = f"{base}/steps"
+    assert client.patch(f"{steps}/{done['id']}", json={"skip": True}).status_code == 409  # ran
+    assert client.patch(f"{steps}/{nxt['id']}", json={"skip": True}).status_code == 200
+    assert client.patch(f"{steps}/{last['id']}", json={"instruction": "Changed"}).status_code == 200
+    final = client.post(f"{base}/continue", json={}).json()
+    assert statuses(final) == ["done", "skipped", "done"] and final["status"] == "completed"
+
+
+def test_stop_skips_the_rest_and_answers_with_what_is_done(client: TestClient) -> None:
+    run = plan(client, departments=["upsc", "f9", "ngo"], pause_between_steps=True)
+    base = f"/api/orchestrator/runs/{run['id']}"
+    client.post(f"{base}/execute")
+    stopped = client.post(f"{base}/continue", json={"stop": True}).json()
+    assert statuses(stopped) == ["done", "skipped", "skipped"]
+    assert stopped["status"] == "completed" and stopped["result"]
+
+
+def test_continue_only_works_on_a_paused_run_and_only_once(client: TestClient) -> None:
+    run = plan(client, departments=["upsc", "f9"], pause_between_steps=True)
+    base = f"/api/orchestrator/runs/{run['id']}"
+    assert client.post(f"{base}/continue", json={}).status_code == 409  # planned, not paused
+    client.post(f"{base}/execute")
+    assert client.post(f"{base}/continue", json={}).status_code == 200
+    assert client.post(f"{base}/continue", json={}).status_code == 409  # already finished
+    assert client.post(f"{base}/execute").status_code == 409
+
+
+def test_ungated_run_never_pauses(client: TestClient) -> None:
+    run = plan(client, departments=["upsc", "f9"])
+    assert (
+        client.post(f"/api/orchestrator/runs/{run['id']}/execute").json()["status"] == "completed"
+    )
+
+
+def test_cannot_continue_someone_elses_run(client: TestClient, db: Session) -> None:
+    other = User(email="o4-other@example.com")
+    db.add(other)
+    db.flush()
+    run = OrchestrationRun(user_id=other.id, goal="g", plan_method="user", status="paused")
+    db.add(run)
+    db.flush()
+    path = f"/api/orchestrator/runs/{run.id}/continue"
+    assert client.post(path, json={"stop": True}).status_code == 404
+    db.refresh(run)
+    assert run.status == "paused"
+
+
+def test_daily_brief_is_created_once_per_day_with_the_owners_facts(
+    db: Session, owner: User
+) -> None:
+    from datetime import date
+
+    from app.models import Approval, UpscRevision
+    from app.orchestrator.brief import get_or_create
+    from app.orchestrator.runner import steps_of
+
+    today = date(2026, 12, 1)
+    first = get_or_create(db, owner, today)
+    assert [s.department_id for s in steps_of(db, first.id)] == ["progress", "daily_life"]
+    assert "No UPSC revisions are due" in steps_of(db, first.id)[0].instruction
+
+    db.add(UpscRevision(user_id=owner.id, subject="Polity", topic="Preamble", due_date=today))
+    db.add(
+        UpscRevision(user_id=owner.id, subject="Polity", topic="Future", due_date=date(2026, 12, 9))
+    )
+    db.add(
+        UpscRevision(
+            user_id=owner.id, subject="Polity", topic="Done", due_date=today, completed=True
+        )
+    )
+    assert get_or_create(db, owner, today).id == first.id  # same day: same run
+    tomorrow = get_or_create(db, owner, date(2026, 12, 2))
+    assert tomorrow.id != first.id
+    steps = steps_of(db, tomorrow.id)
+    assert [s.department_id for s in steps] == ["progress", "upsc", "daily_life"]
+    assert "Preamble" in steps[1].instruction
+    assert "Future" not in steps[1].instruction and "Done" not in steps[1].instruction
+    assert Approval  # imported for pending-approval count coverage below
+
+
+def test_daily_brief_endpoint_returns_the_same_run_and_it_executes(client: TestClient) -> None:
+    first = client.post("/api/orchestrator/brief").json()
+    again = client.post("/api/orchestrator/brief").json()
+    assert first["id"] == again["id"] and first["status"] == "planned"
+    done = client.post(f"/api/orchestrator/runs/{first['id']}/execute").json()
+    assert done["status"] == "completed"
+    assert client.post("/api/orchestrator/brief").json()["id"] == first["id"]
+
+
+def test_daily_brief_is_per_user(db: Session, owner: User) -> None:
+    from datetime import date
+
+    from app.orchestrator.brief import get_or_create
+
+    other = User(email="brief-other@example.com")
+    db.add(other)
+    db.flush()
+    day = date(2026, 12, 1)
+    assert get_or_create(db, owner, day).id != get_or_create(db, other, day).id
+
+
+def test_brief_counts_only_pending_approvals(db: Session, owner: User) -> None:
+    from datetime import date
+
+    from app.approvals import engine
+    from app.orchestrator.brief import get_or_create
+    from app.orchestrator.runner import steps_of
+
+    engine.propose(db, owner, "memory.create", {"title": "t", "content": "c", "type": "temporary"})
+    run = get_or_create(db, owner, date(2026, 12, 3))
+    assert "Pending approvals waiting for the owner: 1." in steps_of(db, run.id)[0].instruction

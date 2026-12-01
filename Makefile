@@ -3,7 +3,7 @@ API      := apps/api
 WEB      := apps/web
 PY       := $(API)/.venv/bin
 
-.PHONY: setup db dev migrate import-legacy set-password api-types eval-routing check check-fast check-api check-web
+.PHONY: daily-brief setup db dev migrate import-legacy set-password api-types eval-routing check check-fast check-api check-web
 
 ## One-time setup: Python venv, npm packages, local databases.
 setup:
@@ -39,6 +39,11 @@ import-legacy:
 set-password:
 	@test -n "$(EMAIL)" || (echo "Usage: make set-password EMAIL=..."; exit 2)
 	cd $(API) && .venv/bin/python -m app.auth.set_password "$(EMAIL)"
+
+## Create and run today's daily brief (idempotent). Usage: make daily-brief EMAIL=you@example.com
+daily-brief:
+	@test -n "$(EMAIL)" || (echo "Usage: make daily-brief EMAIL=..."; exit 2)
+	cd $(API) && .venv/bin/python -m app.orchestrator.scheduled "$(EMAIL)"
 
 ## Regenerate the web app's TypeScript types from the API's OpenAPI schema.
 ## OUT=<dir> writes them elsewhere (used by check-web to detect stale types).

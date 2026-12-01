@@ -99,13 +99,15 @@ def edit_step(
     skip: bool | None,
 ) -> OrchestrationStep:
     run = get_run(session, user, run_id)
-    if run.status != "planned":
-        raise RunError("Steps can only be changed before the run starts")
+    if run.status not in ("planned", "paused"):
+        raise RunError("Steps can only be changed before the run starts or while it is paused")
     step = session.get(OrchestrationStep, step_id)
     if step is None or step.run_id != run.id:
         raise RunError("Step not found", 404)
     if instruction is not None:
         step.instruction = instruction
+    if step.status not in ("pending", "skipped"):
+        raise RunError("That step has already run")
     if skip is not None:
         step.status = "skipped" if skip else "pending"
     session.commit()
@@ -114,37 +116,63 @@ def edit_step(
 
 def execute(session: Session, user: User, run_id: int) -> OrchestrationRun:
     run = get_run(session, user, run_id)
+    _claim(session, run, "planned", "This run has already been started or finished")
+    return _advance(session, user, run)
+
+
+def resume(session: Session, user: User, run_id: int, stop: bool) -> OrchestrationRun:
+    """Continue a paused run, or stop it: remaining steps are skipped and what is done is
+    combined into the answer."""
+    run = get_run(session, user, run_id)
+    _claim(session, run, "paused", "This run is not waiting for a decision")
+    if stop:
+        for step in steps_of(session, run.id):
+            if step.status == "pending":
+                step.status = "skipped"
+        session.commit()
+    return _advance(session, user, run)
+
+
+def _claim(session: Session, run: OrchestrationRun, expected: str, message: str) -> None:
+    """Move the run to running only if it is still in `expected` (so it cannot start twice)."""
     claimed = session.execute(
         update(OrchestrationRun)
-        .where(OrchestrationRun.id == run.id, OrchestrationRun.status == "planned")
+        .where(OrchestrationRun.id == run.id, OrchestrationRun.status == expected)
         .values(status="running")
     )
     session.commit()
     if _rows(claimed) != 1:
-        raise RunError("This run has already been started or finished")
+        raise RunError(message)
     session.refresh(run)
 
+
+def _advance(session: Session, user: User, run: OrchestrationRun) -> OrchestrationRun:
     departments = {d.id: d for d in session.scalars(select(Department))}
     shared = (
         list(relevant_memories(session, user.id, run.goal)) if user.share_memories_with_ai else []
     )
     session.commit()
-    connected = False
+    pausing = bool(run.options.get("pause_between_steps"))
     try:
-        for step in steps_of(session, run.id):
-            if step.status != "pending":
-                continue
-            connected |= _run_step(session, run, step, departments[step.department_id], shared)
+        pending = [s for s in steps_of(session, run.id) if s.status == "pending"]
+        for position, step in enumerate(pending, 1):
+            connected = _run_step(session, run, step, departments[step.department_id], shared)
+            run.ai_connected = run.ai_connected or connected
+            if pausing and position < len(pending):
+                run.status = "paused"  # the owner decides before the next step
+                session.commit()
+                return run
         text, synth_connected = _synthesize(session, run)
         run.result = text
-        run.ai_connected = connected or synth_connected
+        run.ai_connected = run.ai_connected or synth_connected
         done = any(s.status == "done" for s in steps_of(session, run.id))
         run.status = "completed" if done else "failed"
     except Exception:
         run.status = "failed"
         raise
     finally:
-        run.finished_at = _now()
+        if run.status != "paused":
+            run.finished_at = _now()
         session.commit()
     return run
 

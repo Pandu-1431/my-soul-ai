@@ -1228,6 +1228,18 @@
     "title": "Consistency",
     "type": "object"
    },
+   "ContinueIn": {
+    "additionalProperties": false,
+    "properties": {
+     "stop": {
+      "default": false,
+      "title": "Stop",
+      "type": "boolean"
+     }
+    },
+    "title": "ContinueIn",
+    "type": "object"
+   },
    "ContrastIn": {
     "additionalProperties": false,
     "properties": {
@@ -9143,6 +9155,11 @@
       "minLength": 1,
       "title": "Goal",
       "type": "string"
+     },
+     "pause_between_steps": {
+      "default": false,
+      "title": "Pause Between Steps",
+      "type": "boolean"
      },
      "priority": {
       "default": "normal",
@@ -22841,6 +22858,28 @@
     ]
    }
   },
+  "/api/orchestrator/brief": {
+   "post": {
+    "description": "Today's brief as a planned run (the same run is returned if it already exists).",
+    "operationId": "daily_brief_api_orchestrator_brief_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Daily Brief",
+    "tags": [
+     "orchestrator"
+    ]
+   }
+  },
   "/api/orchestrator/runs": {
    "get": {
     "operationId": "list_runs_api_orchestrator_runs_get",
@@ -23009,6 +23048,59 @@
      }
     },
     "summary": "Cancel Run",
+    "tags": [
+     "orchestrator"
+    ]
+   }
+  },
+  "/api/orchestrator/runs/{run_id}/continue": {
+   "post": {
+    "description": "Decide for a paused run: carry on with the next step, or stop here.",
+    "operationId": "continue_run_api_orchestrator_runs__run_id__continue_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ContinueIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Continue Run",
     "tags": [
      "orchestrator"
     ]
