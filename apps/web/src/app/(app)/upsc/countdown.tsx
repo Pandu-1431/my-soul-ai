@@ -24,6 +24,7 @@ export const SUB_PAGES = [
   ["/upsc/answers", "Answer-writing lab"],
   ["/upsc/mocks", "Mocks & mistakes"],
   ["/upsc/sociology", "Sociology optional studio"],
+  ["/upsc/cases", "GS4 case-study lab"],
 ] as const;
 
 function message(err: unknown, fallback: string): string {

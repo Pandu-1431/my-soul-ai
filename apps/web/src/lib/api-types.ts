@@ -2701,6 +2701,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/upsc/cases/{item_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Review
+         * @description Rule checks always; plus an examiner's critique when a real AI is connected. The result
+         *     is saved on the case so progress shows over time.
+         */
+        post: operations["review_api_d_upsc_cases__item_id__review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/cases/framework": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Framework */
+        get: operations["framework_api_d_upsc_cases_framework_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/upsc/countdown": {
         parameters: {
             query?: never;
@@ -5321,6 +5359,13 @@ export interface components {
              */
             flexibility?: number;
         };
+        /** Framework */
+        Framework: {
+            /** Note */
+            note: string;
+            /** Steps */
+            steps: components["schemas"]["Step"][];
+        };
         /** GenerateIn */
         GenerateIn: {
             /** Brief */
@@ -7426,6 +7471,17 @@ export interface components {
             /** Process Score */
             process_score: number;
         };
+        /** ReviewOut */
+        ReviewOut: {
+            /** Ai Feedback */
+            ai_feedback: string | null;
+            /** Checks */
+            checks: components["schemas"]["RuleCheck"][];
+            /** Reviewed With */
+            reviewed_with: string;
+            /** Score */
+            score: number;
+        };
         /** ReviewQueue */
         ReviewQueue: {
             /** Cards */
@@ -7664,6 +7720,15 @@ export interface components {
             title: string;
             /** Wpm */
             wpm: number;
+        };
+        /** Step */
+        Step: {
+            /** Ask */
+            ask: string;
+            /** Name */
+            name: string;
+            /** Prompts */
+            prompts: string[];
         };
         /** SuggestedBlock */
         SuggestedBlock: {
@@ -13771,6 +13836,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AnswerStats"];
+                };
+            };
+        };
+    };
+    review_api_d_upsc_cases__item_id__review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    framework_api_d_upsc_cases_framework_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Framework"];
                 };
             };
         };

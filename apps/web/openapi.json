@@ -4553,6 +4553,27 @@
     "title": "FormWeights",
     "type": "object"
    },
+   "Framework": {
+    "properties": {
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+     }
+    },
+    "required": [
+     "steps",
+     "note"
+    ],
+    "title": "Framework",
+    "type": "object"
+   },
    "GenerateIn": {
     "additionalProperties": false,
     "properties": {
@@ -10623,6 +10644,44 @@
     "title": "ReviewIn",
     "type": "object"
    },
+   "ReviewOut": {
+    "properties": {
+     "ai_feedback": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ai Feedback"
+     },
+     "checks": {
+      "items": {
+       "$ref": "#/components/schemas/RuleCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+     },
+     "reviewed_with": {
+      "title": "Reviewed With",
+      "type": "string"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     }
+    },
+    "required": [
+     "score",
+     "checks",
+     "ai_feedback",
+     "reviewed_with"
+    ],
+    "title": "ReviewOut",
+    "type": "object"
+   },
    "ReviewQueue": {
     "properties": {
      "cards": {
@@ -11238,6 +11297,32 @@
      "fillers_per_100"
     ],
     "title": "SpeakingStat",
+    "type": "object"
+   },
+   "Step": {
+    "properties": {
+     "ask": {
+      "title": "Ask",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "prompts": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Prompts",
+      "type": "array"
+     }
+    },
+    "required": [
+     "name",
+     "ask",
+     "prompts"
+    ],
+    "title": "Step",
     "type": "object"
    },
    "SuggestIn": {
@@ -21089,6 +21174,70 @@
      }
     },
     "summary": "Evaluate Answer",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/cases/framework": {
+   "get": {
+    "operationId": "framework_api_d_upsc_cases_framework_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Framework"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Framework",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/cases/{item_id}/review": {
+   "post": {
+    "description": "Rule checks always; plus an examiner's critique when a real AI is connected. The result\nis saved on the case so progress shows over time.",
+    "operationId": "review_api_d_upsc_cases__item_id__review_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReviewOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Review",
     "tags": [
      "upsc"
     ]
