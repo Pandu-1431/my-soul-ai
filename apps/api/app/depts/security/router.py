@@ -25,6 +25,8 @@ from app.models import (
     KnowledgeChunk,
     Memory,
     Message,
+    OrchestrationRun,
+    OrchestrationStep,
     ReportSource,
     ResearchClaim,
     ResearchReport,
@@ -60,6 +62,8 @@ EXPORTED_TABLES: dict[str, str] = {
     "claim_sources": "research.claims[].sources",
     "department_items": "department_items",
     "knowledge_chunks": "knowledge_chunks",
+    "orchestration_runs": "orchestration",
+    "orchestration_steps": "orchestration[].steps",
     "approvals": "approvals",
     "audit_log": "audit_log",
 }
@@ -174,6 +178,13 @@ def build_export(session: Session, user: User) -> dict[str, Any]:
         messages = rows(Message, Message.conversation_id == conv.id, order=Message.id)
         conversations.append({**_row(conv), "messages": [_row(m) for m in messages]})
 
+    orchestration = []
+    for run in rows(OrchestrationRun, OrchestrationRun.user_id == uid, order=OrchestrationRun.id):
+        steps = rows(
+            OrchestrationStep, OrchestrationStep.run_id == run.id, order=OrchestrationStep.id
+        )
+        orchestration.append({**_row(run), "steps": [_row(st) for st in steps]})
+
     reports = []
     for report in rows(ResearchReport, ResearchReport.user_id == uid, order=ResearchReport.id):
         refs = rows(ReportSource, ReportSource.report_id == report.id, order=ReportSource.ref)
@@ -231,6 +242,7 @@ def build_export(session: Session, user: User) -> dict[str, Any]:
             _row(k, frozenset({"embedding"}))
             for k in rows(KnowledgeChunk, KnowledgeChunk.user_id == uid, order=KnowledgeChunk.id)
         ],
+        "orchestration": orchestration,
         "approvals": [_row(a) for a in rows(Approval, Approval.user_id == uid, order=Approval.id)],
         "audit_log": [_row(e) for e in rows(AuditLog, AuditLog.user_id == uid, order=AuditLog.id)],
         "tables": EXPORTED_TABLES,
@@ -295,6 +307,8 @@ def delete_everything(session: Session, user: User) -> dict[str, int]:
         "research_sources": _delete(session, ResearchSource, ResearchSource.user_id == uid),
         "department_items": _delete(session, DepartmentItem, DepartmentItem.user_id == uid),
         "knowledge_chunks": _delete(session, KnowledgeChunk, KnowledgeChunk.user_id == uid),
+        # Steps go with their run (ON DELETE CASCADE).
+        "orchestration_runs": _delete(session, OrchestrationRun, OrchestrationRun.user_id == uid),
     }
     # Pending approvals are referenced by audit entries that can never be deleted, so they
     # are cancelled instead: marked rejected and their payload (the personal part) erased.
@@ -377,6 +391,7 @@ def overview(session: DbSession, user: CurrentUser) -> SecurityOverviewOut:
         "research_sources": count(ResearchSource, ResearchSource.user_id == uid),
         "research_claims": count(ResearchClaim, ResearchClaim.user_id == uid),
         "department_items": count(DepartmentItem, DepartmentItem.user_id == uid),
+        "orchestration_runs": count(OrchestrationRun, OrchestrationRun.user_id == uid),
         "approvals": count(Approval, Approval.user_id == uid),
         "audit_entries": count(AuditLog, AuditLog.user_id == uid),
     }

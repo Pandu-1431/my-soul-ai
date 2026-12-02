@@ -9,6 +9,8 @@ import { api, type Schemas, unwrap } from "@/lib/api";
 import { shortTime } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
 
+import { Compose } from "./compose";
+
 type Approval = Schemas["ApprovalOut"];
 
 const STATUS_STYLE: Record<string, string> = {
@@ -130,7 +132,9 @@ export default function ApprovalsPage() {
             </ul>
           </Card>
         </div>
-        <Card title="How approvals work" className="self-start">
+        <div className="flex flex-col gap-4 self-start">
+        <Compose onProposed={refresh} />
+        <Card title="How approvals work">
           <ol className="flex list-decimal flex-col gap-1.5 pl-4 text-sm text-muted">
             <li>A department prepares an exact action.</li>
             <li>You see a preview and its code here.</li>
@@ -141,6 +145,7 @@ export default function ApprovalsPage() {
             Try it: propose a test action
           </Button>
         </Card>
+        </div>
       </div>
     </>
   );
