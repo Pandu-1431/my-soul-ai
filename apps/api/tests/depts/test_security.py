@@ -22,6 +22,8 @@ from app.models import (
     DepartmentItem,
     Memory,
     Message,
+    OrchestrationRun,
+    OrchestrationStep,
     ReportSource,
     ResearchClaim,
     ResearchReport,
@@ -77,6 +79,14 @@ def seed(db: Session, user: User, tag: str) -> dict[str, int]:
     db.add_all([claim, loose_claim])
     db.flush()
     db.add(ClaimSource(claim_id=claim.id, source_id=source.id))
+    run = OrchestrationRun(user_id=user.id, goal=f"{tag} goal", plan_method="user")
+    db.add(run)
+    db.flush()
+    db.add(
+        OrchestrationStep(
+            run_id=run.id, position=1, department_id="upsc", title=f"{tag} step", instruction="x"
+        )
+    )
     db.add_all(
         [
             UpscTopic(user_id=user.id, subject="Polity", topic=f"{tag} topic"),
@@ -187,7 +197,7 @@ def _user_tables() -> set[str]:
 
 def test_every_user_data_table_is_exported() -> None:
     tables = _user_tables()
-    assert len(tables) == 17  # every table except departments and login_attempts
+    assert len(tables) == 19  # every table except departments and login_attempts
     assert tables <= set(EXPORTED_TABLES), tables - set(EXPORTED_TABLES)
 
 
@@ -226,6 +236,8 @@ def test_export_contains_everything_and_no_secrets(
     linked = next(c for c in data["research"]["claims"] if c["text"] == "mine claim")
     assert linked["sources"][0]["stance"] == "supports"
     assert [i["title"] for i in data["department_items"]] == ["mine item"]
+    [run] = data["orchestration"]
+    assert run["goal"] == "mine goal" and [s["title"] for s in run["steps"]] == ["mine step"]
     assert [a["id"] for a in data["approvals"]] == [ids["approval"]]
     assert [e["event"] for e in data["audit_log"]] == ["approval.created"]
     assert set(data["tables"]) == set(EXPORTED_TABLES)
@@ -280,6 +292,7 @@ def test_delete_everything(client: TestClient, db: Session, owner: User, strange
         "research_reports": 1,
         "research_sources": 1,
         "department_items": 1,
+        "orchestration_runs": 1,
         "knowledge_chunks": 0,
         "pending_approvals": 1,
         "past_approvals_erased": 2,  # the finished one and the just-cancelled one
@@ -361,6 +374,7 @@ def test_overview_counts(client: TestClient, db: Session, owner: User, stranger:
         "research_sources": 1,
         "research_claims": 2,
         "department_items": 1,
+        "orchestration_runs": 1,
         "approvals": 1,
         "audit_entries": 1,
     }

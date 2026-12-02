@@ -18,6 +18,7 @@ from app.routers import (
     conversations,
     departments,
     memories,
+    orchestrator,
     research,
     settings,
     upsc,
@@ -35,7 +36,17 @@ app = FastAPI(
 
 # Every feature router requires login; only health and the auth routes are public.
 app.include_router(auth.router)
-for module in (departments, memories, conversations, chat, research, upsc, settings, approvals):
+for module in (
+    departments,
+    memories,
+    conversations,
+    chat,
+    research,
+    upsc,
+    settings,
+    approvals,
+    orchestrator,
+):
     app.include_router(module.router, dependencies=[Depends(get_current_user)])
 # Specialist department workspaces (app/depts/<id>/router.py), discovered automatically.
 for _department_id, department_router in discover():

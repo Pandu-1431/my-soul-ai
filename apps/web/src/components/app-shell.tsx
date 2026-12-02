@@ -10,6 +10,7 @@ import { cx, Spinner } from "./ui";
 
 const NAV = [
   { href: "/", label: "Home", icon: "◎" },
+  { href: "/command", label: "Command", icon: "❖" },
   { href: "/chat", label: "Chat", icon: "✦" },
   { href: "/upsc", label: "UPSC", icon: "▲" },
   { href: "/research", label: "Research", icon: "◇" },
