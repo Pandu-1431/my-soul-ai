@@ -13,6 +13,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy.orm import Session
 
+from app.approvals import external as ext
 from app.models import Memory, UpscRevision, User
 from app.schemas import MemoryCreate
 from app.services.memories import apply_retention
@@ -26,6 +27,8 @@ class Action:
     describe: Callable[[Any], str]
     execute: Callable[[Session, User, Any], dict[str, Any]]
     verify: Callable[[Session, User, dict[str, Any]], bool]
+    # Raises ValueError at proposal time if the action cannot run (e.g. connector not set up).
+    ready: Callable[[], None] = lambda: None
 
 
 # memory.create
@@ -86,6 +89,30 @@ ACTIONS: dict[str, Action] = {
             _describe_revision,
             _schedule_revision,
             _revision_exists,
+        ),
+        Action(
+            "email.send",
+            ext.EmailPayload,
+            ext.describe_email,
+            ext.send_email,
+            ext.email_accepted,
+            ext.email_ready,
+        ),
+        Action(
+            "calendar.event.create",
+            ext.EventPayload,
+            ext.describe_event,
+            ext.create_event,
+            ext.event_saved,
+            ext.files_ready,
+        ),
+        Action(
+            "document.save",
+            ext.DocumentPayload,
+            ext.describe_document,
+            ext.save_document,
+            ext.document_saved,
+            ext.files_ready,
         ),
     )
 }

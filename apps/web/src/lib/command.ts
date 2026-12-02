@@ -15,3 +15,9 @@ export function isFinal(status: string): boolean {
 
 export const PRIORITIES = ["low", "normal", "high"] as const;
 export type Priority = (typeof PRIORITIES)[number];
+
+/** A <input type="datetime-local"> value (local time, no zone) as a UTC ISO timestamp. */
+export function toUtcIso(local: string): string {
+  const date = new Date(local);
+  return Number.isNaN(date.getTime()) ? "" : date.toISOString();
+}
