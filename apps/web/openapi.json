@@ -473,6 +473,52 @@
     "title": "BriefDue",
     "type": "object"
    },
+   "Budget": {
+    "properties": {
+     "minutes": {
+      "title": "Minutes",
+      "type": "integer"
+     },
+     "planning_minutes": {
+      "title": "Planning Minutes",
+      "type": "integer"
+     },
+     "review_minutes": {
+      "title": "Review Minutes",
+      "type": "integer"
+     },
+     "sections": {
+      "items": {
+       "$ref": "#/components/schemas/Section"
+      },
+      "title": "Sections",
+      "type": "array"
+     },
+     "words": {
+      "title": "Words",
+      "type": "integer"
+     },
+     "words_per_minute": {
+      "title": "Words Per Minute",
+      "type": "number"
+     },
+     "writing_minutes": {
+      "title": "Writing Minutes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "words",
+     "minutes",
+     "planning_minutes",
+     "writing_minutes",
+     "review_minutes",
+     "words_per_minute",
+     "sections"
+    ],
+    "title": "Budget",
+    "type": "object"
+   },
    "CadenceGap": {
     "properties": {
      "channel": {
@@ -868,6 +914,44 @@
      "formula"
     ],
     "title": "CalibrationOut",
+    "type": "object"
+   },
+   "CaseReview": {
+    "properties": {
+     "ai_feedback": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ai Feedback"
+     },
+     "checks": {
+      "items": {
+       "$ref": "#/components/schemas/RuleCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+     },
+     "reviewed_with": {
+      "title": "Reviewed With",
+      "type": "string"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     }
+    },
+    "required": [
+     "score",
+     "checks",
+     "ai_feedback",
+     "reviewed_with"
+    ],
+    "title": "CaseReview",
     "type": "object"
    },
    "CashFlowIn-Input": {
@@ -2026,6 +2110,105 @@
     "title": "Discovery",
     "type": "object"
    },
+   "DrillAnswer": {
+    "additionalProperties": false,
+    "properties": {
+     "answer": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Answer",
+      "type": "string"
+     },
+     "concept": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Concept",
+      "type": "string"
+     },
+     "thinker_id": {
+      "title": "Thinker Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "thinker_id",
+     "concept",
+     "answer"
+    ],
+    "title": "DrillAnswer",
+    "type": "object"
+   },
+   "DrillCard": {
+    "properties": {
+     "concept": {
+      "title": "Concept",
+      "type": "string"
+     },
+     "hints": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Hints",
+      "type": "array"
+     },
+     "made_by": {
+      "title": "Made By",
+      "type": "string"
+     },
+     "question": {
+      "title": "Question",
+      "type": "string"
+     },
+     "thinker": {
+      "title": "Thinker",
+      "type": "string"
+     },
+     "thinker_id": {
+      "title": "Thinker Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "thinker_id",
+     "thinker",
+     "concept",
+     "question",
+     "hints",
+     "made_by"
+    ],
+    "title": "DrillCard",
+    "type": "object"
+   },
+   "DrillIn": {
+    "additionalProperties": false,
+    "properties": {
+     "concept": {
+      "anyOf": [
+       {
+        "maxLength": 300,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Concept"
+     },
+     "thinker_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Thinker Id"
+     }
+    },
+    "title": "DrillIn",
+    "type": "object"
+   },
    "DrillPromptIn": {
     "additionalProperties": false,
     "properties": {
@@ -2107,6 +2290,44 @@
      "notice"
     ],
     "title": "DrillPromptOut",
+    "type": "object"
+   },
+   "DrillResult": {
+    "properties": {
+     "ai_feedback": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ai Feedback"
+     },
+     "checks": {
+      "items": {
+       "$ref": "#/components/schemas/RuleCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+     },
+     "item_id": {
+      "title": "Item Id",
+      "type": "integer"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     }
+    },
+    "required": [
+     "item_id",
+     "score",
+     "checks",
+     "ai_feedback"
+    ],
+    "title": "DrillResult",
     "type": "object"
    },
    "DueDay": {
@@ -2415,6 +2636,52 @@
      "disclaimer"
     ],
     "title": "EnergyWeekly",
+    "type": "object"
+   },
+   "EssayReview": {
+    "properties": {
+     "ai_feedback": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ai Feedback"
+     },
+     "checks": {
+      "items": {
+       "$ref": "#/components/schemas/RuleCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+     },
+     "reviewed_with": {
+      "title": "Reviewed With",
+      "type": "string"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     },
+     "unused_dimensions": {
+      "items": {
+       "$ref": "#/components/schemas/UnusedDimension"
+      },
+      "title": "Unused Dimensions",
+      "type": "array"
+     }
+    },
+    "required": [
+     "score",
+     "checks",
+     "unused_dimensions",
+     "ai_feedback",
+     "reviewed_with"
+    ],
+    "title": "EssayReview",
     "type": "object"
    },
    "Evaluation": {
@@ -4426,6 +4693,27 @@
      }
     },
     "title": "FormWeights",
+    "type": "object"
+   },
+   "Framework": {
+    "properties": {
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+     }
+    },
+    "required": [
+     "steps",
+     "note"
+    ],
+    "title": "Framework",
     "type": "object"
    },
    "GenerateIn": {
@@ -8840,6 +9128,40 @@
     "title": "OkrSummary",
     "type": "object"
    },
+   "OverlapRow": {
+    "properties": {
+     "gs_nodes": {
+      "items": {
+       "$ref": "#/components/schemas/SyllabusLink"
+      },
+      "title": "Gs Nodes",
+      "type": "array"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "optional_nodes": {
+      "items": {
+       "$ref": "#/components/schemas/SyllabusLink"
+      },
+      "title": "Optional Nodes",
+      "type": "array"
+     },
+     "thinker_id": {
+      "title": "Thinker Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "thinker_id",
+     "name",
+     "optional_nodes",
+     "gs_nodes"
+    ],
+    "title": "OverlapRow",
+    "type": "object"
+   },
    "PaperCoverage": {
     "properties": {
      "by_status": {
@@ -10787,6 +11109,29 @@
     "title": "Rubric",
     "type": "object"
    },
+   "RuleCheck": {
+    "properties": {
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "passed": {
+      "title": "Passed",
+      "type": "boolean"
+     },
+     "tip": {
+      "title": "Tip",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "passed",
+     "tip"
+    ],
+    "title": "RuleCheck",
+    "type": "object"
+   },
    "RunOut": {
     "properties": {
      "ai_connected": {
@@ -10902,6 +11247,24 @@
     "title": "RunSummary",
     "type": "object"
    },
+   "Section": {
+    "properties": {
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "words": {
+      "title": "Words",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name",
+     "words"
+    ],
+    "title": "Section",
+    "type": "object"
+   },
    "SecurityOverviewOut": {
     "properties": {
      "active_sessions": {
@@ -10936,6 +11299,29 @@
      "active_sessions"
     ],
     "title": "SecurityOverviewOut",
+    "type": "object"
+   },
+   "SeedOut": {
+    "properties": {
+     "created": {
+      "title": "Created",
+      "type": "integer"
+     },
+     "existing": {
+      "title": "Existing",
+      "type": "integer"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "required": [
+     "created",
+     "existing",
+     "note"
+    ],
+    "title": "SeedOut",
     "type": "object"
    },
    "SeedResult": {
@@ -11260,6 +11646,32 @@
     "title": "SpeakingStat",
     "type": "object"
    },
+   "Step": {
+    "properties": {
+     "ask": {
+      "title": "Ask",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "prompts": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Prompts",
+      "type": "array"
+     }
+    },
+    "required": [
+     "name",
+     "ask",
+     "prompts"
+    ],
+    "title": "Step",
+    "type": "object"
+   },
    "StepAdd": {
     "additionalProperties": false,
     "properties": {
@@ -11574,6 +11986,62 @@
      "notice"
     ],
     "title": "SuggestedNodes",
+    "type": "object"
+   },
+   "SuggestedTopic": {
+    "properties": {
+     "pyq_id": {
+      "title": "Pyq Id",
+      "type": "integer"
+     },
+     "topic": {
+      "title": "Topic",
+      "type": "string"
+     },
+     "year": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Year"
+     }
+    },
+    "required": [
+     "pyq_id",
+     "topic",
+     "year"
+    ],
+    "title": "SuggestedTopic",
+    "type": "object"
+   },
+   "SyllabusLink": {
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "matched": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Matched",
+      "type": "array"
+     },
+     "official_text": {
+      "title": "Official Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "official_text",
+     "matched"
+    ],
+    "title": "SyllabusLink",
     "type": "object"
    },
    "TemplateOut": {
@@ -11945,6 +12413,24 @@
      "nodes"
     ],
     "title": "UnitOut",
+    "type": "object"
+   },
+   "UnusedDimension": {
+    "properties": {
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "prompt": {
+      "title": "Prompt",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "prompt"
+    ],
+    "title": "UnusedDimension",
     "type": "object"
    },
    "UserOut": {
@@ -12847,6 +13333,57 @@
      "posts"
     ],
     "title": "WeekOut",
+    "type": "object"
+   },
+   "Weekly": {
+    "properties": {
+     "due": {
+      "title": "Due",
+      "type": "boolean"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "phase": {
+      "title": "Phase",
+      "type": "string"
+     },
+     "phase_name": {
+      "title": "Phase Name",
+      "type": "string"
+     },
+     "planned_this_week": {
+      "title": "Planned This Week",
+      "type": "integer"
+     },
+     "suggested_topics": {
+      "items": {
+       "$ref": "#/components/schemas/SuggestedTopic"
+      },
+      "title": "Suggested Topics",
+      "type": "array"
+     },
+     "target_per_week": {
+      "title": "Target Per Week",
+      "type": "integer"
+     },
+     "week_start": {
+      "title": "Week Start",
+      "type": "string"
+     }
+    },
+    "required": [
+     "phase",
+     "phase_name",
+     "target_per_week",
+     "planned_this_week",
+     "due",
+     "week_start",
+     "suggested_topics",
+     "note"
+    ],
+    "title": "Weekly",
     "type": "object"
    },
    "WeeklyBriefOut": {
@@ -21272,6 +21809,70 @@
     ]
    }
   },
+  "/api/d/upsc/cases/framework": {
+   "get": {
+    "operationId": "framework_api_d_upsc_cases_framework_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Framework"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Framework",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/cases/{item_id}/review": {
+   "post": {
+    "description": "Rule checks always; plus an examiner's critique when a real AI is connected. The result\nis saved on the case so progress shows over time.",
+    "operationId": "review_api_d_upsc_cases__item_id__review_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CaseReview"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Review",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
   "/api/d/upsc/countdown": {
    "get": {
     "operationId": "countdown_api_d_upsc_countdown_get",
@@ -21288,6 +21889,138 @@
      }
     },
     "summary": "Countdown",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/essays/weekly": {
+   "get": {
+    "description": "This week's essay target, how many you planned, and unplanned PYQ essay topics.",
+    "operationId": "weekly_api_d_upsc_essays_weekly_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Weekly"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Weekly",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/essays/{item_id}/budget": {
+   "get": {
+    "description": "Words per section and minutes for the plan (Mains: 2 essays in 3 hours, 1000-1200 words).",
+    "operationId": "budget_api_d_upsc_essays__item_id__budget_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "words",
+      "required": false,
+      "schema": {
+       "default": 1100,
+       "maximum": 1500,
+       "minimum": 800,
+       "title": "Words",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "minutes",
+      "required": false,
+      "schema": {
+       "default": 90,
+       "maximum": 120,
+       "minimum": 60,
+       "title": "Minutes",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Budget"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Budget",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/essays/{item_id}/review": {
+   "post": {
+    "description": "Rule checks, unused dimensions, and (with a real AI) an examiner's critique.",
+    "operationId": "review_api_d_upsc_essays__item_id__review_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EssayReview"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Review",
     "tags": [
      "upsc"
     ]
@@ -22093,6 +22826,138 @@
      }
     },
     "summary": "Suggest Nodes",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/sociology/check": {
+   "post": {
+    "description": "Check an answer: four rule checks always, plus an examiner's view with a real AI.",
+    "operationId": "check_api_d_upsc_sociology_check_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DrillAnswer"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DrillResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Check",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/sociology/drill": {
+   "post": {
+    "description": "A concept-to-Indian-example question: the one you ask for, else your least-practised.",
+    "operationId": "drill_api_d_upsc_sociology_drill_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DrillIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DrillCard"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Drill",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/sociology/overlap": {
+   "get": {
+    "description": "Where each thinker appears in the Sociology papers and in GS1 (overlap credit).",
+    "operationId": "overlap_api_d_upsc_sociology_overlap_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/OverlapRow"
+         },
+         "title": "Response Overlap Api D Upsc Sociology Overlap Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Overlap",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/sociology/seed": {
+   "post": {
+    "description": "Add the starter thinkers you don't have yet. Never changes a thinker you already have.",
+    "operationId": "seed_api_d_upsc_sociology_seed_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeedOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Seed",
     "tags": [
      "upsc"
     ]

@@ -2701,6 +2701,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/upsc/cases/{item_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Review
+         * @description Rule checks always; plus an examiner's critique when a real AI is connected. The result
+         *     is saved on the case so progress shows over time.
+         */
+        post: operations["review_api_d_upsc_cases__item_id__review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/cases/framework": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Framework */
+        get: operations["framework_api_d_upsc_cases_framework_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/upsc/countdown": {
         parameters: {
             query?: never;
@@ -2710,6 +2748,66 @@ export interface paths {
         };
         /** Countdown */
         get: operations["countdown_api_d_upsc_countdown_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/essays/{item_id}/budget": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Budget
+         * @description Words per section and minutes for the plan (Mains: 2 essays in 3 hours, 1000-1200 words).
+         */
+        get: operations["budget_api_d_upsc_essays__item_id__budget_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/essays/{item_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Review
+         * @description Rule checks, unused dimensions, and (with a real AI) an examiner's critique.
+         */
+        post: operations["review_api_d_upsc_essays__item_id__review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/essays/weekly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Weekly
+         * @description This week's essay target, how many you planned, and unplanned PYQ essay topics.
+         */
+        get: operations["weekly_api_d_upsc_essays_weekly_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3019,6 +3117,86 @@ export interface paths {
         get: operations["pyq_heatmap_api_d_upsc_pyq_heatmap_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/sociology/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check
+         * @description Check an answer: four rule checks always, plus an examiner's view with a real AI.
+         */
+        post: operations["check_api_d_upsc_sociology_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/sociology/drill": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Drill
+         * @description A concept-to-Indian-example question: the one you ask for, else your least-practised.
+         */
+        post: operations["drill_api_d_upsc_sociology_drill_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/sociology/overlap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Overlap
+         * @description Where each thinker appears in the Sociology papers and in GS1 (overlap credit).
+         */
+        get: operations["overlap_api_d_upsc_sociology_overlap_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/sociology/seed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Seed
+         * @description Add the starter thinkers you don't have yet. Never changes a thinker you already have.
+         */
+        post: operations["seed_api_d_upsc_sociology_seed_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3883,6 +4061,23 @@ export interface components {
             /** Post Id */
             post_id: number;
         };
+        /** Budget */
+        Budget: {
+            /** Minutes */
+            minutes: number;
+            /** Planning Minutes */
+            planning_minutes: number;
+            /** Review Minutes */
+            review_minutes: number;
+            /** Sections */
+            sections: components["schemas"]["Section"][];
+            /** Words */
+            words: number;
+            /** Words Per Minute */
+            words_per_minute: number;
+            /** Writing Minutes */
+            writing_minutes: number;
+        };
         /** CadenceGap */
         CadenceGap: {
             /**
@@ -4007,6 +4202,17 @@ export interface components {
             };
             /** N */
             n: number;
+        };
+        /** CaseReview */
+        CaseReview: {
+            /** Ai Feedback */
+            ai_feedback: string | null;
+            /** Checks */
+            checks: components["schemas"]["RuleCheck"][];
+            /** Reviewed With */
+            reviewed_with: string;
+            /** Score */
+            score: number;
         };
         /** CashFlowIn */
         "CashFlowIn-Input": {
@@ -4482,6 +4688,37 @@ export interface components {
             /** Question */
             question: string;
         };
+        /** DrillAnswer */
+        DrillAnswer: {
+            /** Answer */
+            answer: string;
+            /** Concept */
+            concept: string;
+            /** Thinker Id */
+            thinker_id: number;
+        };
+        /** DrillCard */
+        DrillCard: {
+            /** Concept */
+            concept: string;
+            /** Hints */
+            hints: string[];
+            /** Made By */
+            made_by: string;
+            /** Question */
+            question: string;
+            /** Thinker */
+            thinker: string;
+            /** Thinker Id */
+            thinker_id: number;
+        };
+        /** DrillIn */
+        DrillIn: {
+            /** Concept */
+            concept?: string | null;
+            /** Thinker Id */
+            thinker_id?: number | null;
+        };
         /** DrillPromptIn */
         DrillPromptIn: {
             /**
@@ -4514,6 +4751,17 @@ export interface components {
             notice: string | null;
             /** Prompt */
             prompt: string;
+        };
+        /** DrillResult */
+        DrillResult: {
+            /** Ai Feedback */
+            ai_feedback: string | null;
+            /** Checks */
+            checks: components["schemas"]["RuleCheck"][];
+            /** Item Id */
+            item_id: number;
+            /** Score */
+            score: number;
         };
         /** DueDay */
         DueDay: {
@@ -4629,6 +4877,19 @@ export interface components {
             week_start: string;
             /** Who Target Met */
             who_target_met: boolean;
+        };
+        /** EssayReview */
+        EssayReview: {
+            /** Ai Feedback */
+            ai_feedback: string | null;
+            /** Checks */
+            checks: components["schemas"]["RuleCheck"][];
+            /** Reviewed With */
+            reviewed_with: string;
+            /** Score */
+            score: number;
+            /** Unused Dimensions */
+            unused_dimensions: components["schemas"]["UnusedDimension"][];
         };
         /** Evaluation */
         Evaluation: {
@@ -5389,6 +5650,13 @@ export interface components {
              * @default 0
              */
             flexibility?: number;
+        };
+        /** Framework */
+        Framework: {
+            /** Note */
+            note: string;
+            /** Steps */
+            steps: components["schemas"]["Step"][];
         };
         /** GenerateIn */
         GenerateIn: {
@@ -6910,6 +7178,17 @@ export interface components {
              */
             start: string;
         };
+        /** OverlapRow */
+        OverlapRow: {
+            /** Gs Nodes */
+            gs_nodes: components["schemas"]["SyllabusLink"][];
+            /** Name */
+            name: string;
+            /** Optional Nodes */
+            optional_nodes: components["schemas"]["SyllabusLink"][];
+            /** Thinker Id */
+            thinker_id: number;
+        };
         /** PaperCoverage */
         PaperCoverage: {
             /** By Status */
@@ -7613,6 +7892,15 @@ export interface components {
             /** Structure */
             structure: number;
         };
+        /** RuleCheck */
+        RuleCheck: {
+            /** Name */
+            name: string;
+            /** Passed */
+            passed: boolean;
+            /** Tip */
+            tip: string;
+        };
         /** RunOut */
         RunOut: {
             /** Ai Connected */
@@ -7660,6 +7948,13 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** Section */
+        Section: {
+            /** Name */
+            name: string;
+            /** Words */
+            words: number;
+        };
         /** SecurityOverviewOut */
         SecurityOverviewOut: {
             /** Active Sessions */
@@ -7674,6 +7969,15 @@ export interface components {
             pending_approvals: number;
             /** Share Memories With Ai */
             share_memories_with_ai: boolean;
+        };
+        /** SeedOut */
+        SeedOut: {
+            /** Created */
+            created: number;
+            /** Existing */
+            existing: number;
+            /** Note */
+            note: string;
         };
         /** SeedResult */
         SeedResult: {
@@ -7793,6 +8097,15 @@ export interface components {
             /** Wpm */
             wpm: number;
         };
+        /** Step */
+        Step: {
+            /** Ask */
+            ask: string;
+            /** Name */
+            name: string;
+            /** Prompts */
+            prompts: string[];
+        };
         /** StepAdd */
         StepAdd: {
             /** Department Id */
@@ -7867,6 +8180,15 @@ export interface components {
             /** Pyq Id */
             pyq_id: number;
         };
+        /** SuggestedTopic */
+        SuggestedTopic: {
+            /** Pyq Id */
+            pyq_id: number;
+            /** Topic */
+            topic: string;
+            /** Year */
+            year: number | null;
+        };
         /** SuggestIn */
         SuggestIn: {
             /** Date */
@@ -7897,6 +8219,15 @@ export interface components {
             summary: string;
             /** Unscheduled */
             unscheduled: number[];
+        };
+        /** SyllabusLink */
+        SyllabusLink: {
+            /** Code */
+            code: string;
+            /** Matched */
+            matched: string[];
+            /** Official Text */
+            official_text: string;
         };
         /** TemplateOut */
         TemplateOut: {
@@ -8039,6 +8370,13 @@ export interface components {
             section: string;
             /** Unit */
             unit: string;
+        };
+        /** UnusedDimension */
+        UnusedDimension: {
+            /** Kind */
+            kind: string;
+            /** Prompt */
+            prompt: string;
         };
         /** UserOut */
         UserOut: {
@@ -8377,6 +8715,25 @@ export interface components {
              * @default false
              */
             speak_replies?: boolean;
+        };
+        /** Weekly */
+        Weekly: {
+            /** Due */
+            due: boolean;
+            /** Note */
+            note: string;
+            /** Phase */
+            phase: string;
+            /** Phase Name */
+            phase_name: string;
+            /** Planned This Week */
+            planned_this_week: number;
+            /** Suggested Topics */
+            suggested_topics: components["schemas"]["SuggestedTopic"][];
+            /** Target Per Week */
+            target_per_week: number;
+            /** Week Start */
+            week_start: string;
         };
         /** WeeklyBriefOut */
         WeeklyBriefOut: {
@@ -13949,6 +14306,57 @@ export interface operations {
             };
         };
     };
+    review_api_d_upsc_cases__item_id__review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaseReview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    framework_api_d_upsc_cases_framework_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Framework"];
+                };
+            };
+        };
+    };
     countdown_api_d_upsc_countdown_get: {
         parameters: {
             query?: never;
@@ -13965,6 +14373,91 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Countdown"];
+                };
+            };
+        };
+    };
+    budget_api_d_upsc_essays__item_id__budget_get: {
+        parameters: {
+            query?: {
+                minutes?: number;
+                words?: number;
+            };
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Budget"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_api_d_upsc_essays__item_id__review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EssayReview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    weekly_api_d_upsc_essays_weekly_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Weekly"];
                 };
             };
         };
@@ -14542,6 +15035,112 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_api_d_upsc_sociology_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DrillAnswer"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DrillResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    drill_api_d_upsc_sociology_drill_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DrillIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DrillCard"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    overlap_api_d_upsc_sociology_overlap_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OverlapRow"][];
+                };
+            };
+        };
+    };
+    seed_api_d_upsc_sociology_seed_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeedOut"];
                 };
             };
         };
