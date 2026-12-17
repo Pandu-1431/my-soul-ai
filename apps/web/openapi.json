@@ -1035,6 +1035,48 @@
     "title": "CategoryMinutes",
     "type": "object"
    },
+   "Change": {
+    "properties": {
+     "delta": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Delta"
+     },
+     "pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pct"
+     },
+     "period": {
+      "title": "Period",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "number"
+     }
+    },
+    "required": [
+     "period",
+     "value",
+     "delta",
+     "pct"
+    ],
+    "title": "Change",
+    "type": "object"
+   },
    "ChatKnowledgeSource": {
     "properties": {
      "ref": {
@@ -10689,6 +10731,45 @@
     "title": "RefreshOut",
     "type": "object"
    },
+   "RefreshResult": {
+    "properties": {
+     "already_today": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Already Today",
+      "type": "array"
+     },
+     "created": {
+      "title": "Created",
+      "type": "integer"
+     },
+     "errors": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "skipped": {
+      "title": "Skipped",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "created",
+     "skipped",
+     "already_today",
+     "errors",
+     "note"
+    ],
+    "title": "RefreshResult",
+    "type": "object"
+   },
    "ReindexOut": {
     "properties": {
      "added": {
@@ -11345,6 +11426,42 @@
      "total"
     ],
     "title": "SeedResult",
+    "type": "object"
+   },
+   "Series": {
+    "properties": {
+     "geo": {
+      "title": "Geo",
+      "type": "string"
+     },
+     "indicator": {
+      "title": "Indicator",
+      "type": "string"
+     },
+     "points": {
+      "items": {
+       "$ref": "#/components/schemas/Change"
+      },
+      "title": "Points",
+      "type": "array"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     },
+     "verified": {
+      "title": "Verified",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "indicator",
+     "geo",
+     "unit",
+     "verified",
+     "points"
+    ],
+    "title": "Series",
     "type": "object"
    },
    "SessionOut": {
@@ -22043,6 +22160,100 @@
      }
     },
     "summary": "Seed Exam Events",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/facts/changes": {
+   "get": {
+    "description": "Per indicator and geography: each period's change from the one before.",
+    "operationId": "changes_api_d_upsc_facts_changes_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "indicator",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Indicator"
+      }
+     },
+     {
+      "in": "query",
+      "name": "geo",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 80,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Geo"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Series"
+         },
+         "title": "Response Changes Api D Upsc Facts Changes Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Changes",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/facts/refresh": {
+   "post": {
+    "description": "Pull World Bank indicators for India (keyless), at most once a day per indicator.\n\nMoSPI CPI/IIP/WPI are not pulled yet: their response shape is not verified, so nothing is\nguessed. Type those in by hand with their source.",
+    "operationId": "refresh_api_d_upsc_facts_refresh_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RefreshResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Refresh",
     "tags": [
      "upsc"
     ]

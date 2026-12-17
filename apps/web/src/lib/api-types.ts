@@ -2836,6 +2836,49 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/upsc/facts/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Changes
+         * @description Per indicator and geography: each period's change from the one before.
+         */
+        get: operations["changes_api_d_upsc_facts_changes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/facts/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refresh
+         * @description Pull World Bank indicators for India (keyless), at most once a day per indicator.
+         *
+         *     MoSPI CPI/IIP/WPI are not pulled yet: their response shape is not verified, so nothing is
+         *     guessed. Type those in by hand with their source.
+         */
+        post: operations["refresh_api_d_upsc_facts_refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/upsc/items": {
         parameters: {
             query?: never;
@@ -4245,6 +4288,17 @@ export interface components {
             category: "deep" | "study" | "shallow" | "health" | "admin" | "break" | "creative";
             /** Planned Min */
             planned_min: number;
+        };
+        /** Change */
+        Change: {
+            /** Delta */
+            delta: number | null;
+            /** Pct */
+            pct: number | null;
+            /** Period */
+            period: string;
+            /** Value */
+            value: number;
         };
         /** ChatKnowledgeSource */
         ChatKnowledgeSource: {
@@ -7723,6 +7777,19 @@ export interface components {
             /** Updated */
             updated: string[];
         };
+        /** RefreshResult */
+        RefreshResult: {
+            /** Already Today */
+            already_today: string[];
+            /** Created */
+            created: number;
+            /** Errors */
+            errors: string[];
+            /** Note */
+            note: string;
+            /** Skipped */
+            skipped: number;
+        };
         /** ReindexOut */
         ReindexOut: {
             /** Added */
@@ -7987,6 +8054,19 @@ export interface components {
             total: number;
             /** Updated */
             updated: number;
+        };
+        /** Series */
+        Series: {
+            /** Geo */
+            geo: string;
+            /** Indicator */
+            indicator: string;
+            /** Points */
+            points: components["schemas"]["Change"][];
+            /** Unit */
+            unit: string;
+            /** Verified */
+            verified: boolean;
         };
         /** SessionOut */
         SessionOut: {
@@ -14478,6 +14558,58 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SeedResult"];
+                };
+            };
+        };
+    };
+    changes_api_d_upsc_facts_changes_get: {
+        parameters: {
+            query?: {
+                geo?: string | null;
+                indicator?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Series"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_api_d_upsc_facts_refresh_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RefreshResult"];
                 };
             };
         };

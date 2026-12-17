@@ -22,6 +22,8 @@ from app.depts.upsc.essays import EssayPlan
 from app.depts.upsc.essays_router import router as essays_router
 from app.depts.upsc.examiner import EXAMINER_SYSTEM
 from app.depts.upsc.examiner import ai_feedback as _ai_feedback
+from app.depts.upsc.facts import Fact
+from app.depts.upsc.facts_router import router as facts_router
 from app.depts.upsc.mentor_router import router as mentor_router
 from app.depts.upsc.mentor_schemas import StudyNote
 from app.depts.upsc.records import (
@@ -92,6 +94,7 @@ router = kit.items_router(
         "thinker": Thinker,
         "case_study": CaseStudy,
         "essay_plan": EssayPlan,
+        "fact": Fact,
         "sociology_drill": DrillRecord,
     },
 )
@@ -665,3 +668,4 @@ router.include_router(mentor_router)
 router.include_router(sociology_router)
 router.include_router(cases_router)
 router.include_router(essays_router)
+router.include_router(facts_router)

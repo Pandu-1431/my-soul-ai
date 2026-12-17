@@ -26,6 +26,7 @@ export const SUB_PAGES = [
   ["/upsc/sociology", "Sociology optional studio"],
   ["/upsc/cases", "GS4 case-study lab"],
   ["/upsc/essays", "Essay planner"],
+  ["/upsc/facts", "Fact & data bank"],
 ] as const;
 
 function message(err: unknown, fallback: string): string {
