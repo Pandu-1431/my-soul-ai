@@ -1035,6 +1035,48 @@
     "title": "CategoryMinutes",
     "type": "object"
    },
+   "Change": {
+    "properties": {
+     "delta": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Delta"
+     },
+     "pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pct"
+     },
+     "period": {
+      "title": "Period",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "number"
+     }
+    },
+    "required": [
+     "period",
+     "value",
+     "delta",
+     "pct"
+    ],
+    "title": "Change",
+    "type": "object"
+   },
    "ChatKnowledgeSource": {
     "properties": {
      "ref": {
@@ -2108,6 +2150,61 @@
      "question"
     ],
     "title": "Discovery",
+    "type": "object"
+   },
+   "Draft": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/Scheme"
+     },
+     "made_by": {
+      "title": "Made By",
+      "type": "string"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "data",
+     "made_by",
+     "note"
+    ],
+    "title": "Draft",
+    "type": "object"
+   },
+   "DraftIn": {
+    "additionalProperties": false,
+    "properties": {
+     "source": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Source",
+      "type": "string"
+     },
+     "source_url": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Source Url",
+      "type": "string"
+     },
+     "text": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "title": "DraftIn",
     "type": "object"
    },
    "DrillAnswer": {
@@ -4478,6 +4575,34 @@
     "title": "F9Summary",
     "type": "object"
    },
+   "FactStatus": {
+    "properties": {
+     "field": {
+      "title": "Field",
+      "type": "string"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "string"
+     },
+     "verified": {
+      "title": "Verified",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "field",
+     "value",
+     "source",
+     "verified"
+    ],
+    "title": "FactStatus",
+    "type": "object"
+   },
    "FdIn-Input": {
     "additionalProperties": false,
     "properties": {
@@ -4714,6 +4839,44 @@
      "note"
     ],
     "title": "Framework",
+    "type": "object"
+   },
+   "FundingSplit": {
+    "properties": {
+     "centre_crore": {
+      "title": "Centre Crore",
+      "type": "number"
+     },
+     "centre_pct": {
+      "title": "Centre Pct",
+      "type": "number"
+     },
+     "outlay_crore": {
+      "title": "Outlay Crore",
+      "type": "number"
+     },
+     "state_crore": {
+      "title": "State Crore",
+      "type": "number"
+     },
+     "state_pct": {
+      "title": "State Pct",
+      "type": "number"
+     },
+     "verified": {
+      "title": "Verified",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "outlay_crore",
+     "centre_pct",
+     "state_pct",
+     "centre_crore",
+     "state_crore",
+     "verified"
+    ],
+    "title": "FundingSplit",
     "type": "object"
    },
    "GenerateIn": {
@@ -5891,6 +6054,63 @@
      "label"
     ],
     "title": "LinkOut",
+    "type": "object"
+   },
+   "Logframe": {
+    "additionalProperties": false,
+    "properties": {
+     "activities": {
+      "items": {
+       "maxLength": 400,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Activities",
+      "type": "array"
+     },
+     "impact": {
+      "items": {
+       "maxLength": 400,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Impact",
+      "type": "array"
+     },
+     "inputs": {
+      "items": {
+       "maxLength": 400,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Inputs",
+      "type": "array"
+     },
+     "outcomes": {
+      "items": {
+       "maxLength": 400,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Outcomes",
+      "type": "array"
+     },
+     "outputs": {
+      "items": {
+       "maxLength": 400,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Outputs",
+      "type": "array"
+     }
+    },
+    "title": "Logframe",
     "type": "object"
    },
    "LoginIn": {
@@ -10171,6 +10391,31 @@
     "title": "ProposedAction",
     "type": "object"
    },
+   "Provenance": {
+    "additionalProperties": false,
+    "description": "Where one fact came from. `verified` means the owner checked it against `source`.",
+    "properties": {
+     "source": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Source",
+      "type": "string"
+     },
+     "source_url": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Source Url",
+      "type": "string"
+     },
+     "verified": {
+      "default": false,
+      "title": "Verified",
+      "type": "boolean"
+     }
+    },
+    "title": "Provenance",
+    "type": "object"
+   },
    "PyqRef": {
     "properties": {
      "id": {
@@ -10687,6 +10932,136 @@
      "as_of"
     ],
     "title": "RefreshOut",
+    "type": "object"
+   },
+   "RefreshResult": {
+    "properties": {
+     "already_today": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Already Today",
+      "type": "array"
+     },
+     "created": {
+      "title": "Created",
+      "type": "integer"
+     },
+     "errors": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "skipped": {
+      "title": "Skipped",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "created",
+     "skipped",
+     "already_today",
+     "errors",
+     "note"
+    ],
+    "title": "RefreshResult",
+    "type": "object"
+   },
+   "Registry": {
+    "properties": {
+     "by_type": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "By Type",
+      "type": "object"
+     },
+     "fully_verified": {
+      "title": "Fully Verified",
+      "type": "integer"
+     },
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/RegistryRow"
+      },
+      "title": "Rows",
+      "type": "array"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "total",
+     "by_type",
+     "fully_verified",
+     "rows"
+    ],
+    "title": "Registry",
+    "type": "object"
+   },
+   "RegistryRow": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "launch_year": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Launch Year"
+     },
+     "ministry": {
+      "title": "Ministry",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "scheme_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scheme Type"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     },
+     "unverified": {
+      "title": "Unverified",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "scheme_type",
+     "ministry",
+     "launch_year",
+     "score",
+     "unverified"
+    ],
+    "title": "RegistryRow",
     "type": "object"
    },
    "ReindexOut": {
@@ -11247,6 +11622,207 @@
     "title": "RunSummary",
     "type": "object"
    },
+   "Scheme": {
+    "additionalProperties": false,
+    "description": "Kind `scheme`. Numbers are optional: unknown is None, never a guess.",
+    "properties": {
+     "beneficiaries": {
+      "default": "",
+      "maxLength": 3000,
+      "title": "Beneficiaries",
+      "type": "string"
+     },
+     "criticisms": {
+      "items": {
+       "maxLength": 400,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Criticisms",
+      "type": "array"
+     },
+     "funding_centre_pct": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Funding Centre Pct"
+     },
+     "launch_year": {
+      "anyOf": [
+       {
+        "maximum": 2100.0,
+        "minimum": 1947.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Launch Year"
+     },
+     "logframe": {
+      "$ref": "#/components/schemas/Logframe"
+     },
+     "ministry": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Ministry",
+      "type": "string"
+     },
+     "objective": {
+      "default": "",
+      "maxLength": 3000,
+      "title": "Objective",
+      "type": "string"
+     },
+     "outcome_indicators": {
+      "items": {
+       "maxLength": 400,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Outcome Indicators",
+      "type": "array"
+     },
+     "outlay_crore": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Outlay Crore"
+     },
+     "outlay_period": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Outlay Period",
+      "type": "string"
+     },
+     "provenance": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/Provenance"
+      },
+      "propertyNames": {
+       "enum": [
+        "ministry",
+        "launch_year",
+        "scheme_type",
+        "funding_centre_pct",
+        "outlay_crore"
+       ]
+      },
+      "title": "Provenance",
+      "type": "object"
+     },
+     "scheme_type": {
+      "anyOf": [
+       {
+        "enum": [
+         "CS",
+         "CSS",
+         "other"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scheme Type"
+     },
+     "syllabus_codes": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Syllabus Codes",
+      "type": "array"
+     }
+    },
+    "title": "Scheme",
+    "type": "object"
+   },
+   "SchemeLink": {
+    "properties": {
+     "chosen": {
+      "title": "Chosen",
+      "type": "boolean"
+     },
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "matched": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Matched",
+      "type": "array"
+     },
+     "official_text": {
+      "title": "Official Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "official_text",
+     "matched",
+     "chosen"
+    ],
+    "title": "SchemeLink",
+    "type": "object"
+   },
+   "SchemeReview": {
+    "properties": {
+     "checks": {
+      "items": {
+       "$ref": "#/components/schemas/RuleCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+     },
+     "facts": {
+      "items": {
+       "$ref": "#/components/schemas/FactStatus"
+      },
+      "title": "Facts",
+      "type": "array"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     },
+     "unverified": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Unverified",
+      "type": "array"
+     }
+    },
+    "required": [
+     "score",
+     "checks",
+     "facts",
+     "unverified"
+    ],
+    "title": "SchemeReview",
+    "type": "object"
+   },
    "Section": {
     "properties": {
      "name": {
@@ -11345,6 +11921,42 @@
      "total"
     ],
     "title": "SeedResult",
+    "type": "object"
+   },
+   "Series": {
+    "properties": {
+     "geo": {
+      "title": "Geo",
+      "type": "string"
+     },
+     "indicator": {
+      "title": "Indicator",
+      "type": "string"
+     },
+     "points": {
+      "items": {
+       "$ref": "#/components/schemas/Change"
+      },
+      "title": "Points",
+      "type": "array"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     },
+     "verified": {
+      "title": "Verified",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "indicator",
+     "geo",
+     "unit",
+     "verified",
+     "points"
+    ],
+    "title": "Series",
     "type": "object"
    },
    "SessionOut": {
@@ -22048,6 +22660,100 @@
     ]
    }
   },
+  "/api/d/upsc/facts/changes": {
+   "get": {
+    "description": "Per indicator and geography: each period's change from the one before.",
+    "operationId": "changes_api_d_upsc_facts_changes_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "indicator",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Indicator"
+      }
+     },
+     {
+      "in": "query",
+      "name": "geo",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 80,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Geo"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Series"
+         },
+         "title": "Response Changes Api D Upsc Facts Changes Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Changes",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/facts/refresh": {
+   "post": {
+    "description": "Pull World Bank indicators for India (keyless), at most once a day per indicator.\n\nMoSPI CPI/IIP/WPI are not pulled yet: their response shape is not verified, so nothing is\nguessed. Type those in by hand with their source.",
+    "operationId": "refresh_api_d_upsc_facts_refresh_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RefreshResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Refresh",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
   "/api/d/upsc/items": {
    "get": {
     "operationId": "upsc_list_items_api_d_upsc_items_get",
@@ -22826,6 +23532,278 @@
      }
     },
     "summary": "Suggest Nodes",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/schemes/draft": {
+   "post": {
+    "description": "Draft a card from pasted PIB text. Not saved. With no real AI, a blank template.\nAI facts are never marked verified.",
+    "operationId": "draft_api_d_upsc_schemes_draft_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DraftIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Draft"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Draft",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/schemes/registry": {
+   "get": {
+    "description": "All scheme cards with completeness and how many facts are still unverified.",
+    "operationId": "registry_api_d_upsc_schemes_registry_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Registry"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Registry",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/schemes/template": {
+   "get": {
+    "description": "A blank scheme card.",
+    "operationId": "template_api_d_upsc_schemes_template_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Scheme"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Template",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/schemes/{item_id}/critique": {
+   "post": {
+    "description": "An AI mentor's view of the card (None without a real AI). Nothing is saved.",
+    "operationId": "critique_api_d_upsc_schemes__item_id__critique_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "title": "Response Critique Api D Upsc Schemes  Item Id  Critique Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Critique",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/schemes/{item_id}/funding": {
+   "get": {
+    "description": "Centre/State split of the recorded outlay.",
+    "operationId": "funding_api_d_upsc_schemes__item_id__funding_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FundingSplit"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Funding",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/schemes/{item_id}/links": {
+   "get": {
+    "description": "Suggested GS2/GS3 syllabus lines for this scheme.",
+    "operationId": "links_api_d_upsc_schemes__item_id__links_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SchemeLink"
+         },
+         "title": "Response Links Api D Upsc Schemes  Item Id  Links Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Links",
+    "tags": [
+     "upsc"
+    ]
+   }
+  },
+  "/api/d/upsc/schemes/{item_id}/review": {
+   "get": {
+    "operationId": "review_api_d_upsc_schemes__item_id__review_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SchemeReview"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Review",
     "tags": [
      "upsc"
     ]
