@@ -73,6 +73,8 @@ from app.depts.upsc.schemas import (
     TrendPoint,
     UnitOut,
 )
+from app.depts.upsc.schemes import Scheme
+from app.depts.upsc.schemes_router import router as schemes_router
 from app.depts.upsc.sociology import DrillRecord, Thinker
 from app.depts.upsc.sociology_router import router as sociology_router
 from app.depts.upsc.syllabus import PAPERS, bundled_nodes, source_url, syllabus_year
@@ -95,6 +97,7 @@ router = kit.items_router(
         "case_study": CaseStudy,
         "essay_plan": EssayPlan,
         "fact": Fact,
+        "scheme": Scheme,
         "sociology_drill": DrillRecord,
     },
 )
@@ -669,3 +672,4 @@ router.include_router(sociology_router)
 router.include_router(cases_router)
 router.include_router(essays_router)
 router.include_router(facts_router)
+router.include_router(schemes_router)

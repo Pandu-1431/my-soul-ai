@@ -3166,6 +3166,144 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/d/upsc/schemes/{item_id}/critique": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Critique
+         * @description An AI mentor's view of the card (None without a real AI). Nothing is saved.
+         */
+        post: operations["critique_api_d_upsc_schemes__item_id__critique_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/schemes/{item_id}/funding": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Funding
+         * @description Centre/State split of the recorded outlay.
+         */
+        get: operations["funding_api_d_upsc_schemes__item_id__funding_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/schemes/{item_id}/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Links
+         * @description Suggested GS2/GS3 syllabus lines for this scheme.
+         */
+        get: operations["links_api_d_upsc_schemes__item_id__links_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/schemes/{item_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Review */
+        get: operations["review_api_d_upsc_schemes__item_id__review_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/schemes/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Draft
+         * @description Draft a card from pasted PIB text. Not saved. With no real AI, a blank template.
+         *     AI facts are never marked verified.
+         */
+        post: operations["draft_api_d_upsc_schemes_draft_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/schemes/registry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Registry
+         * @description All scheme cards with completeness and how many facts are still unverified.
+         */
+        get: operations["registry_api_d_upsc_schemes_registry_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/d/upsc/schemes/template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Template
+         * @description A blank scheme card.
+         */
+        get: operations["template_api_d_upsc_schemes_template_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/d/upsc/sociology/check": {
         parameters: {
             query?: never;
@@ -4742,6 +4880,31 @@ export interface components {
             /** Question */
             question: string;
         };
+        /** Draft */
+        Draft: {
+            data: components["schemas"]["Scheme"];
+            /** Made By */
+            made_by: string;
+            /** Note */
+            note: string;
+            /** Title */
+            title: string;
+        };
+        /** DraftIn */
+        DraftIn: {
+            /**
+             * Source
+             * @default
+             */
+            source?: string;
+            /**
+             * Source Url
+             * @default
+             */
+            source_url?: string;
+            /** Text */
+            text: string;
+        };
         /** DrillAnswer */
         DrillAnswer: {
             /** Answer */
@@ -5610,6 +5773,17 @@ export interface components {
              */
             paid_this_month: string;
         };
+        /** FactStatus */
+        FactStatus: {
+            /** Field */
+            field: string;
+            /** Source */
+            source: string;
+            /** Value */
+            value: string;
+            /** Verified */
+            verified: boolean;
+        };
         /** FdIn */
         "FdIn-Input": {
             /** Annual Rate Percent */
@@ -5711,6 +5885,21 @@ export interface components {
             note: string;
             /** Steps */
             steps: components["schemas"]["Step"][];
+        };
+        /** FundingSplit */
+        FundingSplit: {
+            /** Centre Crore */
+            centre_crore: number;
+            /** Centre Pct */
+            centre_pct: number;
+            /** Outlay Crore */
+            outlay_crore: number;
+            /** State Crore */
+            state_crore: number;
+            /** State Pct */
+            state_pct: number;
+            /** Verified */
+            verified: boolean;
         };
         /** GenerateIn */
         GenerateIn: {
@@ -6156,6 +6345,19 @@ export interface components {
             department_id: string;
             /** Label */
             label: string;
+        };
+        /** Logframe */
+        Logframe: {
+            /** Activities */
+            activities?: string[];
+            /** Impact */
+            impact?: string[];
+            /** Inputs */
+            inputs?: string[];
+            /** Outcomes */
+            outcomes?: string[];
+            /** Outputs */
+            outputs?: string[];
         };
         /** LoginIn */
         LoginIn: {
@@ -7586,6 +7788,27 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /**
+         * Provenance
+         * @description Where one fact came from. `verified` means the owner checked it against `source`.
+         */
+        Provenance: {
+            /**
+             * Source
+             * @default
+             */
+            source?: string;
+            /**
+             * Source Url
+             * @default
+             */
+            source_url?: string;
+            /**
+             * Verified
+             * @default false
+             */
+            verified?: boolean;
+        };
         /** PyqRef */
         PyqRef: {
             /** Id */
@@ -7789,6 +8012,36 @@ export interface components {
             note: string;
             /** Skipped */
             skipped: number;
+        };
+        /** Registry */
+        Registry: {
+            /** By Type */
+            by_type: {
+                [key: string]: number;
+            };
+            /** Fully Verified */
+            fully_verified: number;
+            /** Rows */
+            rows: components["schemas"]["RegistryRow"][];
+            /** Total */
+            total: number;
+        };
+        /** RegistryRow */
+        RegistryRow: {
+            /** Id */
+            id: number;
+            /** Launch Year */
+            launch_year: number | null;
+            /** Ministry */
+            ministry: string;
+            /** Name */
+            name: string;
+            /** Scheme Type */
+            scheme_type: string | null;
+            /** Score */
+            score: number;
+            /** Unverified */
+            unverified: number;
         };
         /** ReindexOut */
         ReindexOut: {
@@ -8014,6 +8267,73 @@ export interface components {
             id: number;
             /** Status */
             status: string;
+        };
+        /**
+         * Scheme
+         * @description Kind `scheme`. Numbers are optional: unknown is None, never a guess.
+         */
+        Scheme: {
+            /**
+             * Beneficiaries
+             * @default
+             */
+            beneficiaries?: string;
+            /** Criticisms */
+            criticisms?: string[];
+            /** Funding Centre Pct */
+            funding_centre_pct?: number | null;
+            /** Launch Year */
+            launch_year?: number | null;
+            logframe?: components["schemas"]["Logframe"];
+            /**
+             * Ministry
+             * @default
+             */
+            ministry?: string;
+            /**
+             * Objective
+             * @default
+             */
+            objective?: string;
+            /** Outcome Indicators */
+            outcome_indicators?: string[];
+            /** Outlay Crore */
+            outlay_crore?: number | null;
+            /**
+             * Outlay Period
+             * @default
+             */
+            outlay_period?: string;
+            /** Provenance */
+            provenance?: {
+                [key: string]: components["schemas"]["Provenance"];
+            };
+            /** Scheme Type */
+            scheme_type?: ("CS" | "CSS" | "other") | null;
+            /** Syllabus Codes */
+            syllabus_codes?: string[];
+        };
+        /** SchemeLink */
+        SchemeLink: {
+            /** Chosen */
+            chosen: boolean;
+            /** Code */
+            code: string;
+            /** Matched */
+            matched: string[];
+            /** Official Text */
+            official_text: string;
+        };
+        /** SchemeReview */
+        SchemeReview: {
+            /** Checks */
+            checks: components["schemas"]["RuleCheck"][];
+            /** Facts */
+            facts: components["schemas"]["FactStatus"][];
+            /** Score */
+            score: number;
+            /** Unverified */
+            unverified: string[];
         };
         /** Section */
         Section: {
@@ -15167,6 +15487,205 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    critique_api_d_upsc_schemes__item_id__critique_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string | null;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    funding_api_d_upsc_schemes__item_id__funding_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FundingSplit"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    links_api_d_upsc_schemes__item_id__links_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchemeLink"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_api_d_upsc_schemes__item_id__review_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchemeReview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    draft_api_d_upsc_schemes_draft_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DraftIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Draft"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    registry_api_d_upsc_schemes_registry_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Registry"];
+                };
+            };
+        };
+    };
+    template_api_d_upsc_schemes_template_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Scheme"];
                 };
             };
         };
