@@ -33,6 +33,11 @@ two projects from this repo), **GitHub Actions** (daily brief). Everything below
 9. **Daily brief (optional):** in the GitHub repo add secrets `MYSOUL_DATABASE_URL`,
    `MYSOUL_AI_API_KEY`, `MYSOUL_OWNER_EMAIL` and the variable `SCHEDULED_BRIEF=true`.
 
+## Learned on the first deploy (2026-12-17)
+- Vercel installs Python dependencies from `apps/api/pyproject.toml`, not `requirements.txt`: keep both lists in sync.
+- `apps/api/vercel.json` is `{}`: Vercel detects FastAPI itself, and a rewrite to `/api/index` made every route 404.
+- Live: API `mysoul-api.vercel.app`, web `mysoul-web.vercel.app` (web proxies `/api/*` to the API).
+
 ## Known limits and risks
 - **Request time limits.** An orchestrator run executes in one request; a long multi-step run may
   exceed a serverless time limit (check your plan's current limit). Mitigation: tick "Pause after
